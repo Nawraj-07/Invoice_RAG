@@ -53,8 +53,8 @@ class Settings(BaseSettings):
 
     # Round-2 feature flags (toggle for A/B vs prior benchmark).
     LEGAL_VERIFIER_ENABLED: bool = True
-    QUERY_TRANSLATE_ENABLED: bool = False
-    HYBRID_FTS_ENABLED: bool = False
+    QUERY_TRANSLATE_ENABLED: bool = True
+    HYBRID_FTS_ENABLED: bool = True
     RETRIEVAL_DEBUG_ENABLED: bool = False
     FIRM_MANDATORY_PHRASE_ENABLED: bool = False
     DOC_TYPE_RANKING_ENABLED: bool = False
