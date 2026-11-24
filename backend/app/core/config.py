@@ -57,11 +57,11 @@ class Settings(BaseSettings):
     HYBRID_FTS_ENABLED: bool = True
     RETRIEVAL_DEBUG_ENABLED: bool = False
     FIRM_MANDATORY_PHRASE_ENABLED: bool = True
-    DOC_TYPE_RANKING_ENABLED: bool = False
-    CLAIM_CITATIONS_ENABLED: bool = False
-    REPLY_LANGUAGE_MATCH_ENABLED: bool = False
-    THRESHOLD_INJECT_ENABLED: bool = False
-    TOPIC_CHECKLISTS_ENABLED: bool = False
+    DOC_TYPE_RANKING_ENABLED: bool = True
+    CLAIM_CITATIONS_ENABLED: bool = True
+    REPLY_LANGUAGE_MATCH_ENABLED: bool = True
+    THRESHOLD_INJECT_ENABLED: bool = True
+    TOPIC_CHECKLISTS_ENABLED: bool = True
 
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",

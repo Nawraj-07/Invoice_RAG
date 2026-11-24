@@ -317,6 +317,7 @@ def _point_to_hit(point, *, default_score: float = 0.0) -> dict:
         "page_number": payload.get("page_number"),
         "chunk_index": payload.get("chunk_index"),
         "relative_path": payload.get("relative_path"),
+        "doc_type": payload.get("doc_type"),
     }
 
 
@@ -680,6 +681,38 @@ def _rerank_hits(query: str, hits: list[dict]) -> list[dict]:
             "itr_downloads" in path or "rbi_downloads" in path
         ):
             bonus -= 0.35
+
+        # Source-quality ranking by doc_type (R2-4).
+        if settings.DOC_TYPE_RANKING_ENABLED:
+            from app.ingest.doc_type import classify_doc_type
+
+            doc_type = str(
+                hit.get("doc_type") or classify_doc_type(path) or ""
+            ).lower()
+            legalish = any(
+                term in query_lower
+                for term in (
+                    "section",
+                    "gst",
+                    "cgst",
+                    "itc",
+                    "audit",
+                    "tax",
+                    "rule",
+                    "act",
+                    "invoice detail",
+                    "mandatory",
+                )
+            )
+            if legalish:
+                if doc_type in {"statute", "rules"}:
+                    bonus += 0.22
+                elif doc_type == "guidance_note":
+                    bonus += 0.16
+                elif doc_type == "sample":
+                    bonus -= 0.28
+                elif doc_type == "template":
+                    bonus -= 0.18
 
         # Strong filename / title affinity (246MD, Accessibility, CBS, etc.).
         for hint in _path_query_hints(query):
