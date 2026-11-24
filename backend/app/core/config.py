@@ -56,7 +56,7 @@ class Settings(BaseSettings):
     QUERY_TRANSLATE_ENABLED: bool = True
     HYBRID_FTS_ENABLED: bool = True
     RETRIEVAL_DEBUG_ENABLED: bool = False
-    FIRM_MANDATORY_PHRASE_ENABLED: bool = False
+    FIRM_MANDATORY_PHRASE_ENABLED: bool = True
     DOC_TYPE_RANKING_ENABLED: bool = False
     CLAIM_CITATIONS_ENABLED: bool = False
     REPLY_LANGUAGE_MATCH_ENABLED: bool = False

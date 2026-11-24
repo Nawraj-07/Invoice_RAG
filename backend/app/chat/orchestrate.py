@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import time
 
 from app.chat.answer import (
@@ -25,6 +26,7 @@ from app.chat.router import (
     ROUTE_WEB,
     ROUTE_WRITING,
     classify_query,
+    is_firm_mandatory_phrase,
     privacy_safe_search_query,
 )
 from app.chat.tokens import (
@@ -150,20 +152,52 @@ def answer_question(
         result = answer_writing(cleaned, history=hist, usage=usage)
     elif route == ROUTE_FIRM:
         if not hits:
-            result = {
-                "answer": (
-                    "I do not know from the indexed firm documents. "
-                    "No sufficiently relevant chunks were retrieved."
-                ),
-                "grounded": False,
-                "model": "n/a",
-                "sources": [],
-                "web_sources": [],
-                "answer_type": "insufficient_evidence",
-                "answer_source": "insufficient_evidence",
-                "confidence": "low",
-                "warnings": warnings,
-            }
+            insufficient_line = (
+                "I do not know from the indexed firm documents. "
+                "No sufficiently relevant chunks were retrieved."
+            )
+            if (
+                settings.FIRM_MANDATORY_PHRASE_ENABLED
+                and is_firm_mandatory_phrase(cleaned)
+            ):
+                # Mandatory firm ask with no evidence: refuse firm grounding,
+                # then offer clearly labeled general knowledge. Never invent
+                # document names that were not retrieved.
+                gk = answer_professional(
+                    cleaned, history=hist, usage=usage
+                )
+                gk_answer = _strip_unretrieved_paths(
+                    gk.get("answer") or "", retrieved_paths=[]
+                )
+                result = {
+                    "answer": (
+                        f"{insufficient_line}\n\n"
+                        "**General Knowledge** (not from firm documents):\n\n"
+                        f"{gk_answer}"
+                    ),
+                    "grounded": False,
+                    "model": gk.get("model"),
+                    "sources": [],
+                    "web_sources": [],
+                    "answer_type": "general_knowledge",
+                    "answer_source": "general_knowledge",
+                    "confidence": "low",
+                    "warnings": list(warnings)
+                    + list(gk.get("warnings") or [])
+                    + ["firm_mandatory_fallback_to_general_knowledge"],
+                }
+            else:
+                result = {
+                    "answer": insufficient_line,
+                    "grounded": False,
+                    "model": "n/a",
+                    "sources": [],
+                    "web_sources": [],
+                    "answer_type": "insufficient_evidence",
+                    "answer_source": "insufficient_evidence",
+                    "confidence": "low",
+                    "warnings": warnings,
+                }
         else:
             result = answer_firm_documents(
                 cleaned, hits, history=hist, usage=usage
@@ -259,6 +293,25 @@ def answer_question(
         },
         web_results=web_results,
     )
+
+
+_PATH_LIKE_RE = re.compile(r"\b[\w./\\-]+\.pdf\b", re.I)
+
+
+def _strip_unretrieved_paths(answer: str, *, retrieved_paths: list[str]) -> str:
+    """Remove .pdf mentions that were not in the retrieved hit set."""
+    allowed = {p.lower().replace("\\", "/") for p in retrieved_paths if p}
+    allowed_basenames = {p.rsplit("/", 1)[-1] for p in allowed}
+
+    def _keep(match: re.Match[str]) -> str:
+        token = match.group(0)
+        norm = token.lower().replace("\\", "/")
+        base = norm.rsplit("/", 1)[-1]
+        if norm in allowed or base in allowed_basenames:
+            return token
+        return "[document name omitted — not retrieved]"
+
+    return _PATH_LIKE_RE.sub(_keep, answer or "")
 
 
 def preview_retrieval(question: str, *, limit: int = 3) -> dict:
