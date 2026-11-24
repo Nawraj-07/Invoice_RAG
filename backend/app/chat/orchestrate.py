@@ -58,7 +58,7 @@ def answer_question(
     started = time.perf_counter()
     usage = UsageAccumulator()
     hist = normalize_history(history)
-    route = classify_query(cleaned)
+    route = classify_query(cleaned, history=hist)
     query_lang = detect_language(cleaned)
     embed_query = cleaned
     if settings.QUERY_TRANSLATE_ENABLED and query_lang in {"hi", "hinglish"}:

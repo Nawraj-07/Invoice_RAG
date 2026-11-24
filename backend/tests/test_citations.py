@@ -13,13 +13,16 @@ def test_drops_bad_page_citation():
         "- Vendor is HANS (sample_bot_hans_sumitron.pdf, p.1)\n"
         "- Fake claim (sample_bot_hans_sumitron.pdf, p.99)\n"
     )
-    cleaned, warnings = validate_claim_citations(answer, hits, enabled=True)
+    cleaned, warnings, supported = validate_claim_citations(
+        answer, hits, enabled=True
+    )
     assert "p.1" in cleaned
     assert "p.99" not in cleaned
     assert any("bad_citation" in w for w in warnings)
+    assert supported is True
 
 
-def test_drops_uncited_bullets():
+def test_keeps_uncited_bullets_by_default():
     hits = [
         {
             "relative_path": "a.pdf",
@@ -28,7 +31,9 @@ def test_drops_uncited_bullets():
         }
     ]
     answer = "- Uncited claim about GST\nIntro sentence stays.\n"
-    cleaned, warnings = validate_claim_citations(answer, hits, enabled=True)
-    assert "Uncited claim" not in cleaned
+    cleaned, warnings, supported = validate_claim_citations(
+        answer, hits, enabled=True
+    )
+    assert "Uncited claim" in cleaned
     assert "Intro sentence stays." in cleaned
-    assert "dropped_uncited_bullet" in warnings
+    assert "uncited_bullet_kept" in warnings

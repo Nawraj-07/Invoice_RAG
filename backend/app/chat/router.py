@@ -51,7 +51,19 @@ _CONVERSATIONAL_RE = re.compile(
 _CALC_RE = re.compile(
     r"\b("
     r"calculate|computation|compute|emi|compound\s+interest|simple\s+interest|"
-    r"\d+\s*%\s*of|gst\s+\d+|tds\s+(at|@|on)|\d+\s*[\+\-\*/×÷]\s*\d+"
+    r"\d+\s*%\s*of|gst\s+\d+|tds\s+(at|@|on)|\d+\s*[\+\-\*/×÷]\s*\d+|"
+    r"(?:rs\.?|₹)?\s*\d[\d,]*\s*(?:par|pe|per|on)\s+\d+\s*%\s*gst|"
+    r"\d+\s*%\s*gst\s*(?:kitna|how\s+much)|"
+    r"gst\s*(?:kitna|how\s+much)"
+    r")\b",
+    re.I,
+)
+
+_FOLLOWUP_GENERAL_RE = re.compile(
+    r"\b("
+    r"market\s+average|industry\s+average|generally|in\s+general|"
+    r"what\s+about\s+the\s+market|typical\s+market|outside\s+(the\s+)?firm|"
+    r"general\s+(fee|practice|knowledge)|market\s+rate"
     r")\b",
     re.I,
 )
@@ -170,11 +182,25 @@ def is_firm_mandatory_phrase(question: str) -> bool:
     return bool(_FIRM_MANDATORY_RE.search(question or ""))
 
 
-def classify_query(question: str, *, use_llm: bool = True) -> str:
+def is_general_followup(question: str) -> bool:
+    """True when the user asks for market/general info (often after a firm ask)."""
+    return bool(_FOLLOWUP_GENERAL_RE.search(question or ""))
+
+
+def classify_query(
+    question: str,
+    *,
+    use_llm: bool = True,
+    history: list[dict] | None = None,
+) -> str:
     """Return a routing label for ``question``."""
     cleaned = (question or "").strip()
     if not cleaned:
         raise ValueError("Question must not be empty.")
+
+    # Follow-up market/general after a firm conversation must not stay on firm.
+    if history and is_general_followup(cleaned):
+        return ROUTE_GENERAL
 
     # Explicit "our/hamare documents" always forces firm retrieval first.
     if is_firm_mandatory_phrase(cleaned):

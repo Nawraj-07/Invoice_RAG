@@ -62,6 +62,8 @@ class Settings(BaseSettings):
     REPLY_LANGUAGE_MATCH_ENABLED: bool = True
     THRESHOLD_INJECT_ENABLED: bool = True
     TOPIC_CHECKLISTS_ENABLED: bool = True
+    # Round 3: post-generation structure / grounding validation
+    ANSWER_QUALITY_VALIDATION_ENABLED: bool = True
 
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",

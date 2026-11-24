@@ -13,7 +13,17 @@ from openai import (
     RateLimitError,
 )
 
-from app.chat.citations import citation_prompt_addon, validate_claim_citations
+from app.chat.answer_quality import (
+    classify_source_label,
+    is_thin_or_header_only,
+    strip_invalid_source_footer,
+)
+from app.chat.citations import (
+    allowed_path_basenames,
+    citation_prompt_addon,
+    sources_from_answer_and_hits,
+    validate_claim_citations,
+)
 from app.chat.language import detect_language
 from app.chat.legal_verifier import apply_legal_verifier, threshold_prompt_block
 from app.chat.topic_checklists import checklist_prompt_addon
@@ -193,28 +203,27 @@ def answer_firm_documents(
     answer = _chat_completion(
         system=(
             _CA_STYLE
-            + " Use ONLY the provided firm document context. "
-            "Never invent firm-specific facts, section numbers, or citations "
+            + " Use ONLY the provided firm document context for firm-specific "
+            "facts. Never invent firm policies, section numbers, or citations "
             "that are not in the context. "
-            "If context is irrelevant or insufficient, or the asked fact is "
-            "absent from context, say clearly that you do not know from the "
-            "indexed firm documents — do not assert firm-file absence as a "
-            "positive finding from unrelated chunks. "
+            "If context is irrelevant or insufficient for part of the question, "
+            "answer the supported parts and explicitly list what could not be "
+            "verified — do not fill gaps with invented law or firm policy. "
             "Prefer statute/rules/guidance_note context over sample invoices "
             "for legal mandatory-field questions. "
             "Write for a busy professional reader:\n"
-            "1) Start with a one-sentence direct answer.\n"
-            "2) Then give short bullet points for key facts "
-            "(topic, amounts, parties, obligations).\n"
-            "3) Use plain language; avoid long legal walls of text.\n"
-            "4) Quote only short phrases when needed.\n"
-            "5) End with Sources: filename + page from the context.\n"
-            "Use markdown bullets and bold sparingly for scanability. "
-            "If multiple named PDFs are asked about, cover each that appears "
-            "in the context; say which one is missing if absent. "
-            "Only describe documents whose path appears in the context. "
-            "If a mentioned PDF has no usable text in context (e.g. OCR-only), "
-            "say that explicitly instead of reconstructing it from memory."
+            "1) Start with a one-sentence direct answer to the actual question.\n"
+            "2) Explain reasoning with short bullets; never leave empty headings "
+            "or empty bullets.\n"
+            "3) Answer every sub-question; if comparison is asked, cover each "
+            "subject (table only if it adds clarity).\n"
+            "4) Distinguish facts vs assumptions vs recommendations.\n"
+            "5) Cite supporting evidence near claims as "
+            "(relative_path.pdf, p.N) using ONLY context paths/pages.\n"
+            "6) End with **Source:** filename, page — only for docs that "
+            "actually support the answer.\n"
+            "Do not cite a retrieved document merely because it appeared in "
+            "context if it does not support the claim."
             + lang_line
             + extras
         ),
@@ -240,20 +249,61 @@ def answer_firm_documents(
         )
 
     cite_warnings: list[str] = []
+    firm_supported = bool(hits)
     if settings.CLAIM_CITATIONS_ENABLED:
-        answer, cite_warnings = validate_claim_citations(
-            answer, hits, enabled=True
+        answer, cite_warnings, firm_supported = validate_claim_citations(
+            answer,
+            hits,
+            enabled=True,
+            drop_uncited_bullets=False,
+        )
+
+    answer = strip_invalid_source_footer(
+        answer, allowed_path_basenames(hits)
+    )
+
+    quality_warnings: list[str] = []
+    if (
+        settings.ANSWER_QUALITY_VALIDATION_ENABLED
+        and is_thin_or_header_only(answer)
+    ):
+        quality_warnings.append("thin_or_empty_structure")
+        return _insufficient_response(
+            abstention_message(cleaned)
+            + " Retrieved material did not yield a complete, citeable answer.",
+            sources=[],
+            warnings=[*legal_warnings, *cite_warnings, *quality_warnings],
+        )
+
+    cited_sources = sources_from_answer_and_hits(answer, hits)
+    if not cited_sources:
+        # Hits existed but answer did not actually use them → not grounded.
+        firm_supported = False
+
+    source_label, grounded = classify_source_label(
+        route_source="firm_documents",
+        grounded=True,
+        answer=answer,
+        has_firm_hits=bool(hits),
+        has_web=False,
+        firm_claims_supported=firm_supported and bool(cited_sources),
+    )
+    if source_label == "insufficient_evidence":
+        return _insufficient_response(
+            answer if _is_insufficient_firm_answer(answer) else abstention_message(cleaned),
+            sources=[],
+            warnings=[*legal_warnings, *cite_warnings, *quality_warnings],
         )
 
     top = float(hits[0].get("score") or 0)
     return _meta(
         answer,
-        source="firm_documents",
-        grounded=True,
+        source=source_label,
+        grounded=grounded,
         model=settings.CHAT_MODEL,
-        sources=sources,
-        confidence="high" if top >= 0.6 else "medium",
-        warnings=[*legal_warnings, *cite_warnings],
+        sources=cited_sources if grounded else [],
+        confidence="high" if grounded and top >= 0.6 else "medium",
+        warnings=[*legal_warnings, *cite_warnings, *quality_warnings],
     )
 
 
@@ -521,17 +571,32 @@ def answer_hybrid(
         question=cleaned,
         enabled=settings.LEGAL_VERIFIER_ENABLED,
     )
+    firm_supported = False
+    cite_warnings: list[str] = []
+    if hits and settings.CLAIM_CITATIONS_ENABLED:
+        answer, cite_warnings, firm_supported = validate_claim_citations(
+            answer, hits, enabled=True, drop_uncited_bullets=False
+        )
+    cited_sources = sources_from_answer_and_hits(answer, hits) if hits else []
+    source_label, grounded = classify_source_label(
+        route_source="hybrid",
+        grounded=False,
+        answer=answer,
+        has_firm_hits=bool(hits),
+        has_web=bool(web_results),
+        firm_claims_supported=firm_supported and bool(cited_sources),
+    )
     return _meta(
         answer,
-        source="hybrid",
-        grounded=False,
+        source=source_label,
+        grounded=grounded,
         model=settings.CHAT_MODEL_COMPLEX,
-        sources=sources if hits else [],
+        sources=cited_sources if grounded or source_label == "mixed" else [],
         web_sources=web_results,
         confidence="medium",
         firm_evidence_present=bool(hits),
         web_evidence_present=bool(web_results),
-        warnings=legal_warnings,
+        warnings=[*legal_warnings, *cite_warnings],
     )
 
 
