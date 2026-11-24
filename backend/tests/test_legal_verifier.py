@@ -68,3 +68,17 @@ def test_extract_mentions_finds_cgst_section():
         "Explain Section 450 of the CGST Act and its penalty"
     )
     assert any(m["number"] == "450" for m in mentions)
+
+
+def test_section_44ab_not_truncated_to_44a():
+    answer = (
+        "Tax audit under Section 44AB of the Income-tax Act, 1961 applies "
+        "when business turnover exceeds ₹1 crore (subject to conditions)."
+    )
+    result = verify_legal_claims(
+        answer,
+        retrieved_texts=[],
+        question="Hamare documents ke hisaab se tax audit kab applicable hota hai?",
+    )
+    assert result["ok"] is True
+    assert any(a["number"] == "44AB" for a in result["allowed"])

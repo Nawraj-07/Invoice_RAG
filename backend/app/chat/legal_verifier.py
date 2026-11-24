@@ -29,17 +29,17 @@ _SECTION_RE = re.compile(
     r"[^\n\.]{0,40}?"
     r")"
     r"(?:section|sec\.?|s\.|धारा)\s*"
-    r"(?P<num>\d{1,4}[A-Z]?)",
+    r"(?P<num>\d{1,4}[A-Z]{0,3})",
     re.I,
 )
 
 _BARE_SECTION_RE = re.compile(
-    r"(?:section|sec\.?|s\.|धारा)\s*(?P<num>\d{1,4}[A-Z]?)",
+    r"(?:section|sec\.?|s\.|धारा)\s*(?P<num>\d{1,4}[A-Z]{0,3})",
     re.I,
 )
 
 _RULE_RE = re.compile(
-    r"(?:rule|नियम)\s*(?P<num>\d{1,4}[A-Z]?)",
+    r"(?:rule|नियम)\s*(?P<num>\d{1,4}[A-Z]{0,3})",
     re.I,
 )
 
