@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "disclaimer": "Conservative reference for hallucination gates only. Entries marked needs_ca_verification must be reviewed by a Chartered Accountant before relying on them in production advice.",
+  "acts": {
+    "cgst_act_2017": {
+      "name": "Central Goods and Services Tax Act, 2017",
+      "short_names": ["CGST Act", "CGST Act 2017", "CGST"],
+      "section_range": { "start": 1, "end": 174 },
+      "source": "CGST Act, 2017 as commonly published; section count through Chapter XXI (s.174)",
+      "applicable_year": "2017-present (as amended)",
+      "needs_ca_verification": true,
+      "notes": "If a cited section number is outside 1–174, treat as non-existent under this Act."
+    },
+    "income_tax_act_1961": {
+      "name": "Income-tax Act, 1961",
+      "short_names": ["Income-tax Act", "Income Tax Act", "IT Act", "IT Act 1961"],
+      "section_range": null,
+      "source": "Income-tax Act, 1961",
+      "applicable_year": "1961-present (as amended)",
+      "needs_ca_verification": true,
+      "notes": "Do not assume the Income-tax Act 2025 replaces 1961 unless the user/context specifies. Prefer stating the Act year explicitly."
+    }
+  },
+  "known_sections": {
+    "cgst_act_2017": {
+      "125": {
+        "title": "General penalty",
+        "summary": "General penalty provision under the CGST Act (commonly up to ₹25,000 where no specific penalty applies — confirm current text).",
+        "source": "CGST Act s.125",
+        "applicable_year": "2017-present (as amended)",
+        "needs_ca_verification": true
+      },
+      "16": {
+        "title": "Eligibility and conditions for taking input tax credit",
+        "summary": "ITC eligibility and conditions.",
+        "source": "CGST Act s.16",
+        "applicable_year": "2017-present (as amended)",
+        "needs_ca_verification": true
+      }
+    },
+    "income_tax_act_1961": {
+      "44AB": {
+        "title": "Audit of accounts of certain persons carrying on business or profession",
+        "summary": "Tax audit applicability thresholds (see thresholds table).",
+        "source": "Income-tax Act, 1961 s.44AB",
+        "applicable_year": "1961-present (as amended)",
+        "needs_ca_verification": true
+      }
+    }
+  },
+  "aliases": [
+    {
+      "when_user_or_model_cites": "CGST Section 450",
+      "status": "does_not_exist",
+      "act_key": "cgst_act_2017",
+      "suggest_section": "125",
+      "suggest_reason": "CGST Act sections run 1–174 only. The general penalty is commonly Section 125, not 450.",
+      "needs_ca_verification": true
+    }
+  ],
+  "thresholds": [
+    {
+      "id": "ita_44ab_business",
+      "act_key": "income_tax_act_1961",
+      "section": "44AB",
+      "label": "Tax audit — business (general)",
+      "figure": "₹1 crore",
+      "condition": "Turnover/gross receipts from business exceed ₹1 crore (subject to amendments and exceptions).",
+      "source": "Income-tax Act, 1961 s.44AB",
+      "applicable_year": "confirm for relevant AY",
+      "needs_ca_verification": true
+    },
+    {
+      "id": "ita_44ab_business_cash_5pct",
+      "act_key": "income_tax_act_1961",
+      "section": "44AB",
+      "label": "Tax audit — business (enhanced turnover with cash limit)",
+      "figure": "₹10 crore",
+      "condition": "Higher threshold of ₹10 crore applies when cash receipts and cash payments each do not exceed 5% of respective totals (confirm exact statutory wording for the AY).",
+      "source": "Income-tax Act, 1961 s.44AB (as amended)",
+      "applicable_year": "confirm for relevant AY",
+      "needs_ca_verification": true
+    },
+    {
+      "id": "ita_44ab_profession",
+      "act_key": "income_tax_act_1961",
+      "section": "44AB",
+      "label": "Tax audit — profession",
+      "figure": "₹50 lakh",
+      "condition": "Gross receipts from profession exceed ₹50 lakh.",
+      "source": "Income-tax Act, 1961 s.44AB",
+      "applicable_year": "confirm for relevant AY",
+      "needs_ca_verification": true
+    },
+    {
+      "id": "gst_gstr9c_reconciliation",
+      "act_key": "cgst_act_2017",
+      "section": null,
+      "label": "GSTR-9C / reconciliation statement threshold",
+      "figure": "₹5 crore",
+      "condition": "Reconciliation statement (GSTR-9C) framework commonly tied to aggregate turnover above ₹5 crore; self-certification regime — confirm current notification for the FY.",
+      "source": "CGST / GST annual return framework (notifications as amended)",
+      "applicable_year": "confirm for relevant FY",
+      "needs_ca_verification": true
+    }
+  ],
+  "rules": {
+    "cgst_rules": {
+      "36": {
+        "title": "Documentary requirements and conditions for claiming ITC",
+        "source": "CGST Rules r.36",
+        "needs_ca_verification": true
+      },
+      "46": {
+        "title": "Tax invoice",
+        "source": "CGST Rules r.46",
+        "needs_ca_verification": true
+      }
+    }
+  }
+}

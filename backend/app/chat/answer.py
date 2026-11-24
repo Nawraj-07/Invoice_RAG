@@ -1,0 +1,677 @@
+"""Answer generation for firm, general, professional, web, and hybrid routes."""
+
+from __future__ import annotations
+
+import re
+
+from openai import (
+    APIConnectionError,
+    APIError,
+    APITimeoutError,
+    AuthenticationError,
+    OpenAI,
+    RateLimitError,
+)
+
+from app.chat.legal_verifier import apply_legal_verifier
+from app.chat.tokens import UsageAccumulator
+from app.core.config import settings
+
+_INSUFFICIENT_FIRM_MARKERS = (
+    "do not know from the indexed firm documents",
+    "don't know from the indexed firm documents",
+    "not know from the indexed firm documents",
+    "not found in the indexed firm",
+    "not present in the indexed firm",
+    "no relevant information in the provided context",
+    "context is irrelevant or insufficient",
+    "provided context does not contain",
+    "context does not contain enough",
+    "not enough information in the provided context",
+    "cannot answer from the provided context",
+    "cannot determine from the provided context",
+    # Soft refusals that still mention firm docs must not be grounded=true.
+    "do not have access",
+    "don't have access",
+    "do not have any information",
+    "don't have any information",
+    "documents provided do not contain",
+    "indexed firm documents do not contain",
+    "not contain that information",
+    "no information regarding",
+    "cannot find that in the indexed",
+    "not available in the indexed",
+)
+
+_CA_STYLE = (
+    "You are a professional Chartered Accountant assistant for Indian practice. "
+    "Be clear, patient, and precise. Match the user's language "
+    "(English, Hindi, or Hinglish). Tolerate informal phrasing and spelling. "
+    "Preserve technical terms (GST, TDS, Ind AS, section numbers) when useful. "
+    "Never invent section numbers, case laws, circulars, notifications, or "
+    "deadlines. Prefer Indian jurisdiction when the question is about Indian "
+    "compliance. Distinguish legislation vs rules vs notifications vs "
+    "interpretation. State assumptions and missing facts that could change "
+    "the answer. Keep answers proportional to the question — short for simple "
+    "asks, structured for technical asks. Do not be robotic or defensive."
+)
+
+
+def answer_from_chunks(question: str, hits: list[dict]) -> dict:
+    """Compatibility wrapper: firm answer when hits exist, else general."""
+    cleaned = question.strip()
+    if not cleaned:
+        raise ValueError("Question must not be empty.")
+    if not hits:
+        return answer_general_knowledge(cleaned)
+    return answer_firm_documents(cleaned, hits)
+
+
+def answer_conversational(
+    question: str,
+    *,
+    history: list[dict] | None = None,
+    usage: UsageAccumulator | None = None,
+) -> dict:
+    """Short polite replies for greetings and meta chat — no RAG."""
+    cleaned = question.strip()
+    lower = cleaned.lower()
+    if _is_hello(lower):
+        text = (
+            "Hello — I'm your CA / accounting assistant. "
+            "I can help with firm documents, GST/tax/accounting questions, "
+            "calculations, and general queries. What would you like to do?"
+        )
+        return _meta(
+            text,
+            source="conversational",
+            grounded=False,
+            model=settings.CHAT_MODEL_SIMPLE,
+            confidence="high",
+        )
+    if "thank" in lower:
+        return _meta(
+            "You're welcome. Happy to help with the next question.",
+            source="conversational",
+            grounded=False,
+            model=settings.CHAT_MODEL_SIMPLE,
+            confidence="high",
+        )
+    if "what can you do" in lower or "who are you" in lower:
+        return _meta(
+            "I can: (1) answer from your indexed firm PDFs with citations, "
+            "(2) explain accounting/tax/company-law concepts, "
+            "(3) run straightforward calculations (GST, TDS %, EMI, etc.), "
+            "(4) research current public updates when web search is configured, "
+            "and (5) help with drafting. Ask in English or Hinglish.",
+            source="conversational",
+            grounded=False,
+            model=settings.CHAT_MODEL_SIMPLE,
+            confidence="high",
+        )
+
+    answer = _chat_completion(
+        system=(
+            _CA_STYLE
+            + " This is a short conversational turn. Reply briefly and "
+            "professionally in 1–3 sentences. Do not invent firm facts."
+        ),
+        user=cleaned,
+        history=history,
+        model=settings.CHAT_MODEL_SIMPLE,
+        usage=usage,
+        max_tokens=180,
+    )
+    return _meta(
+        answer,
+        source="conversational",
+        grounded=False,
+        model=settings.CHAT_MODEL_SIMPLE,
+        confidence="high",
+    )
+
+
+def answer_firm_documents(
+    question: str,
+    hits: list[dict],
+    *,
+    history: list[dict] | None = None,
+    usage: UsageAccumulator | None = None,
+) -> dict:
+    cleaned = question.strip()
+    if not cleaned:
+        raise ValueError("Question must not be empty.")
+
+    sources = _firm_sources(hits)
+    if not hits:
+        return _insufficient_response(
+            "I do not know from the indexed firm documents.",
+            sources=[],
+        )
+
+    if not settings.OPENAI_API_KEY:
+        raise ValueError(
+            "OPENAI_API_KEY is missing. Set it in the project .env file."
+        )
+
+    context = _format_firm_context(hits)
+    answer = _chat_completion(
+        system=(
+            _CA_STYLE
+            + " Use ONLY the provided firm document context. "
+            "Never invent firm-specific facts, section numbers, or citations "
+            "that are not in the context. "
+            "If context is irrelevant or insufficient, or the asked fact is "
+            "absent from context, say clearly that you do not know from the "
+            "indexed firm documents — do not assert firm-file absence as a "
+            "positive finding from unrelated chunks. "
+            "Write for a busy professional reader:\n"
+            "1) Start with a one-sentence direct answer.\n"
+            "2) Then give short bullet points for key facts "
+            "(topic, amounts, parties, obligations).\n"
+            "3) Use plain language; avoid long legal walls of text.\n"
+            "4) Quote only short phrases when needed.\n"
+            "5) End with Sources: filename + page from the context.\n"
+            "Use markdown bullets and bold sparingly for scanability. "
+            "If multiple named PDFs are asked about, cover each that appears "
+            "in the context; say which one is missing if absent. "
+            "Only describe documents whose path appears in the context. "
+            "If a mentioned PDF has no usable text in context (e.g. OCR-only), "
+            "say that explicitly instead of reconstructing it from memory."
+        ),
+        user=f"Context:\n{context}\n\nQuestion: {cleaned}",
+        history=history,
+        model=settings.CHAT_MODEL,
+        usage=usage,
+    )
+    if _is_insufficient_firm_answer(answer):
+        return _insufficient_response(answer, sources=[])
+
+    answer, legal_warnings = apply_legal_verifier(
+        answer,
+        retrieved_texts=[h.get("text") or "" for h in hits],
+        question=cleaned,
+        enabled=settings.LEGAL_VERIFIER_ENABLED,
+    )
+    if legal_warnings and _is_insufficient_firm_answer(answer):
+        # Verifier replaced the answer with a refusal — not firm-grounded.
+        return _insufficient_response(
+            answer,
+            sources=[],
+            warnings=legal_warnings,
+        )
+
+    top = float(hits[0].get("score") or 0)
+    return _meta(
+        answer,
+        source="firm_documents",
+        grounded=True,
+        model=settings.CHAT_MODEL,
+        sources=sources,
+        confidence="high" if top >= 0.6 else "medium",
+        warnings=legal_warnings,
+    )
+
+
+def answer_general_knowledge(
+    question: str,
+    *,
+    history: list[dict] | None = None,
+    usage: UsageAccumulator | None = None,
+) -> dict:
+    cleaned = question.strip()
+    if not cleaned:
+        raise ValueError("Question must not be empty.")
+
+    if not settings.OPENAI_API_KEY:
+        return _meta(
+            "I do not have enough information to answer that question "
+            "right now (OpenAI API key is not configured).",
+            source="general_knowledge",
+            grounded=False,
+            model=settings.CHAT_MODEL,
+        )
+
+    answer = _chat_completion(
+        system=(
+            _CA_STYLE
+            + " Answer from general knowledge. This is NOT from firm documents "
+            "and NOT from a live internet search — say so briefly when useful. "
+            "Do not invent citations or URLs. For private firm/client facts, "
+            "say you do not know. "
+            "Never invent Act section numbers. CGST Act sections are only "
+            "within 1–174; if unsure that a section exists, say so."
+        ),
+        user=cleaned,
+        history=history,
+        model=settings.CHAT_MODEL_SIMPLE,
+        usage=usage,
+    )
+    answer, legal_warnings = apply_legal_verifier(
+        answer,
+        retrieved_texts=[],
+        question=cleaned,
+        enabled=settings.LEGAL_VERIFIER_ENABLED,
+    )
+    return _meta(
+        answer,
+        source="general_knowledge",
+        grounded=False,
+        model=settings.CHAT_MODEL_SIMPLE,
+        confidence="medium",
+        warnings=legal_warnings,
+    )
+
+
+def answer_professional(
+    question: str,
+    *,
+    history: list[dict] | None = None,
+    usage: UsageAccumulator | None = None,
+) -> dict:
+    """CA / tax / accounting concepts without claiming firm grounding."""
+    cleaned = question.strip()
+    if not cleaned:
+        raise ValueError("Question must not be empty.")
+    if not settings.OPENAI_API_KEY:
+        raise ValueError(
+            "OPENAI_API_KEY is missing. Set it in the project .env file."
+        )
+
+    answer = _chat_completion(
+        system=(
+            _CA_STYLE
+            + " This is a professional accounting/tax/law explanation from "
+            "general trained knowledge, not firm documents and not live "
+            "verified research. Prefer Indian law when relevant. "
+            "Structure when helpful: direct answer, brief explanation, "
+            "principle/provision (without inventing section numbers if unsure), "
+            "practical example, exceptions, and limitations. "
+            "Never invent Act section numbers. CGST Act sections run 1–174 only. "
+            "If the question needs a current notification or amendment, say "
+            "that live verification is required."
+        ),
+        user=cleaned,
+        history=history,
+        model=settings.CHAT_MODEL_COMPLEX,
+        usage=usage,
+    )
+    answer, legal_warnings = apply_legal_verifier(
+        answer,
+        retrieved_texts=[],
+        question=cleaned,
+        enabled=settings.LEGAL_VERIFIER_ENABLED,
+    )
+    return _meta(
+        answer,
+        source="general_knowledge",
+        grounded=False,
+        model=settings.CHAT_MODEL_COMPLEX,
+        confidence="medium",
+        warnings=[
+            *legal_warnings,
+            "Professional explanation from model knowledge — not live-verified "
+            "statutory research unless web sources are attached.",
+        ],
+    )
+
+
+def answer_writing(
+    question: str,
+    *,
+    history: list[dict] | None = None,
+    usage: UsageAccumulator | None = None,
+) -> dict:
+    cleaned = question.strip()
+    if not cleaned:
+        raise ValueError("Question must not be empty.")
+    answer = _chat_completion(
+        system=(
+            _CA_STYLE
+            + " Help draft clear professional text (email, note, summary). "
+            "Do not invent firm facts, figures, or citations. Keep tone "
+            "suitable for a CA firm."
+        ),
+        user=cleaned,
+        history=history,
+        model=settings.CHAT_MODEL_SIMPLE,
+        usage=usage,
+    )
+    return _meta(
+        answer,
+        source="general_knowledge",
+        grounded=False,
+        model=settings.CHAT_MODEL_SIMPLE,
+        confidence="medium",
+    )
+
+
+def answer_from_web(
+    question: str,
+    web_results: list[dict],
+    *,
+    history: list[dict] | None = None,
+    usage: UsageAccumulator | None = None,
+) -> dict:
+    cleaned = question.strip()
+    if not cleaned:
+        raise ValueError("Question must not be empty.")
+
+    if not web_results:
+        return _meta(
+            "Live web search returned no usable results for this question. "
+            "I cannot invent URLs or citations.",
+            source="web",
+            grounded=False,
+            model=settings.CHAT_MODEL,
+            confidence="low",
+        )
+
+    if not settings.OPENAI_API_KEY:
+        raise ValueError(
+            "OPENAI_API_KEY is missing. Set it in the project .env file."
+        )
+
+    context = _format_web_context(web_results)
+    answer = _chat_completion(
+        system=(
+            _CA_STYLE
+            + " Use ONLY the provided web search results. Prefer official "
+            "Indian sources (Income Tax, GST, CBIC, MCA, RBI, SEBI, ICAI, "
+            "e-Gazette). Include markdown links to provided URLs and dates "
+            "when available. Never invent URLs. State this is internet "
+            "research, not firm-document evidence. Note effective-date "
+            "uncertainty when unclear."
+        ),
+        user=f"Web results:\n{context}\n\nQuestion: {cleaned}",
+        history=history,
+        model=settings.CHAT_MODEL_COMPLEX,
+        usage=usage,
+    )
+    return _meta(
+        answer,
+        source="web",
+        grounded=False,
+        model=settings.CHAT_MODEL_COMPLEX,
+        web_sources=web_results,
+        confidence="medium",
+    )
+
+
+def answer_hybrid(
+    question: str,
+    hits: list[dict],
+    web_results: list[dict],
+    *,
+    history: list[dict] | None = None,
+    usage: UsageAccumulator | None = None,
+) -> dict:
+    cleaned = question.strip()
+    if not cleaned:
+        raise ValueError("Question must not be empty.")
+
+    sources = _firm_sources(hits)
+    if not hits and not web_results:
+        return _insufficient_response(
+            "I could not find enough firm-document or web evidence "
+            "to answer that question.",
+            sources=[],
+        )
+
+    if not settings.OPENAI_API_KEY:
+        raise ValueError(
+            "OPENAI_API_KEY is missing. Set it in the project .env file."
+        )
+
+    firm_context = _format_firm_context(hits) if hits else "(none)"
+    web_context = _format_web_context(web_results) if web_results else "(none)"
+    answer = _chat_completion(
+        system=(
+            _CA_STYLE
+            + " Hybrid answer. Use sections:\n"
+            "1) Public / internet research\n"
+            "2) Firm document evidence\n"
+            "Never claim internet data verifies private firm records. "
+            "Cite only provided paths/pages/URLs. If one side is missing, say so."
+        ),
+        user=(
+            f"Firm document context:\n{firm_context}\n\n"
+            f"Web results:\n{web_context}\n\n"
+            f"Question: {cleaned}"
+        ),
+        history=history,
+        model=settings.CHAT_MODEL_COMPLEX,
+        usage=usage,
+    )
+    answer, legal_warnings = apply_legal_verifier(
+        answer,
+        retrieved_texts=[h.get("text") or "" for h in hits],
+        question=cleaned,
+        enabled=settings.LEGAL_VERIFIER_ENABLED,
+    )
+    return _meta(
+        answer,
+        source="hybrid",
+        grounded=False,
+        model=settings.CHAT_MODEL_COMPLEX,
+        sources=sources if hits else [],
+        web_sources=web_results,
+        confidence="medium",
+        firm_evidence_present=bool(hits),
+        web_evidence_present=bool(web_results),
+        warnings=legal_warnings,
+    )
+
+
+def web_search_unavailable_message(
+    question: str,
+    *,
+    history: list[dict] | None = None,
+    usage: UsageAccumulator | None = None,
+) -> dict:
+    cleaned = question.strip()
+    general = answer_professional(
+        "Explain any timeless background for this topic, and clearly say "
+        "that live internet search is unavailable so current amendments, "
+        "notifications, or news cannot be verified right now.\n\n"
+        f"Topic/question: {cleaned}",
+        history=history,
+        usage=usage,
+    )
+    general["answer"] = (
+        "Live web search is not configured on this server "
+        "(set SEARCH_PROVIDER=tavily and TAVILY_API_KEY). "
+        "I will not pretend to have browsed the internet.\n\n"
+        + general["answer"]
+    )
+    general["answer_type"] = "web"
+    general["answer_source"] = "web"
+    general["web_sources"] = []
+    general["grounded"] = False
+    return general
+
+
+def _is_hello(lower: str) -> bool:
+    return bool(
+        re.match(
+            r"^(hi+|hello+|hey+|good\s*(morning|evening|afternoon))\b",
+            lower,
+        )
+    )
+
+
+def _insufficient_response(
+    answer: str,
+    *,
+    sources: list[dict],
+    warnings: list[str] | None = None,
+) -> dict:
+    return _meta(
+        answer,
+        source="insufficient_evidence",
+        grounded=False,
+        model=settings.CHAT_MODEL,
+        sources=sources,
+        confidence="low",
+        warnings=warnings or [],
+    )
+
+
+def _meta(
+    answer: str,
+    *,
+    source: str,
+    grounded: bool,
+    model: str,
+    sources: list | None = None,
+    web_sources: list | None = None,
+    confidence: str | None = None,
+    warnings: list[str] | None = None,
+    **extra,
+) -> dict:
+    payload = {
+        "answer": answer,
+        "grounded": grounded,
+        "model": model,
+        "sources": sources or [],
+        "web_sources": web_sources or [],
+        "answer_type": source,
+        "answer_source": source,
+        "confidence": confidence,
+        "warnings": warnings or [],
+    }
+    payload.update(extra)
+    return payload
+
+
+def _firm_sources(hits: list[dict]) -> list[dict]:
+    return [
+        {
+            "document_id": hit.get("document_id"),
+            "relative_path": hit.get("relative_path"),
+            "page_number": hit.get("page_number"),
+            "chunk_id": hit.get("chunk_id"),
+            "score": hit.get("score"),
+        }
+        for hit in hits
+    ]
+
+
+def _format_firm_context(hits: list[dict]) -> str:
+    blocks = []
+    for index, hit in enumerate(hits, start=1):
+        path = hit.get("relative_path") or "unknown"
+        page = hit.get("page_number")
+        doc_id = hit.get("document_id")
+        text = hit.get("text") or ""
+        blocks.append(
+            f"[{index}] document_id={doc_id} path={path} page={page}\n{text}"
+        )
+    return "\n\n".join(blocks)
+
+
+def _format_web_context(web_results: list[dict]) -> str:
+    blocks = []
+    for index, item in enumerate(web_results, start=1):
+        blocks.append(
+            f"[{index}] title={item.get('title')}\n"
+            f"url={item.get('url')}\n"
+            f"domain={item.get('domain')}\n"
+            f"published={item.get('published_date')}\n"
+            f"snippet={item.get('snippet')}"
+        )
+    return "\n\n".join(blocks)
+
+
+def _is_insufficient_firm_answer(answer: str) -> bool:
+    lowered = answer.lower().strip()
+    if any(marker in lowered for marker in _INSUFFICIENT_FIRM_MARKERS):
+        return True
+    # Soft refusals often paraphrase ("do not know the content … from the
+    # indexed firm documents") without an exact canned marker string.
+    denies = any(
+        phrase in lowered
+        for phrase in (
+            "do not know",
+            "don't know",
+            "do not have",
+            "don't have",
+            "cannot find",
+            "could not find",
+            "no information",
+            "not reference",
+            "does not reference",
+            "do not reference",
+            "do not contain",
+            "does not contain",
+            "there is no",
+            "there are no",
+            "not present in",
+            "not found in",
+            "no such",
+        )
+    )
+    scoped = any(
+        phrase in lowered
+        for phrase in (
+            "indexed firm",
+            "provided context",
+            "provided documents",
+            "provided files",
+            "firm documents",
+            "document context",
+            "indexed documents",
+        )
+    )
+    return denies and scoped
+
+
+def _chat_completion(
+    *,
+    system: str,
+    user: str,
+    history: list[dict] | None = None,
+    model: str,
+    usage: UsageAccumulator | None = None,
+    max_tokens: int | None = None,
+) -> str:
+    messages: list[dict] = [{"role": "system", "content": system}]
+    for turn in history or []:
+        role = turn.get("role")
+        content = turn.get("content")
+        if role in {"user", "assistant"} and content:
+            messages.append({"role": role, "content": content})
+    messages.append({"role": "user", "content": user})
+
+    retries = max(0, int(settings.OPENAI_MAX_RETRIES))
+    last_exc: Exception | None = None
+    for _attempt in range(retries + 1):
+        try:
+            client = OpenAI(api_key=settings.OPENAI_API_KEY)
+            kwargs: dict = {
+                "model": model,
+                "messages": messages,
+                "temperature": 0,
+            }
+            if max_tokens is not None:
+                kwargs["max_tokens"] = max_tokens
+            response = client.chat.completions.create(**kwargs)
+            if usage is not None:
+                usage.add_from_response(response, model=model)
+            answer = (response.choices[0].message.content or "").strip()
+            if not answer:
+                raise ValueError("Chat model returned an empty answer.")
+            return answer
+        except (
+            AuthenticationError,
+            RateLimitError,
+            APIConnectionError,
+            APITimeoutError,
+            APIError,
+            ValueError,
+        ) as exc:
+            last_exc = exc
+            if isinstance(exc, AuthenticationError):
+                break
+            continue
+    raise ValueError(f"Chat model request failed: {last_exc}") from last_exc
