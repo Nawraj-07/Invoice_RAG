@@ -13,9 +13,18 @@ from openai import (
     RateLimitError,
 )
 
-from app.chat.legal_verifier import apply_legal_verifier
+from app.chat.citations import citation_prompt_addon, validate_claim_citations
+from app.chat.language import detect_language
+from app.chat.legal_verifier import apply_legal_verifier, threshold_prompt_block
+from app.chat.topic_checklists import checklist_prompt_addon
 from app.chat.tokens import UsageAccumulator
 from app.core.config import settings
+
+_ABSTENTION = {
+    "en": "I do not know from the indexed firm documents.",
+    "hi": "मुझे अनुक्रमित फर्म दस्तावेज़ों से यह जानकारी नहीं मिली।",
+    "hinglish": "Indexed firm documents mein yeh information nahi mili.",
+}
 
 _INSUFFICIENT_FIRM_MARKERS = (
     "do not know from the indexed firm documents",
@@ -131,6 +140,13 @@ def answer_conversational(
     )
 
 
+def abstention_message(question: str) -> str:
+    lang = detect_language(question)
+    if settings.REPLY_LANGUAGE_MATCH_ENABLED:
+        return _ABSTENTION.get(lang, _ABSTENTION["en"])
+    return _ABSTENTION["en"]
+
+
 def answer_firm_documents(
     question: str,
     hits: list[dict],
@@ -145,13 +161,32 @@ def answer_firm_documents(
     sources = _firm_sources(hits)
     if not hits:
         return _insufficient_response(
-            "I do not know from the indexed firm documents.",
+            abstention_message(cleaned),
             sources=[],
         )
 
     if not settings.OPENAI_API_KEY:
         raise ValueError(
             "OPENAI_API_KEY is missing. Set it in the project .env file."
+        )
+
+    lang = detect_language(cleaned)
+    lang_line = ""
+    if settings.REPLY_LANGUAGE_MATCH_ENABLED:
+        lang_line = (
+            f" Reply in the user's language/register ({lang}): "
+            "Hindi Devanagari for hi, Hinglish Latin for hinglish, "
+            "English for en — including any abstention."
+        )
+
+    extras = ""
+    if settings.CLAIM_CITATIONS_ENABLED:
+        extras += citation_prompt_addon()
+    if settings.THRESHOLD_INJECT_ENABLED:
+        extras += "\n" + threshold_prompt_block()
+    if settings.TOPIC_CHECKLISTS_ENABLED:
+        extras += checklist_prompt_addon(
+            cleaned, enabled=True
         )
 
     context = _format_firm_context(hits)
@@ -165,6 +200,8 @@ def answer_firm_documents(
             "absent from context, say clearly that you do not know from the "
             "indexed firm documents — do not assert firm-file absence as a "
             "positive finding from unrelated chunks. "
+            "Prefer statute/rules/guidance_note context over sample invoices "
+            "for legal mandatory-field questions. "
             "Write for a busy professional reader:\n"
             "1) Start with a one-sentence direct answer.\n"
             "2) Then give short bullet points for key facts "
@@ -178,6 +215,8 @@ def answer_firm_documents(
             "Only describe documents whose path appears in the context. "
             "If a mentioned PDF has no usable text in context (e.g. OCR-only), "
             "say that explicitly instead of reconstructing it from memory."
+            + lang_line
+            + extras
         ),
         user=f"Context:\n{context}\n\nQuestion: {cleaned}",
         history=history,
@@ -194,11 +233,16 @@ def answer_firm_documents(
         enabled=settings.LEGAL_VERIFIER_ENABLED,
     )
     if legal_warnings and _is_insufficient_firm_answer(answer):
-        # Verifier replaced the answer with a refusal — not firm-grounded.
         return _insufficient_response(
             answer,
             sources=[],
             warnings=legal_warnings,
+        )
+
+    cite_warnings: list[str] = []
+    if settings.CLAIM_CITATIONS_ENABLED:
+        answer, cite_warnings = validate_claim_citations(
+            answer, hits, enabled=True
         )
 
     top = float(hits[0].get("score") or 0)
@@ -209,7 +253,7 @@ def answer_firm_documents(
         model=settings.CHAT_MODEL,
         sources=sources,
         confidence="high" if top >= 0.6 else "medium",
-        warnings=legal_warnings,
+        warnings=[*legal_warnings, *cite_warnings],
     )
 
 
@@ -232,6 +276,16 @@ def answer_general_knowledge(
             model=settings.CHAT_MODEL,
         )
 
+    lang = detect_language(cleaned)
+    lang_line = ""
+    if settings.REPLY_LANGUAGE_MATCH_ENABLED:
+        lang_line = f" Reply in the user's language/register ({lang})."
+    extras = ""
+    if settings.THRESHOLD_INJECT_ENABLED:
+        extras += "\n" + threshold_prompt_block()
+    if settings.TOPIC_CHECKLISTS_ENABLED:
+        extras += checklist_prompt_addon(cleaned, enabled=True)
+
     answer = _chat_completion(
         system=(
             _CA_STYLE
@@ -240,7 +294,11 @@ def answer_general_knowledge(
             "Do not invent citations or URLs. For private firm/client facts, "
             "say you do not know. "
             "Never invent Act section numbers. CGST Act sections are only "
-            "within 1–174; if unsure that a section exists, say so."
+            "within 1–174; if unsure that a section exists, say so. "
+            "For audit/tax thresholds, state the Act name and year "
+            "(Income-tax Act, 1961 unless context says otherwise)."
+            + lang_line
+            + extras
         ),
         user=cleaned,
         history=history,
@@ -278,6 +336,16 @@ def answer_professional(
             "OPENAI_API_KEY is missing. Set it in the project .env file."
         )
 
+    lang = detect_language(cleaned)
+    lang_line = ""
+    if settings.REPLY_LANGUAGE_MATCH_ENABLED:
+        lang_line = f" Reply in the user's language/register ({lang})."
+    extras = ""
+    if settings.THRESHOLD_INJECT_ENABLED:
+        extras += "\n" + threshold_prompt_block()
+    if settings.TOPIC_CHECKLISTS_ENABLED:
+        extras += checklist_prompt_addon(cleaned, enabled=True)
+
     answer = _chat_completion(
         system=(
             _CA_STYLE
@@ -288,8 +356,12 @@ def answer_professional(
             "principle/provision (without inventing section numbers if unsure), "
             "practical example, exceptions, and limitations. "
             "Never invent Act section numbers. CGST Act sections run 1–174 only. "
+            "For tax audit / GST audit answers, state Act and applicable year "
+            "(Income-tax Act, 1961 vs any newer Act only if clearly applicable). "
             "If the question needs a current notification or amendment, say "
             "that live verification is required."
+            + lang_line
+            + extras
         ),
         user=cleaned,
         history=history,
