@@ -6,6 +6,7 @@ import re
 import time
 
 from app.chat.answer import (
+    abstention_message,
     answer_conversational,
     answer_firm_documents,
     answer_from_web,
@@ -153,7 +154,7 @@ def answer_question(
     elif route == ROUTE_FIRM:
         if not hits:
             insufficient_line = (
-                "I do not know from the indexed firm documents. "
+                f"{abstention_message(cleaned)} "
                 "No sufficiently relevant chunks were retrieved."
             )
             if (
