@@ -1,0 +1,53 @@
+{
+  "run_id": "20261126T052913Z_26c01df8",
+  "timestamp": "2026-11-26T05:29:33.815236+00:00",
+  "mode": "full",
+  "dataset_version": "d5_v1",
+  "config": {
+    "domain": null,
+    "category": "retrieval",
+    "live_answers": false,
+    "live_retrieval": true,
+    "domain_intelligence_enabled": true,
+    "limit": null
+  },
+  "totals": {
+    "total": 4,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 1
+  },
+  "metrics": {
+    "resolver_domain_accuracy": null,
+    "resolver_topic_accuracy": null,
+    "resolver_confusion_domain": {},
+    "calculation_pass_rate": null,
+    "retrieval_labelled_n": 3,
+    "retrieval_hit@3_avg": 1.0,
+    "retrieval_mrr_avg": 1.0,
+    "latency_ms": {
+      "avg": 5832.01,
+      "median": 5857.08,
+      "p95": 6057.9,
+      "n": 3
+    },
+    "live_answer_token_rows": 0
+  },
+  "by_domain": {},
+  "by_category": {
+    "retrieval": {
+      "total": 4,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "pass_rate": 1.0
+    }
+  },
+  "limitations": [
+    "Answer rubric is deterministic concept-coverage heuristic — not expert legal ground truth.",
+    "Retrieval labels are weak path-substrates from A20 where present; else unlabelled.",
+    "Embedding token costs are not included in usage.estimated_cost_usd.",
+    "Legal expected_answer_points are concept tags; expert_review_required where noted.",
+    "Live answer evaluation skipped (use --live-answers)."
+  ]
+}

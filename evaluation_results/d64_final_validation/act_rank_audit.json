@@ -1,0 +1,36 @@
+{
+  "purpose": "Stricter Act-vs-Rules ranking check beyond statutory_gst path substring Hit@k",
+  "method": "limit=10 hybrid retrieval with Domain Intelligence hints",
+  "findings": [
+    {
+      "id": "s16_act",
+      "question": "What are the eligibility and conditions for taking input tax credit under section 16 of the CGST Act?",
+      "cgst_act_ranks_in_top10": [7, 8, 9],
+      "top3": [
+        "CGST_Rules_Updated_18042018.pdf",
+        "Audit_Tax_0011.pdf",
+        "Audit_Tax_0009.pdf"
+      ],
+      "assessment": "Act is indexed and retrieved, but not top-3; Rules/practice often outrank Act text for s.16 wording."
+    },
+    {
+      "id": "s17_act",
+      "question": "What are blocked credits under section 17 of the CGST Act?",
+      "cgst_act_ranks_in_top10": [4, 6, 7],
+      "top3": [
+        "CGST_Rules_Updated_18042018.pdf",
+        "CGST_Rules_Updated_18042018.pdf",
+        "CGST_Rules_Updated_18042018.pdf"
+      ],
+      "assessment": "Act appears from rank 4; Rules dominate top-3."
+    },
+    {
+      "id": "r46_rules",
+      "question": "What are the mandatory fields on a GST tax invoice under Rule 46 of the CGST Rules?",
+      "cgst_act_ranks_in_top10": [],
+      "cgst_rules_top3": true,
+      "assessment": "Correct Rules dominance for Rule 46."
+    }
+  ],
+  "implication": "Broad statutory_gst Hit@3 can overstate Act-specific precision. Document as known limitation; no architecture change in D6.4."
+}

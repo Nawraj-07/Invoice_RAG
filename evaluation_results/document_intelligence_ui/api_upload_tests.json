@@ -1,0 +1,62 @@
+{
+  "uploads": [
+    {
+      "file": "sample.pdf",
+      "status": 200,
+      "body": "{\"documents\":[{\"id\":10,\"scope\":\"chat\",\"client_id\":null,\"original_filename\":\"sample.pdf\",\"mime_type\":\"application/pdf\",\"size_bytes\":45,\"page_count\":0,\"classification\":null,\"status\":\"uploaded\",\"error_message\":null,\"expires_at\":\"2026-12-26T09:"
+    },
+    {
+      "file": "sample.docx",
+      "status": 200,
+      "body": "{\"documents\":[{\"id\":11,\"scope\":\"chat\",\"client_id\":null,\"original_filename\":\"sample.docx\",\"mime_type\":\"application/vnd.openxmlformats-officedocument.wordprocessingml.document\",\"size_bytes\":502,\"page_count\":null,\"classification\":null,\"status\""
+    },
+    {
+      "file": "sample.xlsx",
+      "status": 200,
+      "body": "{\"documents\":[{\"id\":12,\"scope\":\"chat\",\"client_id\":null,\"original_filename\":\"sample.xlsx\",\"mime_type\":\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\",\"size_bytes\":434,\"page_count\":null,\"classification\":null,\"status\":\"uplo"
+    },
+    {
+      "file": "sample.csv",
+      "status": 200,
+      "body": "{\"documents\":[{\"id\":13,\"scope\":\"chat\",\"client_id\":null,\"original_filename\":\"sample.csv\",\"mime_type\":\"text/csv\",\"size_bytes\":12,\"page_count\":null,\"classification\":null,\"status\":\"uploaded\",\"error_message\":null,\"expires_at\":\"2026-12-26T09:47:4"
+    }
+  ],
+  "reject_exe": {
+    "ok": false,
+    "error": "Rejected format: .exe"
+  },
+  "reject_oversize": {
+    "ok": false,
+    "error": "File exceeds 26214400 bytes."
+  },
+  "api_reject_exe": {
+    "status": 400,
+    "body": "{\"detail\":\"x.exe: Rejected format: .exe\"}"
+  },
+  "listed": 4,
+  "statuses": [
+    {
+      "file": "sample.csv",
+      "status": "uploaded",
+      "id": 13
+    },
+    {
+      "file": "sample.xlsx",
+      "status": "uploaded",
+      "id": 12
+    },
+    {
+      "file": "sample.docx",
+      "status": "uploaded",
+      "id": 11
+    },
+    {
+      "file": "sample.pdf",
+      "status": "uploaded",
+      "id": 10
+    }
+  ],
+  "polled_status": "ready",
+  "delete_status": 200,
+  "delete_body": "{\"document_id\":10,\"deleted\":true}"
+}

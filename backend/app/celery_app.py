@@ -17,4 +17,10 @@ celery_app.conf.update(
     task_track_started=True,
     result_expires=3600,
     broker_connection_retry_on_startup=True,
+    beat_schedule={
+        "purge-expired-uploads-hourly": {
+            "task": "ca_agent.purge_expired_uploads",
+            "schedule": 3600.0,
+        },
+    },
 )

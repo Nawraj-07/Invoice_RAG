@@ -1,0 +1,36 @@
+{
+  "steps": [
+    {
+      "conv": 200
+    },
+    {
+      "upload": 200,
+      "body": "{\"documents\":[{\"id\":14,\"scope\":\"chat\",\"client_id\":null,\"original_filename\":\"d8_sample_invoice.pdf\",\"mime_type\":\"application/pdf\",\"size_bytes\":842,\"page_count\":1,\"classification\":null,\"status\":\"uploaded\",\"error_message\":null,\"expires_at\":\"2026-12-26T10:03:22.891194+00:00\",\"created_at\":\"2026-11-26T10:"
+    },
+    {
+      "final_status": "ready",
+      "document_id": 14
+    }
+  ],
+  "chat": {
+    "status": 200,
+    "answer_source": "uploaded_documents",
+    "route": "uploaded_documents",
+    "answer_preview": "The invoice number is INV-D8-998877 and the total amount payable is INR 42750.00 (d8_sample_invoice.pdf p.1).",
+    "mentions_invoice": true,
+    "mentions_amount": true,
+    "hits": 1
+  },
+  "firm_chat": {
+    "status": 200,
+    "answer_source": "general_knowledge",
+    "route": "professional",
+    "answer_preview": "**General Knowledge** (not from firm documents; needs CA verification for current law):\n\nWorking capital is the difference between a company's current assets and current liabilities, indicating its short-term financial health and operationa"
+  },
+  "qdrant": {
+    "firm_collection": "invoice_rag_chunks",
+    "firm_points": 141156,
+    "upload_collection": "ca_agent_uploads",
+    "upload_points": 8
+  }
+}

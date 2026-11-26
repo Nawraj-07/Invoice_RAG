@@ -1,0 +1,14 @@
+{
+  "failed": [],
+  "skipped": [
+    {
+      "suite": "host_pytest_collection",
+      "reason": "Local Windows Python missing openai/qdrant_client/pydantic_settings; tests executed inside ca_agent_api instead."
+    }
+  ],
+  "container_pytest": {
+    "passed": 86,
+    "failed": 0,
+    "skipped": 0
+  }
+}

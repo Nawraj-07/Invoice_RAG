@@ -6,13 +6,23 @@ import {
   useRef,
 } from "react";
 
+import type { AttachmentItem } from "../uploadConfig";
+import { AttachmentButton } from "./AttachmentButton";
+import { AttachmentPreview } from "./AttachmentPreview";
+
 type Props = {
   value: string;
   loading: boolean;
   onChange: (value: string) => void;
   onSubmit: () => void;
   onPreviewHits?: () => void;
+  onAttachFiles?: (files: File[]) => void;
+  attachments?: AttachmentItem[];
+  onRemoveFromChat?: (localId: string) => void;
+  onDeleteUploaded?: (localId: string) => void;
   sticky?: boolean;
+  readyCount?: number;
+  attachDisabled?: boolean;
 };
 
 export function MessageComposer({
@@ -21,7 +31,13 @@ export function MessageComposer({
   onChange,
   onSubmit,
   onPreviewHits,
+  onAttachFiles,
+  attachments = [],
+  onRemoveFromChat,
+  onDeleteUploaded,
   sticky = false,
+  readyCount = 0,
+  attachDisabled = false,
 }: Props) {
   const ref = useRef<HTMLTextAreaElement>(null);
 
@@ -51,58 +67,80 @@ export function MessageComposer({
       onSubmit={handleSubmit}
     >
       <div className="composer-box">
-        <textarea
-          ref={ref}
-          value={value}
-          onChange={(event: ChangeEvent<HTMLTextAreaElement>) =>
-            onChange(event.target.value)
-          }
-          onKeyDown={onKeyDown}
-          placeholder="Ask anything about accounting, finance, audit..."
-          rows={1}
-          disabled={loading}
-          aria-label="Message"
-        />
-        <div className="composer-actions">
-          {onPreviewHits ? (
-            <button
-              type="button"
-              className="ghost-btn"
-              disabled={loading || !value.trim()}
-              onClick={onPreviewHits}
-              title="Preview retrieval hits without generating an answer"
-            >
-              Preview
-            </button>
+        {attachments.length && onRemoveFromChat ? (
+          <AttachmentPreview
+            items={attachments}
+            onRemoveFromChat={onRemoveFromChat}
+            onDeleteUploaded={onDeleteUploaded}
+            variant="inline"
+          />
+        ) : null}
+
+        <div className="composer-row">
+          {onAttachFiles ? (
+            <div className="composer-attach">
+              <AttachmentButton
+                disabled={loading || attachDisabled}
+                onFiles={onAttachFiles}
+              />
+            </div>
           ) : null}
-          <button
-            type="submit"
-            className="send-btn"
-            disabled={loading || !value.trim()}
-            aria-label="Send message"
-            title="Send"
-          >
-            {loading ? (
-              <span className="spinner" aria-hidden />
-            ) : (
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden
+          <textarea
+            ref={ref}
+            value={value}
+            onChange={(event: ChangeEvent<HTMLTextAreaElement>) =>
+              onChange(event.target.value)
+            }
+            onKeyDown={onKeyDown}
+            placeholder="Ask anything about accounting, finance, audit..."
+            rows={1}
+            disabled={loading}
+            aria-label="Message"
+          />
+          <div className="composer-actions">
+            {onPreviewHits ? (
+              <button
+                type="button"
+                className="ghost-btn"
+                disabled={loading || !value.trim()}
+                onClick={onPreviewHits}
+                title="Preview retrieval hits without generating an answer"
               >
-                <path
-                  d="M3.4 20.4 21 12 3.4 3.6 3 10.4 15 12 3 13.6l.4 6.8Z"
-                  fill="currentColor"
-                />
-              </svg>
-            )}
-          </button>
+                Preview
+              </button>
+            ) : null}
+            <button
+              type="submit"
+              className="send-btn"
+              disabled={loading || !value.trim()}
+              aria-label="Send message"
+              title="Send"
+            >
+              {loading ? (
+                <span className="spinner" aria-hidden />
+              ) : (
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden
+                >
+                  <path
+                    d="M3.4 20.4 21 12 3.4 3.6 3 10.4 15 12 3 13.6l.4 6.8Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              )}
+            </button>
+          </div>
         </div>
       </div>
       <p className="composer-hint">
-        Enter to send · Shift+Enter for a new line
+        {readyCount > 0
+          ? `${readyCount} ready attachment${readyCount === 1 ? "" : "s"} · `
+          : ""}
+        Paperclip to attach · Enter to send · Shift+Enter for a new line
       </p>
     </form>
   );

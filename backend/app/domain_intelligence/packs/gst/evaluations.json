@@ -126,6 +126,16 @@
       "expected_route": "calculation",
       "expected_concepts": ["gst calc"],
       "evaluation_notes": "Should prefer calculation route; topic mapping secondary. Do not force wrong statutory lecture."
+    },
+    {
+      "id": "gst_eval_registration_18",
+      "question": "When is GST registration required?",
+      "expected_domain": "gst",
+      "expected_topic": "gst_registration",
+      "expected_concepts": [
+        "registration",
+        "verify thresholds"
+      ]
     }
   ]
 }

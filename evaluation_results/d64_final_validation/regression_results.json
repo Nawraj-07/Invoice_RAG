@@ -1,0 +1,18 @@
+{
+  "suite": "D6.4 regression",
+  "environment": "ca_agent_api container; PYTHONPATH=/app; pytest installed ad hoc",
+  "command": "python -m pytest tests/test_retrieve_d6.py tests/test_retrieve_d62.py tests/test_citations_d6.py tests/test_domain_resolver.py tests/test_domain_packs.py tests/test_evaluation_d5.py tests/test_citations.py tests/test_calc.py tests/test_domain_pipeline_d4.py -q",
+  "result": "86 passed, 0 failed, 0 skipped",
+  "notes": [
+    "Host pytest collection failed due to missing local deps (openai/qdrant_client/pydantic_settings); container run is authoritative.",
+    "Added D6.4 resolver tests for Form16 vs CGST s.16 and GST registration.",
+    "OpenAPI routes preserved: /chat, /health, ingest family (13 paths). Calculation/writing remain chat-routed capabilities, not separate HTTP routes."
+  ],
+  "api_compatibility": {
+    "health": "200 ok",
+    "frontend_8080": "200",
+    "chat_route_present": true,
+    "qdrant_points": 141156,
+    "celery_ping": "pong"
+  }
+}

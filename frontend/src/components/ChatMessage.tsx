@@ -2,6 +2,7 @@ import { Ref, useState } from "react";
 
 import { formatAnswerHtml } from "../formatAnswer";
 import type { ChatMessage as Message } from "../types";
+import { MessageAttachments } from "./MessageAttachments";
 import { SourceReferences } from "./SourceReferences";
 
 type Props = {
@@ -13,6 +14,7 @@ type Props = {
 export function ChatMessage({ message, onRetry, anchorRef }: Props) {
   const [copied, setCopied] = useState(false);
   const isUser = message.role === "user";
+  const attachments = message.attachments ?? [];
 
   async function copy() {
     try {
@@ -34,7 +36,12 @@ export function ChatMessage({ message, onRetry, anchorRef }: Props) {
       <div className="bubble-inner">
         <div className="bubble-role">{isUser ? "You" : "CA Agent"}</div>
         {isUser ? (
-          <div className="bubble-text">{message.content}</div>
+          <div className="bubble-user-block">
+            {attachments.length ? (
+              <MessageAttachments items={attachments} />
+            ) : null}
+            <div className="bubble-text">{message.content}</div>
+          </div>
         ) : message.error ? (
           <div className="bubble-error">
             <p>{message.error}</p>

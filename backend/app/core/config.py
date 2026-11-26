@@ -98,6 +98,31 @@ class Settings(BaseSettings):
     DOMAIN_ANSWER_TEMPLATES_ENABLED: bool = True
     DOMAIN_RETRIEVAL_HINTS_ENABLED: bool = True
 
+    # Document Intelligence (uploaded client/chat docs — isolated from firm corpus)
+    UPLOAD_ROOT: Path = PROJECT_ROOT / "uploads"
+    QDRANT_UPLOAD_COLLECTION: str = "ca_agent_uploads"
+    # When True, all /chat calls need a Bearer key. Upload routes always require auth.
+    AUTH_REQUIRED: bool = False
+    BOOTSTRAP_ADMIN_TOKEN: str = ""
+    UPLOAD_MAX_FILE_BYTES: int = 25 * 1024 * 1024
+    UPLOAD_MAX_FILES_PER_BATCH: int = 10
+    UPLOAD_MAX_BATCH_BYTES: int = 100 * 1024 * 1024
+    UPLOAD_MAX_PDF_PAGES: int = 200
+    UPLOAD_RETENTION_DAYS: int = 30
+    CLAMAV_HOST: str = "clamav"
+    CLAMAV_PORT: int = 3310
+    CLAMAV_ENABLED: bool = True
+    CLAMAV_FAIL_OPEN: bool = False
+    DOCLING_ENABLED: bool = False
+    PADDLE_OCR_ENABLED: bool = True
+    UPLOAD_PROCESSING_TIMEOUT_SECONDS: int = 600
+    # D8.2 vision (gpt-4o-mini is multimodal; override if needed)
+    VISION_MODEL: str = "gpt-4o-mini"
+    VISION_MAX_IMAGES_PER_REQUEST: int = 10
+    UPLOAD_MAX_IMAGE_EDGE: int = 10000
+    UPLOAD_MAX_IMAGE_PIXELS: int = 40_000_000
+    VISION_MAX_EDGE_PX: int = 2048
+
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
         env_file_encoding="utf-8",

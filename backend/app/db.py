@@ -26,5 +26,18 @@ def init_db() -> None:
     from app.models.document_page import DocumentPage  # noqa: F401
     from app.models.document_chunk import DocumentChunk  # noqa: F401
     from app.models.ingest_progress import IngestProgress  # noqa: F401
+    # Document Intelligence tenancy + upload lifecycle (create_all for local;
+    # production FTS generated columns still require Alembic d70_003).
+    from app.models.user import ApiKey, User  # noqa: F401
+    from app.models.bootstrap_state import BootstrapState  # noqa: F401
+    from app.models.client import Client, ClientMember  # noqa: F401
+    from app.models.conversation import Conversation, ConversationMessage  # noqa: F401
+    from app.models.uploaded_document import (  # noqa: F401
+        ConversationDocument,
+        DocumentProcessingJob,
+        UploadedDocument,
+        UploadedDocumentChunk,
+        UploadedDocumentPage,
+    )
 
     Base.metadata.create_all(engine)

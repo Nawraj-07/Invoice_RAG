@@ -10,6 +10,8 @@ from app.ingest.parse_service import parse_document
 from app.ingest.chunk_service import chunk_document
 from app.ingest.embed_service import embed_document
 from app.ingest.run_service import run_ingest_batch
+# Ensure all ORM tables (incl. tenancy FKs) are registered for worker tasks.
+import app.models  # noqa: F401
 
 logger = get_task_logger(__name__)
 
@@ -105,5 +107,50 @@ def ingest_wave_task(
             session=session,
             wave_name=wave_name,
         )
+    finally:
+        session.close()
+
+
+@celery_app.task(
+    name="ca_agent.process_uploaded_document",
+    bind=True,
+    autoretry_for=(Exception,),
+    retry_backoff=True,
+    retry_kwargs={"max_retries": 2},
+    soft_time_limit=600,
+    time_limit=720,
+)
+def process_uploaded_document_task(self, document_id: int) -> dict:
+    """Validate → extract → chunk → embed into ca_agent_uploads."""
+    from app.document_intelligence.pipeline import process_uploaded_document
+
+    session = SessionLocal()
+    try:
+        logger.info("process_uploaded_document id=%s", document_id)
+        return process_uploaded_document(
+            document_id,
+            session,
+            celery_task_id=getattr(self.request, "id", None),
+        )
+    finally:
+        session.close()
+
+
+@celery_app.task(
+    name="ca_agent.purge_expired_uploads",
+    bind=True,
+    autoretry_for=(Exception,),
+    retry_backoff=True,
+    retry_kwargs={"max_retries": 3},
+)
+def purge_expired_uploads_task(self) -> dict:
+    """Hourly retention sweep for expired uploaded documents."""
+    from app.document_intelligence.retention import mark_expired_and_purge
+
+    session = SessionLocal()
+    try:
+        result = mark_expired_and_purge(session, limit=100)
+        logger.info("purge_expired_uploads purged=%s", result.get("purged"))
+        return result
     finally:
         session.close()

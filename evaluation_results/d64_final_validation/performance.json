@@ -1,0 +1,249 @@
+{
+  "conditions": "docker ca_agent_api; warm-up 3 queries; sequential measured pass",
+  "total_latency_ms": {
+    "n": 18,
+    "avg": 1260.9,
+    "median": 735.84,
+    "p95": 2548.5,
+    "min": 440.08,
+    "max": 2732.4
+  },
+  "fts_ms": {
+    "n": 18,
+    "avg": 195.52,
+    "median": 8.19,
+    "p95": 734.06,
+    "min": 4.28,
+    "max": 841.76
+  },
+  "dense_ms": {
+    "n": 18,
+    "avg": 61.98,
+    "median": 59.48,
+    "p95": 105.02,
+    "min": 25.43,
+    "max": 112.47
+  },
+  "embed_ms": {
+    "n": 18,
+    "avg": 494.14,
+    "median": 449.82,
+    "p95": 503.59,
+    "min": 384.56,
+    "max": 1442.14
+  },
+  "rerank_ms": {
+    "n": 18,
+    "avg": 3.7,
+    "median": 3.66,
+    "p95": 4.88,
+    "min": 1.29,
+    "max": 9.17
+  },
+  "sql_fts_sample_ms": 66.02,
+  "historical_d63": {
+    "sql_fts_sample_ms": 3,
+    "avg_fts_ms": 412,
+    "avg_total_ms": 1800
+  },
+  "rows": [
+    {
+      "question": "What are the eligibility and conditions for taking input tax credit under section 16 of the CGST Act?",
+      "latency_ms": 2245.19,
+      "timings_ms": {
+        "embed_ms": 473.99,
+        "dense_ms": 47.3,
+        "fts_ms": 628.11,
+        "rerank_ms": 4.48,
+        "total_ms": 2244.78
+      }
+    },
+    {
+      "question": "When can a registered person claim GST input tax credit?",
+      "latency_ms": 2732.4,
+      "timings_ms": {
+        "embed_ms": 449.81,
+        "dense_ms": 25.43,
+        "fts_ms": 841.76,
+        "rerank_ms": 4.88,
+        "total_ms": 2731.56
+      }
+    },
+    {
+      "question": "CGST Act section 16 ke under ITC claim karne ki conditions kya hain?",
+      "latency_ms": 2266.9,
+      "timings_ms": {
+        "embed_ms": 449.84,
+        "dense_ms": 47.61,
+        "fts_ms": 734.06,
+        "rerank_ms": 3.84,
+        "total_ms": 2266.64
+      }
+    },
+    {
+      "question": "What are blocked credits under section 17 of the CGST Act?",
+      "latency_ms": 2548.5,
+      "timings_ms": {
+        "embed_ms": 503.59,
+        "dense_ms": 70.15,
+        "fts_ms": 599.8,
+        "rerank_ms": 3.35,
+        "total_ms": 2548.18
+      }
+    },
+    {
+      "question": "How should I use GSTR-2B when checking ITC?",
+      "latency_ms": 2269.34,
+      "timings_ms": {
+        "embed_ms": 465.8,
+        "dense_ms": 27.15,
+        "fts_ms": 621.27,
+        "rerank_ms": 3.15,
+        "total_ms": 2269.01
+      }
+    },
+    {
+      "question": "How does GSTR-3B relate to ITC and tax liability?",
+      "latency_ms": 1821.96,
+      "timings_ms": {
+        "embed_ms": 384.56,
+        "dense_ms": 82.63,
+        "fts_ms": 14.75,
+        "rerank_ms": 3.94,
+        "total_ms": 1821.65
+      }
+    },
+    {
+      "question": "When is GST registration required?",
+      "latency_ms": 440.08,
+      "timings_ms": {
+        "embed_ms": 393.56,
+        "dense_ms": 37.59,
+        "fts_ms": 4.37,
+        "rerank_ms": 3.85,
+        "total_ms": 439.69
+      }
+    },
+    {
+      "question": "What is the difference between TDS and TCS under Income-tax Act?",
+      "latency_ms": 527.42,
+      "timings_ms": {
+        "embed_ms": 464.52,
+        "dense_ms": 55.35,
+        "fts_ms": 4.46,
+        "rerank_ms": 2.31,
+        "total_ms": 527.05
+      }
+    },
+    {
+      "question": "State the main tax audit rules under section 44AB.",
+      "latency_ms": 471.67,
+      "timings_ms": {
+        "embed_ms": 414.06,
+        "dense_ms": 44.98,
+        "fts_ms": 7.41,
+        "rerank_ms": 3.47,
+        "total_ms": 470.47
+      }
+    },
+    {
+      "question": "Who must pay advance tax and when?",
+      "latency_ms": 457.76,
+      "timings_ms": {
+        "embed_ms": 400.53,
+        "dense_ms": 46.39,
+        "fts_ms": 4.89,
+        "rerank_ms": 4.1,
+        "total_ms": 456.78
+      }
+    },
+    {
+      "question": "What is sufficient appropriate audit evidence?",
+      "latency_ms": 1526.73,
+      "timings_ms": {
+        "embed_ms": 1442.14,
+        "dense_ms": 75.35,
+        "fts_ms": 6.89,
+        "rerank_ms": 1.52,
+        "total_ms": 1526.43
+      }
+    },
+    {
+      "question": "Key procedures for bank reconciliation statement audit?",
+      "latency_ms": 1841.81,
+      "timings_ms": {
+        "embed_ms": 410.15,
+        "dense_ms": 75.32,
+        "fts_ms": 8.71,
+        "rerank_ms": 3.93,
+        "total_ms": 1841.29
+      }
+    },
+    {
+      "question": "How should a bank auditor review long-outstanding suspense entries?",
+      "latency_ms": 900.01,
+      "timings_ms": {
+        "embed_ms": 426.38,
+        "dense_ms": 112.47,
+        "fts_ms": 7.71,
+        "rerank_ms": 2.38,
+        "total_ms": 899.68
+      }
+    },
+    {
+      "question": "How is the first statutory auditor appointed under section 139(6)?",
+      "latency_ms": 477.89,
+      "timings_ms": {
+        "embed_ms": 407.23,
+        "dense_ms": 56.17,
+        "fts_ms": 8.66,
+        "rerank_ms": 4.42,
+        "total_ms": 477.41
+      }
+    },
+    {
+      "question": "Board responsibilities if first auditor appointment fails?",
+      "latency_ms": 565.87,
+      "timings_ms": {
+        "embed_ms": 468.64,
+        "dense_ms": 74.94,
+        "fts_ms": 10.51,
+        "rerank_ms": 9.17,
+        "total_ms": 565.25
+      }
+    },
+    {
+      "question": "How is working capital calculated from current assets and liabilities?",
+      "latency_ms": 571.67,
+      "timings_ms": {
+        "embed_ms": 460.46,
+        "dense_ms": 105.02,
+        "fts_ms": 4.28,
+        "rerank_ms": 1.29,
+        "total_ms": 571.42
+      }
+    },
+    {
+      "question": "Explain straight line versus WDV depreciation.",
+      "latency_ms": 532.49,
+      "timings_ms": {
+        "embed_ms": 459.65,
+        "dense_ms": 62.8,
+        "fts_ms": 5.83,
+        "rerank_ms": 3.36,
+        "total_ms": 532.18
+      }
+    },
+    {
+      "question": "What is current ratio if CA 200000 and CL 100000?",
+      "latency_ms": 498.5,
+      "timings_ms": {
+        "embed_ms": 419.6,
+        "dense_ms": 68.96,
+        "fts_ms": 5.85,
+        "rerank_ms": 3.09,
+        "total_ms": 498.11
+      }
+    }
+  ]
+}

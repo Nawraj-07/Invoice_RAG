@@ -1,0 +1,80 @@
+[
+  {
+    "case_id": "d62_gst_hinglish_09",
+    "category": "retrieval",
+    "passed": null,
+    "skipped": true,
+    "skip_reason": "unlabelled_relevance",
+    "scores": {},
+    "details": {
+      "note": "No reliable relevance labels — not scored."
+    },
+    "errors": [],
+    "latency_ms": null,
+    "tokens": {}
+  },
+  {
+    "case_id": "d62_it_hinglish_05",
+    "category": "retrieval",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0
+    },
+    "details": {
+      "paths": [
+        "Audit_Tax/Audit_Tax_0002.pdf",
+        "Audit_Tax/Audit_Tax_0002.pdf",
+        "Audit_Tax/Audit_Tax_0002.pdf",
+        "Audit_Tax/Audit_Tax_0004.pdf",
+        "Audit_Tax/Audit_Tax_0004.pdf"
+      ]
+    },
+    "errors": [],
+    "latency_ms": 7979.9,
+    "tokens": {}
+  },
+  {
+    "case_id": "d62_cl_hinglish_04",
+    "category": "retrieval",
+    "passed": null,
+    "skipped": true,
+    "skip_reason": "unlabelled_relevance",
+    "scores": {},
+    "details": {
+      "note": "No reliable relevance labels — not scored."
+    },
+    "errors": [],
+    "latency_ms": null,
+    "tokens": {}
+  },
+  {
+    "case_id": "d62_acc_hinglish_05",
+    "category": "resolver",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "route_match": 1.0,
+      "conceptual_calc": 1.0
+    },
+    "details": {
+      "predicted_domain": "accounting",
+      "predicted_topic": "working_capital",
+      "predicted_status": "resolved",
+      "confidence": 1.0,
+      "reason": "Selected accounting/working_capital with heuristic score 105.0.",
+      "predicted_route": "professional",
+      "calc_raw_ok": null,
+      "detected_language": "hinglish"
+    },
+    "errors": [],
+    "latency_ms": 2.74,
+    "tokens": {}
+  }
+]

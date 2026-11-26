@@ -95,8 +95,11 @@
       "retrieval_hints": {
         "search_terms": ["GST tax invoice Rule 46 mandatory particulars"],
         "preferred_doc_types": ["rules", "statute", "sample"],
+        "excluded_doc_types": [],
+        "path_boost_substrings": ["GST", "CGST", "Audit_Tax", "sample_"],
+        "path_ban_substrings": ["Guidance Note on Audit of Banks", "Audit of Banks"],
         "force_firm_retrieve": false,
-        "guidance": "Samples illustrate; do not treat sample T&Cs as statute."
+        "guidance": "Prefer GST/rules/sample paths; avoid bank Guidance Note as primary Rule 46 source. Samples illustrate; do not treat sample T&Cs as statute. Primary CGST Rules PDF may be absent from corpus."
       },
       "answer_template": "List Rule 46 themes as verify-current; separate commercial extras; cite firm sample only as illustration.",
       "checklist_ids": ["gst_tax_invoice_verification"],
@@ -230,7 +233,7 @@
       "name": "E-way bills",
       "description": "E-way bill generation / validity themes for movement of goods.",
       "aliases": ["e-way bill", "eway bill", "e way bill"],
-      "keywords": ["movement of goods", "Part A", "Part B", "validity"],
+      "keywords": ["movement of goods", "e-way bill part a", "e-way bill part b", "validity"],
       "related_topics": ["e_invoicing", "tax_invoice"],
       "legal_references": [
         {
@@ -247,6 +250,43 @@
       "answer_template": "Explain purpose; thresholds/validity require verification; practical compliance checks.",
       "checklist_ids": ["gst_tax_invoice_verification"],
       "evaluation_ids": ["gst_eval_eway_14", "gst_eval_ambiguous_15"],
+      "calculation_handlers": []
+    },
+    {
+      "id": "gst_registration",
+      "name": "GST registration",
+      "description": "When GST registration is required and related compliance themes — verify current thresholds.",
+      "aliases": [
+        "gst registration",
+        "registration under gst",
+        "gst registration required"
+      ],
+      "keywords": [
+        "aggregate turnover",
+        "compulsory registration",
+        "voluntary registration"
+      ],
+      "related_topics": ["tax_invoice", "gstr1"],
+      "legal_references": [
+        {
+          "reference_type": "Section",
+          "identifier": "CGST Act registration provisions",
+          "verification_status": "needs_review",
+          "notes": "Thresholds and compulsory cases change — verify current statute/notifications."
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "GST registration aggregate turnover",
+          "compulsory registration under GST"
+        ],
+        "preferred_doc_types": ["statute", "rules", "guidance_note"],
+        "path_boost_substrings": ["GST", "CGST", "statutory_gst"],
+        "path_ban_substrings": ["Guidance Note on Audit of Banks", "Audit of Banks"]
+      },
+      "answer_template": "High-level registration themes; disclose that thresholds/compulsory cases require current verification; do not invent turnover limits.",
+      "checklist_ids": ["gst_tax_invoice_verification"],
+      "evaluation_ids": ["gst_eval_registration_18"],
       "calculation_handlers": []
     }
   ]

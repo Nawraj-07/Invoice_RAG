@@ -1,0 +1,737 @@
+{
+  "n": 10,
+  "pass_rate_hit@3": 1.0,
+  "hit@1": 1.0,
+  "hit@3": 1.0,
+  "mrr": 1.0,
+  "avg_latency_ms": 4723.55,
+  "cases": [
+    {
+      "id": "gst_s16_exact",
+      "q": "What are the eligibility and conditions for taking input tax credit under section 16 of the CGST Act?",
+      "expect_substr": [
+        "CGST_Act",
+        "statutory_gst"
+      ],
+      "expect_doc_types": [
+        "statute"
+      ],
+      "topic": "itc",
+      "domain_id": "gst",
+      "topic_id": "itc",
+      "latency_ms": 8839.77,
+      "timings_ms": {
+        "embed_ms": 646.1,
+        "dense_ms": 717.2,
+        "fts_ms": 5716.42,
+        "rerank_ms": 4.77,
+        "total_ms": 8839.27
+      },
+      "top": [
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 53,
+          "score": 2.3586843400000004,
+          "chunk_id": 173562,
+          "preview": " \n50 \n(2) \nEvery registered person shall furnish the details, if any, required under sub-section \n(5) of section 38 electronically in FORM GSTR-2.  \n(3) \nThe registered person shal"
+        },
+        {
+          "relative_path": "Audit_Tax/Audit_Tax_0011.pdf",
+          "doc_type": "other",
+          "page_number": 1,
+          "score": 0.79,
+          "chunk_id": 12671,
+          "preview": "r Jo lunourc Jo ernleN\n'oN\n.S\n:^\\oleq se sr tuatu.(edatlldlecetltruno{rrB Jo ernleu ar{l JoJ apoJ er{J:I aloN\ni[e;p lueq aa,{ed\nlunocce ue -ro enbeqc ea.,(ed lunooce ue,(q peldacce"
+        },
+        {
+          "relative_path": "Audit_Tax/Audit_Tax_0009.pdf",
+          "doc_type": "other",
+          "page_number": 1,
+          "score": 0.79,
+          "chunk_id": 11885,
+          "preview": "o lure1 eq1 'e^oqe eql Jo marl rrl\n'sseusng p8elp ue ur Sur8ppur uos-rad e <l1 lgeuoq requn; alr3\nppo.ry\\ 1r'p8ep sr Jleslr sseusnq eql 1eql puno\"r3 eql uo par^al sr xe1 ou'asec\nB "
+        },
+        {
+          "relative_path": "Audit_Tax/Audit_Tax_0007.pdf",
+          "doc_type": "other",
+          "page_number": 1,
+          "score": 0.79,
+          "chunk_id": 10670,
+          "preview": " uollcnpap se peA\\olle ueeq sEI{ trasse\nplrdec qcns uo e;nlrpuedxe aql Jo eloq.ry\\ eql papr,totd eLuocul ssaursnq se elqexel\nsr (lueurnrlsur lercueulJ Jo prvrpoo8 ro puel ueqt raqt"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 400,
+          "score": 2.35501913,
+          "chunk_id": 175112,
+          "preview": "Central Tax credit in terms of sub-section (9) of section 140 of the CGST Act, 2017 shall be availed in column 6 of table 5 (a).  \n2. Registered persons availing credit through Cre"
+        }
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "mrr": 1.0,
+      "passed": true,
+      "top_is_sample": false,
+      "authoritative_top": true,
+      "citation": {
+        "supported_relevant": true,
+        "rejected_fabricated": true
+      }
+    },
+    {
+      "id": "gst_s16_nl",
+      "q": "When can a registered person claim GST input tax credit?",
+      "expect_substr": [
+        "CGST_Act",
+        "statutory_gst",
+        "CGST_Rules"
+      ],
+      "expect_doc_types": [
+        "statute",
+        "rules"
+      ],
+      "topic": "itc",
+      "domain_id": "gst",
+      "topic_id": "itc",
+      "latency_ms": 2770.33,
+      "timings_ms": {
+        "embed_ms": 399.93,
+        "dense_ms": 236.29,
+        "fts_ms": 780.29,
+        "rerank_ms": 7.73,
+        "total_ms": 2769.94
+      },
+      "top": [
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 56,
+          "score": 2.5228285,
+          "chunk_id": 173590,
+          "preview": "ers in Part C of FORM GSTR-2A on the common portal \nafter the due date of filing of FORM GSTR-8. \n \n68. \nNotice to non-filers of returns.-A notice in FORM GSTR-3A shall be issued, "
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 400,
+          "score": 2.4591372000000002,
+          "chunk_id": 175112,
+          "preview": "Central Tax credit in terms of sub-section (9) of section 140 of the CGST Act, 2017 shall be availed in column 6 of table 5 (a).  \n2. Registered persons availing credit through Cre"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 30,
+          "score": 2.4525450500000003,
+          "chunk_id": 173407,
+          "preview": " tax credit on capital goods, in terms of clauses (c) and (d) of sub-section \n(1) of section 18, shall be claimed after reducing the tax paid on such capital goods \nby five percent"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Act_Updated_31082021.pdf",
+          "doc_type": "statute",
+          "page_number": 89,
+          "score": 2.1243310400000004,
+          "chunk_id": 172428,
+          "preview": "s of sub-section (10), a registered person may claim \nrefund of any unutilised input tax credit at the end of any tax period: \nProvided that no refund of unutilised input tax credi"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Act_Updated_31082021.pdf",
+          "doc_type": "statute",
+          "page_number": 39,
+          "score": 2.10716684,
+          "chunk_id": 172117,
+          "preview": " to be used in the \ncourse or furtherance of his business and the said amount shall be credited to the \nelectronic credit ledger of such person. \n(2) \nNotwithstanding anything cont"
+        }
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "mrr": 1.0,
+      "passed": true,
+      "top_is_sample": false,
+      "authoritative_top": true,
+      "citation": {
+        "supported_relevant": true,
+        "rejected_fabricated": true
+      }
+    },
+    {
+      "id": "gst_s16_hinglish",
+      "q": "CGST Act section 16 ke under ITC claim karne ki conditions kya hain?",
+      "expect_substr": [
+        "CGST_Act",
+        "statutory_gst"
+      ],
+      "expect_doc_types": [
+        "statute"
+      ],
+      "topic": "itc",
+      "domain_id": "gst",
+      "topic_id": "itc",
+      "latency_ms": 3407.53,
+      "timings_ms": {
+        "embed_ms": 632.47,
+        "dense_ms": 281.84,
+        "fts_ms": 926.54,
+        "rerank_ms": 4.59,
+        "total_ms": 3406.91
+      },
+      "top": [
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 30,
+          "score": 2.2633016,
+          "chunk_id": 173406,
+          "preview": "nces.-(1) The input tax credit \nclaimed in accordance with the provisions of sub-section (1) of section 18 on the inputs held \nin stock or inputs contained in semi-finished or fini"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 206,
+          "score": 2.2480915,
+          "chunk_id": 174448,
+          "preview": " \n203 \nForm GST ITC \u2013 01 \n[See rule 40(1)] \nDeclaration for claim of input tax credit under sub-section (1) of section 18 \n \n \nClaim made under \nSection 18 (1)(a) \n \nSection 18 (1)"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 27,
+          "score": 2.2359027,
+          "chunk_id": 173380,
+          "preview": " \n24 \nCHAPTER V \nINPUT TAX CREDIT \n \n36.        Documentary requirements and conditions for claiming input tax credit.-(1)The \ninput tax credit shall be availed by a registered per"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Act_Updated_31082021.pdf",
+          "doc_type": "statute",
+          "page_number": 81,
+          "score": 1.8663746300000001,
+          "chunk_id": 172380,
+          "preview": "vided in sub-\nsection (1).]76 \n[49A. Utilisation of input tax credit subject to certain conditions.\u2014 (1) \nNotwithstanding anything contained in section 49, the input tax credit on "
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Act_Updated_31082021.pdf",
+          "doc_type": "statute",
+          "page_number": 79,
+          "score": 1.7172793,
+          "chunk_id": 172368,
+          "preview": "t or under the Integrated Goods \nand Services Tax Act in such manner and subject to such conditions and within such time as \nmay be prescribed. \n(5) \nThe amount of input tax credit"
+        }
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "mrr": 1.0,
+      "passed": true,
+      "top_is_sample": false,
+      "authoritative_top": true,
+      "citation": {
+        "supported_relevant": true,
+        "rejected_fabricated": true
+      }
+    },
+    {
+      "id": "gst_s17_exact",
+      "q": "What are blocked credits under section 17 of the CGST Act?",
+      "expect_substr": [
+        "CGST_Act",
+        "statutory_gst"
+      ],
+      "expect_doc_types": [
+        "statute"
+      ],
+      "topic": "itc",
+      "domain_id": "gst",
+      "topic_id": "itc",
+      "latency_ms": 4263.46,
+      "timings_ms": {
+        "embed_ms": 423.35,
+        "dense_ms": 342.46,
+        "fts_ms": 957.69,
+        "rerank_ms": 5.47,
+        "total_ms": 4261.99
+      },
+      "top": [
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 400,
+          "score": 2.2135999,
+          "chunk_id": 175112,
+          "preview": "Central Tax credit in terms of sub-section (9) of section 140 of the CGST Act, 2017 shall be availed in column 6 of table 5 (a).  \n2. Registered persons availing credit through Cre"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 27,
+          "score": 2.1712381,
+          "chunk_id": 173385,
+          "preview": " the amount of input tax credit availed of proportionate to such amount not paid to \nthe supplier in FORM GSTR-2 for the month immediately following the period of one \nhundred and "
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 37,
+          "score": 2.1495574000000004,
+          "chunk_id": 173455,
+          "preview": "n 18 and in \nFORM GSTR-10, where such amount relates to the cancellation of registration.  \n \n(5)  The details furnished in accordance with sub-rule (3) shall be duly certified by "
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Act_Updated_31082021.pdf",
+          "doc_type": "statute",
+          "page_number": 41,
+          "score": 2.00715263,
+          "chunk_id": 172129,
+          "preview": " \nCHAPTER V INPUT TAX CREDIT \n \n \n40 \nfor furnishing the details under sub-section (1) of said section for the month of March, \n2019.]40 \n17. \nApportionment of credit and blocked c"
+        },
+        {
+          "relative_path": "Audit_Tax/Audit_Tax_0012.pdf",
+          "doc_type": "other",
+          "page_number": 112,
+          "score": 1.8174518500000003,
+          "chunk_id": 13850,
+          "preview": "a In case of ineligible input tax credits, which are blocked under section 17(5)\nof the CGST Act, 20 17 or in case of purchases from persons registered under\ncomposition levy, it i"
+        }
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "mrr": 1.0,
+      "passed": true,
+      "top_is_sample": false,
+      "authoritative_top": true,
+      "citation": {
+        "supported_relevant": true,
+        "rejected_fabricated": true
+      }
+    },
+    {
+      "id": "gst_s17_nl",
+      "q": "Which input tax credits are blocked or restricted under GST?",
+      "expect_substr": [
+        "CGST_Act",
+        "statutory_gst",
+        "CGST_Rules",
+        "Audit_Tax"
+      ],
+      "expect_doc_types": [
+        "statute",
+        "rules",
+        "other"
+      ],
+      "topic": "itc",
+      "domain_id": "gst",
+      "topic_id": "itc",
+      "latency_ms": 4701.65,
+      "timings_ms": {
+        "embed_ms": 477.73,
+        "dense_ms": 159.66,
+        "fts_ms": 2094.29,
+        "rerank_ms": 4.56,
+        "total_ms": 4701.15
+      },
+      "top": [
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 397,
+          "score": 2.0804978000000003,
+          "chunk_id": 175100,
+          "preview": " \n6 \n7 \n8 \n9 \n10 \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n(c) \nAmount of VAT and Entry Tax paid on inputs supported by invoices/documents evidencing payment of tax carried forwar"
+        },
+        {
+          "relative_path": "Audit_Tax/Audit_Tax_0011.pdf",
+          "doc_type": "other",
+          "page_number": 1,
+          "score": 0.79,
+          "chunk_id": 12671,
+          "preview": "r Jo lunourc Jo ernleN\n'oN\n.S\n:^\\oleq se sr tuatu.(edatlldlecetltruno{rrB Jo ernleu ar{l JoJ apoJ er{J:I aloN\ni[e;p lueq aa,{ed\nlunocce ue -ro enbeqc ea.,(ed lunooce ue,(q peldacce"
+        },
+        {
+          "relative_path": "Audit_Tax/Audit_Tax_0009.pdf",
+          "doc_type": "other",
+          "page_number": 1,
+          "score": 0.79,
+          "chunk_id": 11885,
+          "preview": "o lure1 eq1 'e^oqe eql Jo marl rrl\n'sseusng p8elp ue ur Sur8ppur uos-rad e <l1 lgeuoq requn; alr3\nppo.ry\\ 1r'p8ep sr Jleslr sseusnq eql 1eql puno\"r3 eql uo par^al sr xe1 ou'asec\nB "
+        },
+        {
+          "relative_path": "Audit_Tax/Audit_Tax_0007.pdf",
+          "doc_type": "other",
+          "page_number": 1,
+          "score": 0.79,
+          "chunk_id": 10670,
+          "preview": " uollcnpap se peA\\olle ueeq sEI{ trasse\nplrdec qcns uo e;nlrpuedxe aql Jo eloq.ry\\ eql papr,totd eLuocul ssaursnq se elqexel\nsr (lueurnrlsur lercueulJ Jo prvrpoo8 ro puel ueqt raqt"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 27,
+          "score": 2.0386583000000003,
+          "chunk_id": 173385,
+          "preview": " the amount of input tax credit availed of proportionate to such amount not paid to \nthe supplier in FORM GSTR-2 for the month immediately following the period of one \nhundred and "
+        }
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "mrr": 1.0,
+      "passed": true,
+      "top_is_sample": false,
+      "authoritative_top": true,
+      "citation": {
+        "supported_relevant": true,
+        "rejected_fabricated": true
+      }
+    },
+    {
+      "id": "gst_r36",
+      "q": "What documentary requirements apply for ITC under Rule 36 of the CGST Rules?",
+      "expect_substr": [
+        "CGST_Rules",
+        "statutory_gst"
+      ],
+      "expect_doc_types": [
+        "rules"
+      ],
+      "topic": "itc",
+      "domain_id": "gst",
+      "topic_id": "itc",
+      "latency_ms": 4799.2,
+      "timings_ms": {
+        "embed_ms": 1188.72,
+        "dense_ms": 377.15,
+        "fts_ms": 1821.45,
+        "rerank_ms": 6.3,
+        "total_ms": 4798.71
+      },
+      "top": [
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 27,
+          "score": 2.6368558,
+          "chunk_id": 173380,
+          "preview": " \n24 \nCHAPTER V \nINPUT TAX CREDIT \n \n36.        Documentary requirements and conditions for claiming input tax credit.-(1)The \ninput tax credit shall be availed by a registered per"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 2,
+          "score": 2.63,
+          "chunk_id": 173208,
+          "preview": " \n \nCONTENTS \n \n \nChapter \nTopic \nPage Numbers \nChapter I \nPreliminary \n1 \nChapter II \nComposition \n \n \n              Rules \n2 \u2013 5 \n \n              Forms \n128 \u2013 135  \nChapter III \n"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 2,
+          "score": 2.54,
+          "chunk_id": 173209,
+          "preview": " 35 \n \n              Forms \n203 \u2013 213 \nChapter VI \nTax Invoice, Credit and Debit Notes \n \n \n              Rules \n36 \u2013 44 \nChapter VII \nAccounts and Records \n \n \n              Rules"
+        },
+        {
+          "relative_path": "Audit_Tax/Audit_Tax_0012.pdf",
+          "doc_type": "other",
+          "page_number": 112,
+          "score": 1.422037,
+          "chunk_id": 13850,
+          "preview": "a In case of ineligible input tax credits, which are blocked under section 17(5)\nof the CGST Act, 20 17 or in case of purchases from persons registered under\ncomposition levy, it i"
+        }
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "mrr": 1.0,
+      "passed": true,
+      "top_is_sample": false,
+      "authoritative_top": true,
+      "citation": {
+        "supported_relevant": true,
+        "rejected_fabricated": true
+      }
+    },
+    {
+      "id": "gst_r37",
+      "q": "When must ITC be reversed under Rule 37 if consideration is not paid?",
+      "expect_substr": [
+        "CGST_Rules",
+        "statutory_gst"
+      ],
+      "expect_doc_types": [
+        "rules"
+      ],
+      "topic": "itc",
+      "domain_id": "gst",
+      "topic_id": "itc",
+      "latency_ms": 3327.9,
+      "timings_ms": {
+        "embed_ms": 404.47,
+        "dense_ms": 150.62,
+        "fts_ms": 884.95,
+        "rerank_ms": 6.14,
+        "total_ms": 3327.17
+      },
+      "top": [
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 27,
+          "score": 2.3647381000000003,
+          "chunk_id": 173385,
+          "preview": " the amount of input tax credit availed of proportionate to such amount not paid to \nthe supplier in FORM GSTR-2 for the month immediately following the period of one \nhundred and "
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 27,
+          "score": 2.2434429700000003,
+          "chunk_id": 173384,
+          "preview": "t of consideration.-(1)A \nregistered person, who has availed of input tax credit on any inward supply of goods or \nservices or both, but fails to pay to the supplier thereof, the v"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 27,
+          "score": 2.2409956,
+          "chunk_id": 173383,
+          "preview": "information, as contained in the said document, is furnished in \nFORMGSTR-2 by such person. \n \n(3) \nNo input tax credit shall be availed by a registered person in respect of any ta"
+        }
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "mrr": 1.0,
+      "passed": true,
+      "top_is_sample": false,
+      "authoritative_top": true,
+      "citation": {
+        "supported_relevant": true,
+        "rejected_fabricated": true
+      }
+    },
+    {
+      "id": "gst_r46_exact",
+      "q": "What are the mandatory fields on a GST tax invoice under Rule 46 of the CGST Rules?",
+      "expect_substr": [
+        "CGST_Rules",
+        "statutory_gst"
+      ],
+      "expect_doc_types": [
+        "rules"
+      ],
+      "topic": "tax_invoice",
+      "domain_id": "gst",
+      "topic_id": "tax_invoice",
+      "latency_ms": 7611.08,
+      "timings_ms": {
+        "embed_ms": 427.04,
+        "dense_ms": 402.19,
+        "fts_ms": 2166.3,
+        "rerank_ms": 7.76,
+        "total_ms": 7606.18
+      },
+      "top": [
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 39,
+          "score": 2.6587226,
+          "chunk_id": 173468,
+          "preview": " \n36 \nCHAPTER VI \nTAX INVOICE, CREDIT AND DEBIT NOTES \n \n46. Tax invoice.- Subject to rule 54, a tax invoice referred to in section 31 shall be issued by \nthe registered person con"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 44,
+          "score": 2.6292660999999997,
+          "chunk_id": 173501,
+          "preview": " \n41 \n(i) \nplace of supply along with the name of State and its code, in case of a supply \nin the course of inter-State trade or commerce; and  \n(j) \nsignature or digital signature"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 46,
+          "score": 2.601953,
+          "chunk_id": 173518,
+          "preview": "r of goods carriage in which the goods are transported, details of goods \ntransported, details of place of origin and destination, Goods and Services Tax Identification \nNumber of "
+        },
+        {
+          "relative_path": "sample_dl_format_hans_sumitron.pdf",
+          "doc_type": "sample",
+          "page_number": 1,
+          "score": 1.84,
+          "chunk_id": 10018,
+          "preview": "PREVIEW \u00b7 not saved to invoice DB \u00b7 existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, KHASRA NO. 297, POLE NO.-1305,\nBLO9CK E, SHYAM VIHAR, PHASE "
+        },
+        {
+          "relative_path": "sample_bot_hans_sumitron.pdf",
+          "doc_type": "sample",
+          "page_number": 1,
+          "score": 1.84,
+          "chunk_id": 4,
+          "preview": "PREVIEW \u00b7 not saved to invoice DB \u00b7 existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, KHASRA NO. 297, POLE NO.-1305,\nBLO9CK E, SHYAM VIHAR, PHASE "
+        }
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "mrr": 1.0,
+      "passed": true,
+      "top_is_sample": false,
+      "authoritative_top": true,
+      "citation": {
+        "supported_relevant": true,
+        "rejected_fabricated": true
+      }
+    },
+    {
+      "id": "gst_r46_nl",
+      "q": "Which particulars must appear on a GST tax invoice?",
+      "expect_substr": [
+        "CGST_Rules",
+        "statutory_gst"
+      ],
+      "expect_doc_types": [
+        "rules"
+      ],
+      "topic": "tax_invoice",
+      "domain_id": "gst",
+      "topic_id": "tax_invoice",
+      "latency_ms": 4242.19,
+      "timings_ms": {
+        "embed_ms": 633.23,
+        "dense_ms": 188.38,
+        "fts_ms": 2166.52,
+        "rerank_ms": 2.29,
+        "total_ms": 4241.91
+      },
+      "top": [
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 39,
+          "score": 2.3067256599999997,
+          "chunk_id": 173468,
+          "preview": " \n36 \nCHAPTER VI \nTAX INVOICE, CREDIT AND DEBIT NOTES \n \n46. Tax invoice.- Subject to rule 54, a tax invoice referred to in section 31 shall be issued by \nthe registered person con"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 44,
+          "score": 2.2833094999999997,
+          "chunk_id": 173501,
+          "preview": " \n41 \n(i) \nplace of supply along with the name of State and its code, in case of a supply \nin the course of inter-State trade or commerce; and  \n(j) \nsignature or digital signature"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 46,
+          "score": 2.18101044,
+          "chunk_id": 173518,
+          "preview": "r of goods carriage in which the goods are transported, details of goods \ntransported, details of place of origin and destination, Goods and Services Tax Identification \nNumber of "
+        },
+        {
+          "relative_path": "sample_dl_format_hans_sumitron.pdf",
+          "doc_type": "sample",
+          "page_number": 1,
+          "score": 1.84,
+          "chunk_id": 10018,
+          "preview": "PREVIEW \u00b7 not saved to invoice DB \u00b7 existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, KHASRA NO. 297, POLE NO.-1305,\nBLO9CK E, SHYAM VIHAR, PHASE "
+        },
+        {
+          "relative_path": "sample_bot_hans_sumitron.pdf",
+          "doc_type": "sample",
+          "page_number": 1,
+          "score": 1.84,
+          "chunk_id": 4,
+          "preview": "PREVIEW \u00b7 not saved to invoice DB \u00b7 existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, KHASRA NO. 297, POLE NO.-1305,\nBLO9CK E, SHYAM VIHAR, PHASE "
+        }
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "mrr": 1.0,
+      "passed": true,
+      "top_is_sample": false,
+      "authoritative_top": true,
+      "citation": {
+        "supported_relevant": true,
+        "rejected_fabricated": true
+      }
+    },
+    {
+      "id": "gst_r46_hinglish",
+      "q": "GST tax invoice mein Rule 46 ke mandatory details kaunse hain?",
+      "expect_substr": [
+        "CGST_Rules",
+        "statutory_gst"
+      ],
+      "expect_doc_types": [
+        "rules"
+      ],
+      "topic": "tax_invoice",
+      "domain_id": "gst",
+      "topic_id": "tax_invoice",
+      "latency_ms": 3272.38,
+      "timings_ms": {
+        "embed_ms": 539.1,
+        "dense_ms": 116.32,
+        "fts_ms": 878.43,
+        "rerank_ms": 3.06,
+        "total_ms": 3271.98
+      },
+      "top": [
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 46,
+          "score": 2.35048367,
+          "chunk_id": 173518,
+          "preview": "r of goods carriage in which the goods are transported, details of goods \ntransported, details of place of origin and destination, Goods and Services Tax Identification \nNumber of "
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 46,
+          "score": 2.3244266600000003,
+          "chunk_id": 173517,
+          "preview": "tioned under rule 46. \n(3) \nWhere the supplier of taxable service is a goods transport agency supplying services \nin relation to transportation of goods by road in a goods carriage"
+        },
+        {
+          "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+          "doc_type": "rules",
+          "page_number": 45,
+          "score": 2.2894817,
+          "chunk_id": 173508,
+          "preview": " \n42 \n54. Tax invoice in special cases.- (1)An Input Service Distributor invoice or, as the case \nmay be, an Input Service Distributor credit note issued by an Input Service Distri"
+        },
+        {
+          "relative_path": "sample_dl_format_hans_sumitron.pdf",
+          "doc_type": "sample",
+          "page_number": 1,
+          "score": 1.84,
+          "chunk_id": 10018,
+          "preview": "PREVIEW \u00b7 not saved to invoice DB \u00b7 existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, KHASRA NO. 297, POLE NO.-1305,\nBLO9CK E, SHYAM VIHAR, PHASE "
+        },
+        {
+          "relative_path": "sample_bot_hans_sumitron.pdf",
+          "doc_type": "sample",
+          "page_number": 1,
+          "score": 1.84,
+          "chunk_id": 4,
+          "preview": "PREVIEW \u00b7 not saved to invoice DB \u00b7 existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, KHASRA NO. 297, POLE NO.-1305,\nBLO9CK E, SHYAM VIHAR, PHASE "
+        }
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "mrr": 1.0,
+      "passed": true,
+      "top_is_sample": false,
+      "authoritative_top": true,
+      "citation": {
+        "supported_relevant": true,
+        "rejected_fabricated": true
+      }
+    }
+  ],
+  "version_warning": {
+    "cgst_act": "CBIC consolidation as on 31.08.2021 \u2014 may not include later amendments",
+    "cgst_rules": "CBIC consolidation as on 18.04.2018 \u2014 may not include later amendments",
+    "newer_gst_council_part_a": "Not acquired (download URL unresolved in D6.3)"
+  }
+}

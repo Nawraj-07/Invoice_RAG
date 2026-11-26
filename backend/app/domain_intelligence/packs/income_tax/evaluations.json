@@ -73,6 +73,17 @@
       "expected_concepts": [
         "ITR"
       ]
+    },
+    {
+      "id": "it_eval_form16_09",
+      "question": "Explain Form 16 issued by an employer and how it differs from CGST section 16.",
+      "expected_domain": "income_tax",
+      "expected_topic": "form16_salary",
+      "expected_concepts": [
+        "Form 16",
+        "salary",
+        "TDS certificate"
+      ]
     }
   ]
 }

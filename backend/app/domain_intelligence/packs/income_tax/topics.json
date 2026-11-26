@@ -293,6 +293,79 @@
         "it_eval_itr_08"
       ],
       "calculation_handlers": []
+    },
+    {
+      "id": "form16_salary",
+      "name": "Form 16 and salary section 16",
+      "description": "Employer Form 16 / TDS certificate and Income-tax Act salary section 16 deduction themes. Distinct from CGST Act section 16 ITC.",
+      "aliases": [
+        "form 16",
+        "form16",
+        "form-16",
+        "salary section 16",
+        "section 16 deduction",
+        "standard deduction",
+        "income tax section 16"
+      ],
+      "keywords": [
+        "employer",
+        "salary",
+        "tds certificate",
+        "part a versus part b",
+        "form 16 part a",
+        "form 16 part b"
+      ],
+      "related_topics": [
+        "tds",
+        "deductions",
+        "itr_concepts"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Section",
+          "identifier": "IT Act s.16",
+          "verification_status": "needs_review",
+          "notes": "Salary deductions / standard deduction themes — verify FY text. Not CGST s.16 ITC."
+        },
+        {
+          "reference_type": "Form",
+          "identifier": "Form 16",
+          "verification_status": "needs_review",
+          "notes": "Employer TDS certificate Parts A/B — not a GST tax invoice form."
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "Form 16 employer TDS certificate",
+          "Income Tax Act section 16 salary deduction",
+          "standard deduction salary income"
+        ],
+        "preferred_doc_types": [
+          "guidance_note",
+          "other",
+          "statute"
+        ],
+        "path_boost_substrings": [
+          "itr_downloads",
+          "ITR",
+          "Income"
+        ],
+        "path_ban_substrings": [
+          "CGST_Act",
+          "CGST_Rules",
+          "statutory_gst"
+        ],
+        "force_firm_retrieve": false,
+        "guidance": "Prefer income-tax / ITR paths; avoid CGST Act/Rules for Form 16 and IT salary s.16."
+      },
+      "answer_template": "Distinguish Form 16 (employer TDS certificate) from CGST s.16 ITC when relevant; explain Part A/B themes; disclose FY verification for salary deductions under IT Act s.16.",
+      "checklist_ids": [
+        "tds_compliance_review"
+      ],
+      "evaluation_ids": [
+        "it_eval_form16_09"
+      ],
+      "calculation_handlers": []
     }
   ]
 }

@@ -1,0 +1,326 @@
+{
+  "cases": [
+    {
+      "id": "dom_gst_2b",
+      "q": "How should I use GSTR-2B when checking ITC?",
+      "domain": "gst",
+      "resolved_domain": "gst",
+      "topic_id": "itc",
+      "domain_match": true,
+      "top_paths": [
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf"
+      ],
+      "latency_ms": 2356.06,
+      "timings_ms": {
+        "embed_ms": 582.08,
+        "dense_ms": 78.5,
+        "fts_ms": 598.04,
+        "rerank_ms": 2.96,
+        "total_ms": 2355.78
+      }
+    },
+    {
+      "id": "dom_gst_3b",
+      "q": "How does GSTR-3B relate to ITC and tax liability?",
+      "domain": "gst",
+      "resolved_domain": "gst",
+      "topic_id": "gstr3b",
+      "domain_match": true,
+      "top_paths": [
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "Audit_Tax/Audit_Tax_0011.pdf",
+        "Audit_Tax/Audit_Tax_0009.pdf"
+      ],
+      "latency_ms": 1893.41,
+      "timings_ms": {
+        "embed_ms": 509.55,
+        "dense_ms": 118.61,
+        "fts_ms": 5.66,
+        "rerank_ms": 2.8,
+        "total_ms": 1893.1
+      }
+    },
+    {
+      "id": "dom_gst_reg",
+      "q": "When is GST registration required?",
+      "domain": "gst",
+      "resolved_domain": "gst",
+      "topic_id": "gst_registration",
+      "domain_match": true,
+      "top_paths": [
+        "statutory_gst/CGST_Act_Updated_31082021.pdf",
+        "statutory_gst/CGST_Act_Updated_31082021.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf"
+      ],
+      "latency_ms": 684.46,
+      "timings_ms": {
+        "embed_ms": 457.96,
+        "dense_ms": 212.82,
+        "fts_ms": 11.56,
+        "rerank_ms": 1.49,
+        "total_ms": 684.27
+      }
+    },
+    {
+      "id": "dom_it_tds",
+      "q": "What is the difference between TDS and TCS under Income-tax Act?",
+      "domain": "income_tax",
+      "resolved_domain": "income_tax",
+      "topic_id": "tds",
+      "domain_match": true,
+      "top_paths": [
+        "raw/rbi_downloads/Notifications/Master_Directions/201MD.PDF",
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf"
+      ],
+      "latency_ms": 525.87,
+      "timings_ms": {
+        "embed_ms": 470.03,
+        "dense_ms": 47.09,
+        "fts_ms": 5.97,
+        "rerank_ms": 2.2,
+        "total_ms": 525.64
+      }
+    },
+    {
+      "id": "dom_it_audit",
+      "q": "State the main tax audit rules under section 44AB.",
+      "domain": "income_tax",
+      "resolved_domain": "income_tax",
+      "topic_id": "tax_audit",
+      "domain_match": true,
+      "top_paths": [
+        "Audit_Tax/Audit_Tax_0002.pdf",
+        "Audit_Tax/Audit_Tax_0002.pdf",
+        "statutory_gst/CGST_Act_Updated_31082021.pdf"
+      ],
+      "latency_ms": 705.13,
+      "timings_ms": {
+        "embed_ms": 464.66,
+        "dense_ms": 218.36,
+        "fts_ms": 16.66,
+        "rerank_ms": 4.34,
+        "total_ms": 704.77
+      }
+    },
+    {
+      "id": "dom_it_advance",
+      "q": "Who must pay advance tax and when?",
+      "domain": "income_tax",
+      "resolved_domain": "income_tax",
+      "topic_id": "advance_tax",
+      "domain_match": true,
+      "top_paths": [
+        "raw/itr_downloads/2021-22/General/Instructions_ITR1_AY2021_22.pdf",
+        "raw/rbi_downloads/Notifications/Master_Directions/241MD.PDF",
+        "raw/rbi_downloads/Notifications/Master_Directions/216MD.PDF"
+      ],
+      "latency_ms": 743.5,
+      "timings_ms": {
+        "embed_ms": 583.75,
+        "dense_ms": 150.73,
+        "fts_ms": 6.29,
+        "rerank_ms": 1.72,
+        "total_ms": 743.21
+      }
+    },
+    {
+      "id": "dom_audit_evidence",
+      "q": "What is sufficient appropriate audit evidence?",
+      "domain": "audit",
+      "resolved_domain": "audit",
+      "topic_id": "audit_evidence",
+      "domain_match": true,
+      "top_paths": [
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf"
+      ],
+      "latency_ms": 679.01,
+      "timings_ms": {
+        "embed_ms": 442.9,
+        "dense_ms": 228.31,
+        "fts_ms": 4.74,
+        "rerank_ms": 2.12,
+        "total_ms": 678.45
+      }
+    },
+    {
+      "id": "dom_audit_brs",
+      "q": "Key procedures for bank reconciliation statement audit?",
+      "domain": "audit",
+      "resolved_domain": "audit",
+      "topic_id": "brs",
+      "domain_match": true,
+      "top_paths": [
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf"
+      ],
+      "latency_ms": 1880.92,
+      "timings_ms": {
+        "embed_ms": 430.34,
+        "dense_ms": 272.18,
+        "fts_ms": 12.57,
+        "rerank_ms": 2.96,
+        "total_ms": 1880.6
+      }
+    },
+    {
+      "id": "dom_audit_banks",
+      "q": "How should a bank auditor review long-outstanding suspense entries?",
+      "domain": "audit",
+      "resolved_domain": "audit",
+      "topic_id": "suspense_accounts",
+      "domain_match": true,
+      "top_paths": [
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf"
+      ],
+      "latency_ms": 924.82,
+      "timings_ms": {
+        "embed_ms": 403.19,
+        "dense_ms": 198.62,
+        "fts_ms": 7.2,
+        "rerank_ms": 3.95,
+        "total_ms": 924.26
+      }
+    },
+    {
+      "id": "dom_cl_139",
+      "q": "How is the first statutory auditor appointed under section 139(6)?",
+      "domain": "company_law",
+      "resolved_domain": "company_law",
+      "topic_id": "first_auditor",
+      "domain_match": true,
+      "top_paths": [
+        "statutory_gst/CGST_Act_Updated_31082021.pdf",
+        "statutory_gst/CGST_Act_Updated_31082021.pdf",
+        "raw/rbi_downloads/Deposit Insurance and Credit Guarantee Corporation Act, 1961PDF (575 kb).pdf"
+      ],
+      "latency_ms": 629.69,
+      "timings_ms": {
+        "embed_ms": 413.39,
+        "dense_ms": 194.07,
+        "fts_ms": 13.89,
+        "rerank_ms": 7.1,
+        "total_ms": 629.27
+      }
+    },
+    {
+      "id": "dom_cl_board",
+      "q": "Board responsibilities if first auditor appointment fails?",
+      "domain": "company_law",
+      "resolved_domain": "company_law",
+      "topic_id": "first_auditor",
+      "domain_match": true,
+      "top_paths": [
+        "raw/rbi_downloads/Notifications/Master_Directions/365MD8214102C853241B98E06B2123AB42657.PDF",
+        "raw/rbi_downloads/Deposit Insurance and Credit Guarantee Corporation Act, 1961PDF (575 kb).pdf",
+        "raw/rbi_downloads/Notifications/Master_Directions/MD48290920160255C86B033F4C4691FE7D44C22327B5.PDF"
+      ],
+      "latency_ms": 650.38,
+      "timings_ms": {
+        "embed_ms": 517.01,
+        "dense_ms": 121.72,
+        "fts_ms": 7.45,
+        "rerank_ms": 3.39,
+        "total_ms": 650.14
+      }
+    },
+    {
+      "id": "dom_acc_wc",
+      "q": "How is working capital calculated from current assets and liabilities?",
+      "domain": "accounting",
+      "resolved_domain": "accounting",
+      "topic_id": "working_capital",
+      "domain_match": true,
+      "top_paths": [
+        "Audit_Tax/Audit_Tax_0012.pdf",
+        "raw/rbi_downloads/Notifications/Master_Circulars/14MC01042025B5575C2EF9D247CAA5FBB2585B1CBB4B.PDF",
+        "raw/rbi_downloads/Notifications/Master_Directions/195MD.PDF"
+      ],
+      "latency_ms": 865.87,
+      "timings_ms": {
+        "embed_ms": 560.32,
+        "dense_ms": 294.5,
+        "fts_ms": 9.02,
+        "rerank_ms": 1.45,
+        "total_ms": 865.65
+      }
+    },
+    {
+      "id": "dom_acc_depr",
+      "q": "Explain straight line versus WDV depreciation.",
+      "domain": "accounting",
+      "resolved_domain": "accounting",
+      "topic_id": "depreciation",
+      "domain_match": true,
+      "top_paths": [
+        "raw/itr_downloads/2017-18/General/Instructions_ITR_3_AY_2017-18.pdf",
+        "raw/itr_downloads/2018-19/General/Instructions_ITR_6_AY_2018-19.pdf",
+        "raw/itr_downloads/2017-18/General/Instructions_ITR%206_AY_2017-18.pdf"
+      ],
+      "latency_ms": 581.25,
+      "timings_ms": {
+        "embed_ms": 436.4,
+        "dense_ms": 135.9,
+        "fts_ms": 7.12,
+        "rerank_ms": 1.26,
+        "total_ms": 581.05
+      }
+    },
+    {
+      "id": "dom_acc_ratio",
+      "q": "What is current ratio if CA 200000 and CL 100000?",
+      "domain": "accounting",
+      "resolved_domain": "accounting",
+      "topic_id": "ratios",
+      "domain_match": true,
+      "top_paths": [
+        "raw/rbi_downloads/Notifications/Master_Directions/215MD.PDF",
+        "raw/rbi_downloads/Notifications/Master_Directions/194MD.PDF",
+        "raw/rbi_downloads/Notifications/Master_Circulars/NT08F65FDFBB966942CAA08E0D766F2F6BD4.PDF"
+      ],
+      "latency_ms": 610.1,
+      "timings_ms": {
+        "embed_ms": 427.95,
+        "dense_ms": 175.79,
+        "fts_ms": 3.89,
+        "rerank_ms": 1.8,
+        "total_ms": 609.71
+      }
+    }
+  ],
+  "by_domain": {
+    "gst": {
+      "n": 3,
+      "domain_match": 3,
+      "domain_accuracy": 1.0
+    },
+    "income_tax": {
+      "n": 3,
+      "domain_match": 3,
+      "domain_accuracy": 1.0
+    },
+    "audit": {
+      "n": 3,
+      "domain_match": 3,
+      "domain_accuracy": 1.0
+    },
+    "company_law": {
+      "n": 2,
+      "domain_match": 2,
+      "domain_accuracy": 1.0
+    },
+    "accounting": {
+      "n": 3,
+      "domain_match": 3,
+      "domain_accuracy": 1.0
+    }
+  },
+  "overall_domain_accuracy": 1.0
+}

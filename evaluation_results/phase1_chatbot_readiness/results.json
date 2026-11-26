@@ -1,0 +1,107 @@
+{
+  "ok": true,
+  "tests": [
+    {
+      "name": "api_health",
+      "pass": true,
+      "detail": {
+        "status": "ok",
+        "service": "ca_agent",
+        "data_root_set": true,
+        "data_root_exists": true,
+        "data_root": "/data",
+        "upload_root": "/uploads",
+        "upload_root_exists": true,
+        "qdrant_upload_collection": "ca_agent_uploads"
+      }
+    },
+    {
+      "name": "firm_rag_chat",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "route": "professional",
+        "answer_source": "general_knowledge",
+        "preview": "**General Knowledge** (not from firm documents; needs CA verification for current law):\n\nWorking capital is the difference between a company's current assets and current liabilities, indicating its short-term financial health and operationa",
+        "hits": 0
+      }
+    },
+    {
+      "name": "firm_rag_followup",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "preview": "**General Knowledge** (not from firm documents; needs CA verification for current law):\n\nSure! \n\n**Example**: \n\nIf a company has current assets of \u20b950 lakh and current liabilities of \u20b930 lakh, the wor"
+      }
+    },
+    {
+      "name": "preview_dry_run",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "mode": "dry_run",
+        "hits": 0
+      }
+    },
+    {
+      "name": "reject_exe",
+      "pass": true,
+      "detail": {
+        "error": "Rejected format: .exe"
+      }
+    },
+    {
+      "name": "create_conversation",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "upload_pdf",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "document_id": 16
+      }
+    },
+    {
+      "name": "upload_ready",
+      "pass": true,
+      "detail": {
+        "status": "ready",
+        "document_id": 16
+      }
+    },
+    {
+      "name": "upload_document_qa",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "answer_source": "uploaded_documents",
+        "route": "uploaded_documents",
+        "grounded": true,
+        "preview": "The invoice number is INV-P1-445566 and the total amount payable is INR 91800.00. (phase1_invoice.pdf p.1)"
+      }
+    },
+    {
+      "name": "upload_followup_qa",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "preview": "The vendor GSTIN is 27AABCU9603R1ZM. (phase1_invoice.pdf p.1)",
+        "answer_source": "uploaded_documents"
+      }
+    },
+    {
+      "name": "qdrant_isolation",
+      "pass": true,
+      "detail": {
+        "firm_points": 141156,
+        "upload_points": 10,
+        "firm_collection": "invoice_rag_chunks",
+        "upload_collection": "ca_agent_uploads"
+      }
+    }
+  ]
+}

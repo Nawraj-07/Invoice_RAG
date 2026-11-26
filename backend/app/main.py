@@ -1,4 +1,6 @@
-from fastapi import FastAPI, HTTPException
+import uuid
+
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -15,6 +17,11 @@ from app.ingest.embed_service import embed_document
 from app.chat.orchestrate import answer_question, preview_retrieval
 from app.models.document_page import DocumentPage
 from app.models.document_chunk import DocumentChunk
+from app.document_intelligence.routes import router as document_intelligence_router
+from app.document_intelligence.auth import AuthUser, get_db
+from app.document_intelligence.access import require_document_access, resolve_accessible_document_ids
+from app.document_intelligence.analysis import run_document_mode
+from sqlalchemy.orm import Session
 
 class DiscoverRequest(BaseModel):
     dry_run: bool = True
@@ -49,6 +56,12 @@ class ChatRequest(BaseModel):
     history: list[ChatHistoryItem] = Field(default_factory=list)
     # Additive debug payload (hits/scores/embed query). Default off.
     debug: bool = False
+    # Document Intelligence (optional). When document_ids/mode set → upload RAG.
+    conversation_id: uuid.UUID | None = None
+    document_ids: list[int] = Field(default_factory=list)
+    client_id: int | None = None
+    # ask | summarise | analyse | compare | risk
+    mode: str | None = None
 
 class IngestRunRequest(BaseModel):
     limit: int = Field(
@@ -78,19 +91,36 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(document_intelligence_router)
+
 @app.on_event("startup")
 def create_database_tables():
     init_db()
+    # Ensure upload root exists (never touches D:\data).
+    try:
+        from app.document_intelligence.storage import upload_root
+
+        upload_root()
+    except Exception:
+        pass
 
 @app.get("/health")
 def health_check():
     """Liveness/readiness snapshot for Assignment 1."""
+    upload_ok = False
+    try:
+        upload_ok = settings.UPLOAD_ROOT.exists()
+    except Exception:
+        upload_ok = False
     return {
         "status": "ok",
         "service": "ca_agent",
         "data_root_set": settings.DATA_ROOT is not None,
         "data_root_exists": settings.DATA_ROOT.exists(),
         "data_root": str(settings.DATA_ROOT),
+        "upload_root": str(settings.UPLOAD_ROOT),
+        "upload_root_exists": upload_ok,
+        "qdrant_upload_collection": settings.QDRANT_UPLOAD_COLLECTION,
     }
 
 @app.post("/ingest/discover")
@@ -326,19 +356,144 @@ def ingest_chunk(request: ChunkRequest):
 
 
 @app.post("/chat")
-def chat(request: ChatRequest):
+def chat(
+    request: ChatRequest,
+    authorization: str | None = Header(default=None),
+    session: Session = Depends(get_db),
+):
     def _hit_payload(hits: list) -> list[dict]:
         return [
             {
                 "score": hit["score"],
-                "relative_path": hit.get("relative_path"),
-                "page_number": hit.get("page_number"),
+                "relative_path": hit.get("relative_path") or hit.get("filename"),
+                "page_number": hit.get("page_number") or hit.get("page"),
                 "chunk_id": hit.get("chunk_id"),
-                "document_id": hit.get("document_id"),
-                "preview": (hit.get("text") or "")[:160],
+                "document_id": hit.get("document_id") or hit.get("uploaded_document_id"),
+                "preview": (hit.get("text") or hit.get("snippet") or "")[:160],
             }
             for hit in hits
         ]
+
+    uses_uploads = bool(request.document_ids) or bool(request.mode)
+    auth_user: AuthUser | None = None
+    if uses_uploads or settings.AUTH_REQUIRED:
+        # Bearer required when AUTH_REQUIRED. When AUTH_REQUIRED is false,
+        # fall back to the stable local-dev user so chat+upload works without
+        # pasting a cak_ key in the UI (ownership still scoped to that user).
+        from app.document_intelligence.auth import (
+            ensure_local_dev_user,
+            resolve_user_from_api_key,
+        )
+
+        if authorization and authorization.lower().startswith("bearer "):
+            raw = authorization.split(None, 1)[1].strip()
+            auth_user = resolve_user_from_api_key(session, raw)
+        elif settings.AUTH_REQUIRED:
+            raise HTTPException(
+                status_code=401,
+                detail="Authorization Bearer API key required.",
+            )
+        elif uses_uploads:
+            auth_user = ensure_local_dev_user(session)
+
+    # Document Intelligence modes — upload collection only (firm path untouched).
+    if uses_uploads and auth_user is not None:
+        doc_ids = list(request.document_ids or [])
+        if not doc_ids and request.conversation_id is not None:
+            doc_ids = resolve_accessible_document_ids(
+                session,
+                auth_user.id,
+                scope="chat",
+                conversation_id=request.conversation_id,
+            )
+        if not doc_ids and request.client_id is not None:
+            doc_ids = resolve_accessible_document_ids(
+                session,
+                auth_user.id,
+                scope="client",
+                client_id=request.client_id,
+            )
+        for did in doc_ids:
+            require_document_access(
+                session,
+                auth_user.id,
+                did,
+                conversation_id=request.conversation_id,
+            )
+        if request.dry_run:
+            from app.document_intelligence.retrieve_uploads import search_upload_chunks
+
+            hits = search_upload_chunks(
+                request.question,
+                document_ids=doc_ids,
+                owner_user_id=auth_user.id,
+                limit=request.limit,
+                client_id=request.client_id,
+                conversation_id=str(request.conversation_id)
+                if request.conversation_id
+                else None,
+            )
+            return {
+                "mode": "dry_run",
+                "database_writes": False,
+                "question": request.question,
+                "route": "uploaded_documents",
+                "hit_count": len(hits),
+                "hits": _hit_payload(hits),
+                "answer_source": "uploaded_documents",
+            }
+        try:
+            result = run_document_mode(
+                session,
+                mode=request.mode or "ask",
+                question=request.question,
+                document_ids=doc_ids,
+                owner_user_id=auth_user.id,
+                client_id=request.client_id,
+                conversation_id=str(request.conversation_id)
+                if request.conversation_id
+                else None,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {
+            "mode": "write",
+            "database_writes": False,
+            "question": request.question,
+            "hit_count": len(result.get("sources") or []),
+            "hits": _hit_payload(
+                [
+                    {
+                        "score": s.get("score"),
+                        "filename": s.get("path"),
+                        "page_number": s.get("page"),
+                        "document_id": s.get("document_id"),
+                        "text": s.get("snippet"),
+                    }
+                    for s in (result.get("sources") or [])
+                ]
+            ),
+            "answer": result.get("answer"),
+            "grounded": result.get("grounded"),
+            "sources": [
+                {
+                    "relative_path": s.get("path"),
+                    "page_number": s.get("page"),
+                    "score": s.get("score"),
+                    "document_id": s.get("document_id"),
+                }
+                for s in (result.get("sources") or [])
+            ],
+            "web_sources": [],
+            "answer_type": result.get("mode"),
+            "answer_source": result.get("answer_source"),
+            "route": "uploaded_documents",
+            "warnings": result.get("warnings") or [],
+            "calculation_details": result.get("calculation"),
+            "document_mode": result.get("mode"),
+            "vision_used": bool(result.get("vision_used")),
+            "vision_model": result.get("vision_model"),
+        }
 
     if request.dry_run:
         try:

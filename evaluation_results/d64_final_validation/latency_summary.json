@@ -1,0 +1,31 @@
+{
+  "sequential": {
+    "n": 18,
+    "avg": 1260.9,
+    "median": 735.84,
+    "p95": 2548.5,
+    "min": 440.08,
+    "max": 2732.4
+  },
+  "fts": {
+    "n": 18,
+    "avg": 195.52,
+    "median": 8.19,
+    "p95": 734.06,
+    "min": 4.28,
+    "max": 841.76
+  },
+  "sql_fts_sample_ms": 66.02,
+  "concurrent_4_workers": {
+    "n": 10,
+    "avg_ms": 1591.99,
+    "median_ms": 828.64,
+    "max_ms": 3707.44,
+    "wall_ms": 4241.02
+  },
+  "historical_d63": {
+    "sql_fts_sample_ms": 3,
+    "avg_fts_ms": 412,
+    "avg_total_ms": 1800
+  }
+}

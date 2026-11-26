@@ -92,6 +92,33 @@ def test_hinglish_gstr1_supplier(resolver: DomainTopicResolver):
     assert result.resolution_status in {"resolved", "domain_only", "ambiguous"}
 
 
+def test_form16_vs_cgst_section16_disambiguation(resolver: DomainTopicResolver):
+    """D6.4 — Form 16 / IT s.16 must not resolve as CGST ITC solely via 'section 16'."""
+    form16 = resolver.resolve("Explain Form 16 issued by an employer.")
+    assert form16.domain_id == "income_tax", form16
+    assert form16.topic_id == "form16_salary", form16
+
+    it_s16 = resolver.resolve(
+        "What is Section 16 deduction under the Income Tax Act?"
+    )
+    assert it_s16.domain_id == "income_tax", it_s16
+    assert it_s16.topic_id in {"form16_salary", "deductions"}, it_s16
+
+    cgst = resolver.resolve("Explain CGST Section 16 ITC eligibility.")
+    assert cgst.domain_id == "gst", cgst
+    assert cgst.topic_id == "itc", cgst
+
+    parts = resolver.resolve("Form 16 Part A versus Part B.")
+    assert parts.domain_id == "income_tax", parts
+    assert parts.topic_id == "form16_salary", parts
+
+
+def test_gst_registration_resolves(resolver: DomainTopicResolver):
+    result = resolver.resolve("When is GST registration required?")
+    assert result.domain_id == "gst", result
+    assert result.topic_id == "gst_registration", result
+
+
 def test_ambiguity_cross_domain(resolver: DomainTopicResolver):
     result = resolver.resolve(
         "How should an auditor approach audit of GST input tax credit claims?"

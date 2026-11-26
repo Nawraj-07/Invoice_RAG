@@ -1,0 +1,3513 @@
+{
+  "run_id": "d62_live_20261126T060052Z",
+  "timestamp": "2026-11-26T06:00:52.735174+00:00",
+  "scope": "D6.2 Retrieval Precision & Latency",
+  "connectivity": {
+    "qdrant_url": "http://qdrant:6333",
+    "collection": "invoice_rag_chunks",
+    "points": 137830,
+    "status": "green"
+  },
+  "dataset_version": "d62_v1",
+  "case_total": 43,
+  "note": "Pipelines A/B toggle RRF/rewrite flags on the D6.2 code build; they are not a frozen pre-D6.2 binary. Labelled metrics only.",
+  "pipeline_A": {
+    "pipeline": "A_baseline_merge_flags",
+    "config": {
+      "HYBRID_FTS_ENABLED": true,
+      "HYBRID_RRF_ENABLED": false,
+      "QUERY_REWRITE_ENABLED": false
+    },
+    "labelled_aggregate": {
+      "n": 16,
+      "hit@1": 0.9375,
+      "hit@3": 0.9375,
+      "hit@5": 0.9375,
+      "mrr": 0.9375,
+      "precision@3": 0.9375,
+      "latency_ms": 6792.0219,
+      "latency_ms_p50": 6510.68,
+      "latency_ms_p95": 9129.3,
+      "latency_ms_max": 9515.59,
+      "pass_rate_hit@3": 0.9375,
+      "avg_embed_ms": 829.18,
+      "avg_dense_ms": 231.33,
+      "avg_fts_ms": 5269.89,
+      "avg_rerank_ms": 2.27
+    },
+    "labelled_cases": [
+      {
+        "case_id": "d5_ret_a01",
+        "question": "Who is the vendor / seller on the Hans Sumitron invoice?",
+        "expected_domain": "accounting",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "a20",
+          "firm",
+          "gst"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 5368.05,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 1081.34,
+          "dense_ms": 46.36,
+          "fts_ms": 3645.03,
+          "rerank_ms": 1.62,
+          "total_ms": 5367.3
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "notes": "Label: path-substr hans_sumitron. Verified in live corpus sample_*_hans_sumitron.pdf. relevance_grade=3",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "hans_sumitron"
+        ]
+      },
+      {
+        "case_id": "d5_ret_a02",
+        "question": "What is the buyer / bill-to party on the Hans Sumitron sample invoice?",
+        "expected_domain": "accounting",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "a20",
+          "firm"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 5701.69,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 916.19,
+          "dense_ms": 226.34,
+          "fts_ms": 3893.18,
+          "rerank_ms": 1.36,
+          "total_ms": 5701.47
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf"
+        ],
+        "notes": "Label: path-substr hans_sumitron. relevance_grade=3",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "hans_sumitron"
+        ]
+      },
+      {
+        "case_id": "d5_ret_a03",
+        "question": "What is the taxable / subtotal amount on the Hans Sumitron invoice?",
+        "expected_domain": "accounting",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "a20",
+          "firm"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 5155.5,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 528.15,
+          "dense_ms": 249.76,
+          "fts_ms": 3751.5,
+          "rerank_ms": 1.44,
+          "total_ms": 5155.3
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "notes": "Label: path-substr hans_sumitron. relevance_grade=3",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "hans_sumitron"
+        ]
+      },
+      {
+        "case_id": "d62_gst_itc_01",
+        "question": "Explain ITC eligibility under section 16 with firm document support if available.",
+        "expected_domain": "gst",
+        "expected_topic": "itc",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "gst",
+          "itc",
+          "d62"
+        ],
+        "domain_id": "gst",
+        "topic_id": "itc",
+        "latency_ms": 8769.37,
+        "strategy": "hybrid_merge",
+        "timings_ms": {
+          "embed_ms": 489.36,
+          "dense_ms": 205.27,
+          "fts_ms": 7462.0,
+          "rerank_ms": 2.8,
+          "total_ms": 8768.99
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0007.pdf",
+          "Audit_Tax/Audit_Tax_0007.pdf"
+        ],
+        "notes": "Verified: Audit_Tax_0012.pdf discusses ineligible ITC / s.17(5). No dedicated CGST Act s.16 PDF in corpus (coverage_gap for primary statute). relevance_grade=2 (adjacent firm evidence).",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_gst_itc_02",
+        "question": "Is a tax invoice and payment enough to claim ITC under GST?",
+        "expected_domain": "gst",
+        "expected_topic": "itc",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "gst",
+          "itc",
+          "d62"
+        ],
+        "domain_id": "gst",
+        "topic_id": "itc",
+        "latency_ms": 9515.59,
+        "strategy": "hybrid_merge",
+        "timings_ms": {
+          "embed_ms": 621.04,
+          "dense_ms": 319.32,
+          "fts_ms": 7621.42,
+          "rerank_ms": 3.88,
+          "total_ms": 9515.17
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0009.pdf",
+          "Audit_Tax/Audit_Tax_0007.pdf"
+        ],
+        "notes": "Same evidence family as d62_gst_itc_01. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_gst_itc_blocked_03",
+        "question": "What are blocked credits under section 17(5) of the CGST Act?",
+        "expected_domain": "gst",
+        "expected_topic": "itc",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "gst",
+          "itc",
+          "d62"
+        ],
+        "domain_id": "gst",
+        "topic_id": "itc",
+        "latency_ms": 5341.18,
+        "strategy": "hybrid_merge",
+        "timings_ms": {
+          "embed_ms": 440.53,
+          "dense_ms": 313.86,
+          "fts_ms": 4034.1,
+          "rerank_ms": 2.33,
+          "total_ms": 5340.91
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0007.pdf",
+          "Audit_Tax/Audit_Tax_0007.pdf"
+        ],
+        "notes": "Verified chunk preview in Audit_Tax_0012.pdf page ~112 mentions section 17(5) blocked input tax credits. relevance_grade=3",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax_0012",
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_gst_invoice_sample_05",
+        "question": "Show GSTIN and tax invoice fields from the Hans Sumitron sample invoice",
+        "expected_domain": "gst",
+        "expected_topic": "tax_invoice",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "gst",
+          "sample",
+          "d62"
+        ],
+        "domain_id": "gst",
+        "topic_id": "tax_invoice",
+        "latency_ms": 8457.48,
+        "strategy": "hybrid_merge",
+        "timings_ms": {
+          "embed_ms": 494.66,
+          "dense_ms": 149.4,
+          "fts_ms": 7144.82,
+          "rerank_ms": 3.3,
+          "total_ms": 8457.2
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "notes": "Sample illustration — not Rule 46 statute. relevance_grade=3 for sample path.",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "hans_sumitron"
+        ]
+      },
+      {
+        "case_id": "d62_it_44ab_01",
+        "question": "State the main tax audit rules under section 44AB.",
+        "expected_domain": "income_tax",
+        "expected_topic": "tax_audit",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "d62"
+        ],
+        "domain_id": "income_tax",
+        "topic_id": "tax_audit",
+        "latency_ms": 9062.62,
+        "strategy": "hybrid_merge",
+        "timings_ms": {
+          "embed_ms": 1564.28,
+          "dense_ms": 99.19,
+          "fts_ms": 7395.96,
+          "rerank_ms": 2.41,
+          "total_ms": 9062.32
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT__e-Filing_ITR%206_Validation%20Rules_AY%202024-25_V1.0.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT__e-Filing_ITR-6_Validation%20Rules_Version%201.0%20%281%29.pdf"
+        ],
+        "notes": "D6.1 live top paths included Audit_Tax/Audit_Tax_0002.pdf. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_it_itr_04",
+        "question": "Where are ITR-6 validation rules for AY 2024-25 documented in our corpus?",
+        "expected_domain": "income_tax",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "d62"
+        ],
+        "domain_id": "income_tax",
+        "topic_id": "itr_concepts",
+        "latency_ms": 4433.55,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 487.53,
+          "dense_ms": 166.47,
+          "fts_ms": 3778.25,
+          "rerank_ms": 0.86,
+          "total_ms": 4433.36
+        },
+        "top_paths": [
+          "raw/itr_downloads/2024-25/General/CBDT__e-Filing_ITR%206_Validation%20Rules_AY%202024-25_V1.0.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-Filing_ITR%205_Validation%20Rules_V%201.0.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-Filing_ITR%204_Validation%20Rules_AY%202024-25_V1.0.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-filing_ITR-3_Validation%20Rules%20-%20V1.0_AY%2024-25.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT__e-Filing_ITR-6_Validation%20Rules_Version%201.0%20%281%29.pdf"
+        ],
+        "notes": "Corpus contains raw/itr_downloads/2024-25/... validation rules PDFs. Weak path label. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "ITR",
+          "2024-25"
+        ]
+      },
+      {
+        "case_id": "d62_it_hinglish_05",
+        "question": "Section 44AB tax audit kab compulsory hota hai?",
+        "expected_domain": "income_tax",
+        "expected_topic": "tax_audit",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "hinglish",
+          "d62"
+        ],
+        "domain_id": "income_tax",
+        "topic_id": "tax_audit",
+        "latency_ms": 7651.75,
+        "strategy": "hybrid_merge",
+        "timings_ms": {
+          "embed_ms": 647.59,
+          "dense_ms": 66.2,
+          "fts_ms": 6935.1,
+          "rerank_ms": 2.16,
+          "total_ms": 7651.5
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf"
+        ],
+        "notes": "Same Audit_Tax family as 44AB. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_it_form16_06",
+        "question": "What salary deductions appear under section 16 in ITR instructions?",
+        "expected_domain": "income_tax",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "d62"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 8238.67,
+        "strategy": "hybrid_merge",
+        "timings_ms": {
+          "embed_ms": 483.09,
+          "dense_ms": 202.27,
+          "fts_ms": 6944.81,
+          "rerank_ms": 3.51,
+          "total_ms": 8238.38
+        },
+        "top_paths": [
+          "raw/itr_downloads/2019-20/General/Instructions_ITR_2_AY_2019-20.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_4_AY_2018-19.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_1_AY_2018-19.pdf",
+          "raw/itr_downloads/2019-20/General/Instructions_ITR_1_AY_2019-20.pdf",
+          "raw/itr_downloads/2020-21/General/Instructions_ITR3_AY2020_21_V1_0.pdf"
+        ],
+        "notes": "Verified: ITR instructions mention section 16 salary deductions — NOT CGST s.16. relevance_grade=3 for IT meaning.",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "itr_downloads"
+        ]
+      },
+      {
+        "case_id": "d62_audit_banks_01",
+        "question": "How should a bank auditor review long-outstanding suspense entries?",
+        "expected_domain": "audit",
+        "expected_topic": "banking_audit",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "audit",
+          "banking",
+          "d62"
+        ],
+        "domain_id": "audit",
+        "topic_id": "suspense_accounts",
+        "latency_ms": 5576.45,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 1180.47,
+          "dense_ms": 780.19,
+          "fts_ms": 3461.35,
+          "rerank_ms": 1.4,
+          "total_ms": 5576.25
+        },
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Email for Details From Branch.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf"
+        ],
+        "notes": "Verified corpus file Guidance Note_Audit of Banks_2026.pdf. relevance_grade=3",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit of Banks"
+        ]
+      },
+      {
+        "case_id": "d62_audit_brs_02",
+        "question": "What are key procedures for bank reconciliation statement audit?",
+        "expected_domain": "audit",
+        "expected_topic": "brs",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "audit",
+          "d62"
+        ],
+        "domain_id": "audit",
+        "topic_id": "brs",
+        "latency_ms": 4769.88,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 503.38,
+          "dense_ms": 306.65,
+          "fts_ms": 3481.67,
+          "rerank_ms": 2.15,
+          "total_ms": 4769.64
+        },
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/298MD47439C1E67454650A666D90BDDE73AC3.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/162MD.PDF"
+        ],
+        "notes": "Banking GN is appropriate primary source. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit of Banks"
+        ]
+      },
+      {
+        "case_id": "d62_audit_taxchecklist_05",
+        "question": "What tax audit checklist points appear in our Audit_Tax materials for Form 3CD?",
+        "expected_domain": "audit",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "audit",
+          "d62"
+        ],
+        "domain_id": "income_tax",
+        "topic_id": "tax_audit",
+        "latency_ms": 4181.6,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 506.94,
+          "dense_ms": 69.66,
+          "fts_ms": 3603.19,
+          "rerank_ms": 1.21,
+          "total_ms": 4181.28
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf"
+        ],
+        "notes": "Audit_Tax PDFs present; Form 3CD checklist language seen in probes. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_audit_cross_gst_07",
+        "question": "For a bank, how does GST Rule 46 interact with invoice documentation in the Guidance Note?",
+        "expected_domain": "audit",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "audit",
+          "cross_domain",
+          "d62"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 9129.3,
+        "strategy": "hybrid_merge",
+        "timings_ms": {
+          "embed_ms": 453.78,
+          "dense_ms": 343.79,
+          "fts_ms": 7639.49,
+          "rerank_ms": 4.38,
+          "total_ms": 9129.0
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "notes": "Cross-domain: bank GN is correct when banking context is explicit. relevance_grade=3",
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "precision@3": 0.0,
+        "passed_hit@3": false,
+        "expected_path_substr": [
+          "Audit of Banks"
+        ]
+      },
+      {
+        "case_id": "d62_acc_beyond_bs_03",
+        "question": "What GST fake invoice risks are discussed in Beyond the Balancesheet materials?",
+        "expected_domain": "accounting",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "accounting",
+          "d62"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 7319.67,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 2868.59,
+          "dense_ms": 156.58,
+          "fts_ms": 3526.35,
+          "rerank_ms": 1.56,
+          "total_ms": 7319.44
+        },
+        "top_paths": [
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "notes": "Verified path raw/Rag/Beyond the Balancesheet_March 2026.pdf mentions fake invoices / ITC denial. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Beyond the Balancesheet"
+        ]
+      }
+    ],
+    "skipped_cases": [
+      {
+        "case_id": "d62_gst_rule46_gap_04",
+        "skip_reason": "coverage_gap",
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "tax_invoice",
+          "coverage_gap",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_gstr2b_06",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0007.pdf",
+          "Audit_Tax/Audit_Tax_0007.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_gstr1_07",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_gstr3b_08",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0011.pdf",
+          "Audit_Tax/Audit_Tax_0009.pdf",
+          "Audit_Tax/Audit_Tax_0007.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_hinglish_09",
+        "skip_reason": "coverage_gap",
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "hinglish",
+          "coverage_gap",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_registration_10",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_tds_tcs_11",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/292MD76099C95D4BD4139A4EBCDA2F50BEFA2.PDF",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "raw/rbi_downloads/Master Circulars.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_ewb_12",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "raw/itr_downloads/2022-23/General/ITR%204%20Notified%20Form_AY%202022-23.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_it_44ad_02",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/itr_downloads/2020-21/General/Instructions_ITR4_AY2020_21.pdf",
+          "raw/itr_downloads/2019-20/General/Instructions_ITR_4_AY_2019-20.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "raw/itr_downloads/2023-24/General/CBDT_e-Filing_ITR%203_Validation%20Rules_V%201.0.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-filing_ITR-3_Validation%20Rules%20-%20V1.0_AY%2024-25.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_it_tds_03",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/itr_downloads/2016-17/General/ITR4S_Rules_AY_2016-17_V1.2.pdf",
+          "raw/itr_downloads/2022-23/General/Validations.pdf",
+          "raw/itr_downloads/2022-23/General/CBDT_e-Filing_ITR%206%20Validation%20Rules_V1.1.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_7_AY_2018-19.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_6_AY_2018-19.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_it_unsupported_07",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/118MDE97B8ED9A09B4B21BE7FDDE5F836CD09.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/333MD5058C30FAE2B4BF7A6FA46FBF5BA1860.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/MD3191FD1C01B7704FB9B24E7073F651AB51.PDF",
+          "raw/itr_downloads/2025-26/General/CBDT_e-filing_ITR-3_Validation%20Rules_V1.0_AY%2025-26.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT_e-filing_ITR-3_Validation%20Rules_V1.0_AY%2025-26.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "insufficient_evidence",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_it_cross_08",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "cross_domain",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_audit_evidence_03",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Draft Audit Engagement Letter.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "audit",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_audit_assertions_04",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/244MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "audit",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_audit_expense_06",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/314MD105FDB4D92954DC8A332FDDD468727E2.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/314MD105FDB4D92954DC8A332FDDD468727E2.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/198MD.PDF",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/265MD4C8ABA19A5194D39A7AD1071676C3060.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "audit",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_audit_unsupported_08",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/369MD595FB8D5A60A4858AEADC3DA61569214.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/194MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "audit",
+          "insufficient_evidence",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_139_01",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/itr_downloads/2020-21/General/ITR-7_GUIDANCE_NOTE.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/260MD.PDF",
+          "raw/rbi_downloads/Deposit Insurance and Credit Guarantee Corporation Act, 1961PDF (575 kb).pdf",
+          "raw/itr_downloads/2020-21/General/ITR-7_GUIDANCE_NOTE.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/373MD7F3656C99F764E2F9CE1BC4A1337861F.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_board_02",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/298MD47439C1E67454650A666D90BDDE73AC3.PDF",
+          "raw/rbi_downloads/Legal_Framework/Regulations/Payments Regulatory Board Regulations, 2025.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/298MD47439C1E67454650A666D90BDDE73AC3.PDF",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_adt1_03",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-filing_ITR-3_Validation%20Rules%20-%20V1.0_AY%2024-25.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-filing_ITR-3_Validation%20Rules%20-%20V1.0_AY%2024-25.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT_e-filing_ITR-3_Validation%20Rules_V1.0_AY%2025-26.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT_e-filing_ITR-3_Validation%20Rules_V1.0_AY%2025-26.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_hinglish_04",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/365MD8214102C853241B98E06B2123AB42657.PDF",
+          "raw/rbi_downloads/Deposit Insurance and Credit Guarantee Corporation Act, 1961PDF (575 kb).pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/373MD7F3656C99F764E2F9CE1BC4A1337861F.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/260MD.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/190MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "hinglish",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_ambiguous_05",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/373MD7F3656C99F764E2F9CE1BC4A1337861F.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/249MD.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/12MDFB8AD1B34BCB4D0A8F6869DA4A53082E.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/MD11024D1EF9CB39B44ABB23DF586173E0CDE.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/365MD8214102C853241B98E06B2123AB42657.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "ambiguous",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_unsupported_06",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/159MD.PDF",
+          "raw/itr_downloads/2022-23/General/CBDT_e-Filing_ITR%206%20Validation%20Rules_V1.1.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/135MD89B55F672F36443FA02C0C53DC207FFF.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/388MD10032026C9C28BA2FD904454A24EE40607D82CC7.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/190MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "insufficient_evidence",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_acc_wc_01",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "raw/rbi_downloads/Notifications/Master_Circulars/14MC01042025B5575C2EF9D247CAA5FBB2585B1CBB4B.PDF",
+          "raw/rbi_downloads/Notifications/Master_Circulars/NT19E5A780CFF65B4D4583BB768C2E0897D8.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/195MD.PDF",
+          "raw/rbi_downloads/Notifications/Master_Circulars/14MC01042025B5575C2EF9D247CAA5FBB2585B1CBB4B.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "accounting",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_acc_depr_02",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/itr_downloads/2017-18/General/Instructions_ITR_3_AY_2017-18.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_5_AY_2018-19.pdf",
+          "raw/itr_downloads/2021-22/General/Instructions_ITR5_AY2021_22.pdf",
+          "raw/itr_downloads/2019-20/General/ITR_5_Rules_AY_2019-20_V1.4.pdf",
+          "raw/itr_downloads/2021-22/General/CBDT_e-Filing_ITR_3_Validation_Rules_V_1.0.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "accounting",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_acc_ratio_04",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Deposit Insurance and Credit Guarantee Corporation Act, 1961PDF (575 kb).pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-filing_ITR-3_Validation%20Rules%20-%20V1.0_AY%2024-25.pdf",
+          "raw/itr_downloads/2020-21/General/Instructions_ITR6_AY2020_21_V1.pdf",
+          "raw/itr_downloads/2022-23/General/ITR%203%20Notified%20Form_AY%202022-23.pdf",
+          "raw/itr_downloads/2022-23/General/ITR%207%20Notified%20Form_AY%202022-23.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "accounting",
+          "calc",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_acc_hinglish_05",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Circulars/14MC01042025B5575C2EF9D247CAA5FBB2585B1CBB4B.PDF",
+          "raw/rbi_downloads/Notifications/Master_Circulars/18MC01042025616166709B48430A987603C6FB23589F.PDF",
+          "raw/rbi_downloads/Notifications/Master_Circulars/18MC01042025616166709B48430A987603C6FB23589F.PDF",
+          "raw/rbi_downloads/Notifications/Master_Circulars/18MC01042025616166709B48430A987603C6FB23589F.PDF",
+          "raw/rbi_downloads/Notifications/Master_Circulars/14MC01042025B5575C2EF9D247CAA5FBB2585B1CBB4B.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "accounting",
+          "hinglish",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_acc_unsupported_06",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/itr_downloads/2021-22/General/ITR-6%20Notified%20Form%20AY%202021-22_0.pdf",
+          "raw/itr_downloads/2023-24/General/ITR6_Notified%20Form%20AY%202023-24.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/334MDBA729BB698594DF88D0C0F8AD14D6051.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/314MD105FDB4D92954DC8A332FDDD468727E2.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/175MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "accounting",
+          "insufficient_evidence",
+          "d62"
+        ]
+      }
+    ],
+    "failures": [
+      {
+        "case_id": "d62_audit_cross_gst_07",
+        "question": "For a bank, how does GST Rule 46 interact with invoice documentation in the Guidance Note?",
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ]
+      }
+    ],
+    "skipped_n": 27,
+    "labelled_n": 16
+  },
+  "pipeline_B": {
+    "pipeline": "B_d6_rrf_rewrite_flags",
+    "config": {
+      "HYBRID_FTS_ENABLED": true,
+      "HYBRID_RRF_ENABLED": true,
+      "QUERY_REWRITE_ENABLED": true
+    },
+    "labelled_aggregate": {
+      "n": 16,
+      "hit@1": 0.9375,
+      "hit@3": 0.9375,
+      "hit@5": 0.9375,
+      "mrr": 0.9375,
+      "precision@3": 0.9167,
+      "latency_ms": 7413.63,
+      "latency_ms_p50": 8509.8,
+      "latency_ms_p95": 9769.72,
+      "latency_ms_max": 9847.33,
+      "pass_rate_hit@3": 0.9375,
+      "avg_embed_ms": 596.08,
+      "avg_dense_ms": 109.43,
+      "avg_fts_ms": 6051.6,
+      "avg_rerank_ms": 2.84
+    },
+    "labelled_cases": [
+      {
+        "case_id": "d5_ret_a01",
+        "question": "Who is the vendor / seller on the Hans Sumitron invoice?",
+        "expected_domain": "accounting",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "a20",
+          "firm",
+          "gst"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 4791.56,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 486.16,
+          "dense_ms": 28.5,
+          "fts_ms": 3605.5,
+          "rerank_ms": 2.6,
+          "total_ms": 4791.34
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "notes": "Label: path-substr hans_sumitron. Verified in live corpus sample_*_hans_sumitron.pdf. relevance_grade=3",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "hans_sumitron"
+        ]
+      },
+      {
+        "case_id": "d5_ret_a02",
+        "question": "What is the buyer / bill-to party on the Hans Sumitron sample invoice?",
+        "expected_domain": "accounting",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "a20",
+          "firm"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 4847.52,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 742.16,
+          "dense_ms": 96.52,
+          "fts_ms": 3399.94,
+          "rerank_ms": 1.77,
+          "total_ms": 4847.3
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf"
+        ],
+        "notes": "Label: path-substr hans_sumitron. relevance_grade=3",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "hans_sumitron"
+        ]
+      },
+      {
+        "case_id": "d5_ret_a03",
+        "question": "What is the taxable / subtotal amount on the Hans Sumitron invoice?",
+        "expected_domain": "accounting",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "a20",
+          "firm"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 5134.65,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 462.56,
+          "dense_ms": 99.65,
+          "fts_ms": 3913.07,
+          "rerank_ms": 1.85,
+          "total_ms": 5134.41
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "notes": "Label: path-substr hans_sumitron. relevance_grade=3",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "hans_sumitron"
+        ]
+      },
+      {
+        "case_id": "d62_gst_itc_01",
+        "question": "Explain ITC eligibility under section 16 with firm document support if available.",
+        "expected_domain": "gst",
+        "expected_topic": "itc",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "gst",
+          "itc",
+          "d62"
+        ],
+        "domain_id": "gst",
+        "topic_id": "itc",
+        "latency_ms": 9426.1,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 857.63,
+          "dense_ms": 115.1,
+          "fts_ms": 7328.59,
+          "rerank_ms": 3.95,
+          "total_ms": 9425.86
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf"
+        ],
+        "notes": "Verified: Audit_Tax_0012.pdf discusses ineligible ITC / s.17(5). No dedicated CGST Act s.16 PDF in corpus (coverage_gap for primary statute). relevance_grade=2 (adjacent firm evidence).",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_gst_itc_02",
+        "question": "Is a tax invoice and payment enough to claim ITC under GST?",
+        "expected_domain": "gst",
+        "expected_topic": "itc",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "gst",
+          "itc",
+          "d62"
+        ],
+        "domain_id": "gst",
+        "topic_id": "itc",
+        "latency_ms": 9040.64,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 539.65,
+          "dense_ms": 74.82,
+          "fts_ms": 7048.32,
+          "rerank_ms": 3.48,
+          "total_ms": 9040.31
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0007.pdf"
+        ],
+        "notes": "Same evidence family as d62_gst_itc_01. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_gst_itc_blocked_03",
+        "question": "What are blocked credits under section 17(5) of the CGST Act?",
+        "expected_domain": "gst",
+        "expected_topic": "itc",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "gst",
+          "itc",
+          "d62"
+        ],
+        "domain_id": "gst",
+        "topic_id": "itc",
+        "latency_ms": 9847.33,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 713.61,
+          "dense_ms": 84.21,
+          "fts_ms": 7999.8,
+          "rerank_ms": 3.15,
+          "total_ms": 9847.03
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf"
+        ],
+        "notes": "Verified chunk preview in Audit_Tax_0012.pdf page ~112 mentions section 17(5) blocked input tax credits. relevance_grade=3",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax_0012",
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_gst_invoice_sample_05",
+        "question": "Show GSTIN and tax invoice fields from the Hans Sumitron sample invoice",
+        "expected_domain": "gst",
+        "expected_topic": "tax_invoice",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "gst",
+          "sample",
+          "d62"
+        ],
+        "domain_id": "gst",
+        "topic_id": "tax_invoice",
+        "latency_ms": 8898.92,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 464.09,
+          "dense_ms": 44.72,
+          "fts_ms": 7414.44,
+          "rerank_ms": 2.97,
+          "total_ms": 8898.49
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf"
+        ],
+        "notes": "Sample illustration — not Rule 46 statute. relevance_grade=3 for sample path.",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "hans_sumitron"
+        ]
+      },
+      {
+        "case_id": "d62_it_44ab_01",
+        "question": "State the main tax audit rules under section 44AB.",
+        "expected_domain": "income_tax",
+        "expected_topic": "tax_audit",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "d62"
+        ],
+        "domain_id": "income_tax",
+        "topic_id": "tax_audit",
+        "latency_ms": 8221.66,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 781.29,
+          "dense_ms": 117.3,
+          "fts_ms": 7319.21,
+          "rerank_ms": 2.86,
+          "total_ms": 8221.35
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT__e-Filing_ITR-6_Validation%20Rules_Version%201.0%20%281%29.pdf"
+        ],
+        "notes": "D6.1 live top paths included Audit_Tax/Audit_Tax_0002.pdf. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_it_itr_04",
+        "question": "Where are ITR-6 validation rules for AY 2024-25 documented in our corpus?",
+        "expected_domain": "income_tax",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "d62"
+        ],
+        "domain_id": "income_tax",
+        "topic_id": "itr_concepts",
+        "latency_ms": 4491.64,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 640.82,
+          "dense_ms": 122.0,
+          "fts_ms": 3726.71,
+          "rerank_ms": 1.46,
+          "total_ms": 4491.39
+        },
+        "top_paths": [
+          "raw/itr_downloads/2024-25/General/CBDT__e-Filing_ITR%206_Validation%20Rules_AY%202024-25_V1.0.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-Filing_ITR%204_Validation%20Rules_AY%202024-25_V1.0.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-filing_ITR-3_Validation%20Rules%20-%20V1.0_AY%2024-25.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-Filing_ITR%205_Validation%20Rules_V%201.0.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT__e-Filing_ITR-6_Validation%20Rules_Version%201.0%20%281%29.pdf"
+        ],
+        "notes": "Corpus contains raw/itr_downloads/2024-25/... validation rules PDFs. Weak path label. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "ITR",
+          "2024-25"
+        ]
+      },
+      {
+        "case_id": "d62_it_hinglish_05",
+        "question": "Section 44AB tax audit kab compulsory hota hai?",
+        "expected_domain": "income_tax",
+        "expected_topic": "tax_audit",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "hinglish",
+          "d62"
+        ],
+        "domain_id": "income_tax",
+        "topic_id": "tax_audit",
+        "latency_ms": 8797.93,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 654.3,
+          "dense_ms": 50.54,
+          "fts_ms": 8089.72,
+          "rerank_ms": 2.59,
+          "total_ms": 8797.7
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf"
+        ],
+        "notes": "Same Audit_Tax family as 44AB. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_it_form16_06",
+        "question": "What salary deductions appear under section 16 in ITR instructions?",
+        "expected_domain": "income_tax",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "d62"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 9769.72,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 449.91,
+          "dense_ms": 94.78,
+          "fts_ms": 8309.48,
+          "rerank_ms": 3.52,
+          "total_ms": 9769.35
+        },
+        "top_paths": [
+          "raw/itr_downloads/2019-20/General/Instructions_ITR_2_AY_2019-20.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_4_AY_2018-19.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_1_AY_2018-19.pdf",
+          "raw/itr_downloads/2019-20/General/Instructions_ITR_1_AY_2019-20.pdf",
+          "raw/itr_downloads/2020-21/General/Instructions_ITR3_AY2020_21_V1_0.pdf"
+        ],
+        "notes": "Verified: ITR instructions mention section 16 salary deductions — NOT CGST s.16. relevance_grade=3 for IT meaning.",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "itr_downloads"
+        ]
+      },
+      {
+        "case_id": "d62_audit_banks_01",
+        "question": "How should a bank auditor review long-outstanding suspense entries?",
+        "expected_domain": "audit",
+        "expected_topic": "banking_audit",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "audit",
+          "banking",
+          "d62"
+        ],
+        "domain_id": "audit",
+        "topic_id": "suspense_accounts",
+        "latency_ms": 4643.62,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 533.68,
+          "dense_ms": 318.56,
+          "fts_ms": 3532.58,
+          "rerank_ms": 1.82,
+          "total_ms": 4643.39
+        },
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/241MD.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/167MD.PDF"
+        ],
+        "notes": "Verified corpus file Guidance Note_Audit of Banks_2026.pdf. relevance_grade=3",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit of Banks"
+        ]
+      },
+      {
+        "case_id": "d62_audit_brs_02",
+        "question": "What are key procedures for bank reconciliation statement audit?",
+        "expected_domain": "audit",
+        "expected_topic": "brs",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "audit",
+          "d62"
+        ],
+        "domain_id": "audit",
+        "topic_id": "brs",
+        "latency_ms": 9075.17,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 479.8,
+          "dense_ms": 256.25,
+          "fts_ms": 7068.44,
+          "rerank_ms": 3.28,
+          "total_ms": 9074.69
+        },
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/298MD47439C1E67454650A666D90BDDE73AC3.PDF",
+          "raw/ViewUploadFile (1).pdf"
+        ],
+        "notes": "Banking GN is appropriate primary source. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit of Banks"
+        ]
+      },
+      {
+        "case_id": "d62_audit_taxchecklist_05",
+        "question": "What tax audit checklist points appear in our Audit_Tax materials for Form 3CD?",
+        "expected_domain": "audit",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "audit",
+          "d62"
+        ],
+        "domain_id": "income_tax",
+        "topic_id": "tax_audit",
+        "latency_ms": 7790.27,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 807.48,
+          "dense_ms": 43.2,
+          "fts_ms": 6935.59,
+          "rerank_ms": 3.21,
+          "total_ms": 7790.02
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "raw/itr_downloads/2023-24/General/ITR3_Notified%20Form%20AY%202023-24.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf"
+        ],
+        "notes": "Audit_Tax PDFs present; Form 3CD checklist language seen in probes. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 0.6666666666666666,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_audit_cross_gst_07",
+        "question": "For a bank, how does GST Rule 46 interact with invoice documentation in the Guidance Note?",
+        "expected_domain": "audit",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "audit",
+          "cross_domain",
+          "d62"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 9136.64,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 497.17,
+          "dense_ms": 97.38,
+          "fts_ms": 7711.19,
+          "rerank_ms": 4.04,
+          "total_ms": 9135.99
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "notes": "Cross-domain: bank GN is correct when banking context is explicit. relevance_grade=3",
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "precision@3": 0.0,
+        "passed_hit@3": false,
+        "expected_path_substr": [
+          "Audit of Banks"
+        ]
+      },
+      {
+        "case_id": "d62_acc_beyond_bs_03",
+        "question": "What GST fake invoice risks are discussed in Beyond the Balancesheet materials?",
+        "expected_domain": "accounting",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "accounting",
+          "d62"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 4704.71,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 426.91,
+          "dense_ms": 107.32,
+          "fts_ms": 3423.07,
+          "rerank_ms": 2.84,
+          "total_ms": 4704.46
+        },
+        "top_paths": [
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "notes": "Verified path raw/Rag/Beyond the Balancesheet_March 2026.pdf mentions fake invoices / ITC denial. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Beyond the Balancesheet"
+        ]
+      }
+    ],
+    "skipped_cases": [
+      {
+        "case_id": "d62_gst_rule46_gap_04",
+        "skip_reason": "coverage_gap",
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "tax_invoice",
+          "coverage_gap",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_gstr2b_06",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "raw/itr_downloads/2023-24/General/CBDT__e-Filing_ITR-2_Validation%20Rules_Version%201.0.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_gstr1_07",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_gstr3b_08",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0011.pdf",
+          "Audit_Tax/Audit_Tax_0009.pdf",
+          "Audit_Tax/Audit_Tax_0007.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_hinglish_09",
+        "skip_reason": "coverage_gap",
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "hinglish",
+          "coverage_gap",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_registration_10",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_tds_tcs_11",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/201MD.PDF",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/170MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_ewb_12",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_it_44ad_02",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/itr_downloads/2020-21/General/Instructions_ITR4_AY2020_21.pdf",
+          "raw/itr_downloads/2019-20/General/Instructions_ITR_4_AY_2019-20.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-filing_ITR-3_Validation%20Rules%20-%20V1.0_AY%2024-25.pdf",
+          "raw/itr_downloads/2023-24/General/CBDT_e-Filing_ITR%203_Validation%20Rules_V%201.0.pdf",
+          "raw/itr_downloads/2022-23/General/CBDT_e-filing_ITR-3_Validation%20Rules%20-%20V2.0.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_it_tds_03",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/201MD.PDF",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_6_AY_2018-19.pdf",
+          "raw/itr_downloads/2021-22/General/ITR-2%20Notified%20Form%20AY%202021-22_1.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_it_unsupported_07",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT__e-Filing_ITR-6_Validation%20Rules_Version%201.0%20%281%29.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT__e-Filing_ITR-6_Validation%20Rules_Version%201.0%20%281%29.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "insufficient_evidence",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_it_cross_08",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "cross_domain",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_audit_evidence_03",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "audit",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_audit_assertions_04",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "audit",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_audit_expense_06",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/314MD105FDB4D92954DC8A332FDDD468727E2.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/314MD105FDB4D92954DC8A332FDDD468727E2.PDF",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/198MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "audit",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_audit_unsupported_08",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/369MD595FB8D5A60A4858AEADC3DA61569214.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/194MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "audit",
+          "insufficient_evidence",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_139_01",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Deposit Insurance and Credit Guarantee Corporation Act, 1961PDF (575 kb).pdf",
+          "raw/itr_downloads/2020-21/General/ITR-7_GUIDANCE_NOTE.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/MD11024D1EF9CB39B44ABB23DF586173E0CDE.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/MD11024D1EF9CB39B44ABB23DF586173E0CDE.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/MD48290920160255C86B033F4C4691FE7D44C22327B5.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_board_02",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/365MD8214102C853241B98E06B2123AB42657.PDF",
+          "raw/rbi_downloads/Deposit Insurance and Credit Guarantee Corporation Act, 1961PDF (575 kb).pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/298MD47439C1E67454650A666D90BDDE73AC3.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/MD48290920160255C86B033F4C4691FE7D44C22327B5.PDF",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_adt1_03",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/itr_downloads/2025-26/General/CBDT_e-filing_ITR-3_Validation%20Rules_V1.0_AY%2025-26.pdf",
+          "raw/itr_downloads/2020-21/General/ITR-7_GUIDANCE_NOTE.pdf",
+          "raw/itr_downloads/2020-21/General/ITR-7_GUIDANCE_NOTE.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT_e-filing_ITR-3_Validation%20Rules_V1.0_AY%2025-26.pdf",
+          "raw/itr_downloads/2022-23/General/CBDT_e-Filing_ITR%2B2_Validation%2BRules_V1.0.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_hinglish_04",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/365MD8214102C853241B98E06B2123AB42657.PDF",
+          "raw/rbi_downloads/Deposit Insurance and Credit Guarantee Corporation Act, 1961PDF (575 kb).pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/373MD7F3656C99F764E2F9CE1BC4A1337861F.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/260MD.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/190MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "hinglish",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_ambiguous_05",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/373MD7F3656C99F764E2F9CE1BC4A1337861F.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/249MD.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/12MDFB8AD1B34BCB4D0A8F6869DA4A53082E.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/MD11024D1EF9CB39B44ABB23DF586173E0CDE.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/365MD8214102C853241B98E06B2123AB42657.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "ambiguous",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_unsupported_06",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/159MD.PDF",
+          "raw/itr_downloads/2022-23/General/CBDT_e-Filing_ITR%206%20Validation%20Rules_V1.1.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/135MD89B55F672F36443FA02C0C53DC207FFF.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/388MD10032026C9C28BA2FD904454A24EE40607D82CC7.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/190MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "insufficient_evidence",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_acc_wc_01",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "raw/rbi_downloads/Notifications/Master_Circulars/14MC01042025B5575C2EF9D247CAA5FBB2585B1CBB4B.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/195MD.PDF",
+          "raw/rbi_downloads/Notifications/Master_Circulars/NT19E5A780CFF65B4D4583BB768C2E0897D8.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/164MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "accounting",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_acc_depr_02",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/itr_downloads/2017-18/General/Instructions_ITR_3_AY_2017-18.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_6_AY_2018-19.pdf",
+          "raw/itr_downloads/2017-18/General/Instructions_ITR%206_AY_2017-18.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_3_AY_2018-19.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_5_AY_2018-19.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "accounting",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_acc_ratio_04",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Deposit Insurance and Credit Guarantee Corporation Act, 1961PDF (575 kb).pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-filing_ITR-3_Validation%20Rules%20-%20V1.0_AY%2024-25.pdf",
+          "raw/itr_downloads/2022-23/General/ITR%207%20Notified%20Form_AY%202022-23.pdf",
+          "raw/itr_downloads/2020-21/General/Instructions_ITR6_AY2020_21_V1.pdf",
+          "raw/itr_downloads/2022-23/General/ITR%203%20Notified%20Form_AY%202022-23.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "accounting",
+          "calc",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_acc_hinglish_05",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Circulars/14MC01042025B5575C2EF9D247CAA5FBB2585B1CBB4B.PDF",
+          "raw/rbi_downloads/Notifications/Master_Circulars/14MC01042025B5575C2EF9D247CAA5FBB2585B1CBB4B.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/195MD.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/164MD.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/238MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "accounting",
+          "hinglish",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_acc_unsupported_06",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/itr_downloads/2021-22/General/ITR-6%20Notified%20Form%20AY%202021-22_0.pdf",
+          "raw/itr_downloads/2023-24/General/ITR6_Notified%20Form%20AY%202023-24.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/366MDF8A3AEF00BF24FFC8FA8F1B096F8E054.PDF",
+          "raw/itr_downloads/2021-22/General/ITR-6%20Notified%20Form%20AY%202021-22_0.pdf",
+          "raw/itr_downloads/2022-23/General/ITR%206%20Notified%20Form_AY%202022-23.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "accounting",
+          "insufficient_evidence",
+          "d62"
+        ]
+      }
+    ],
+    "failures": [
+      {
+        "case_id": "d62_audit_cross_gst_07",
+        "question": "For a bank, how does GST Rule 46 interact with invoice documentation in the Guidance Note?",
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ]
+      }
+    ],
+    "skipped_n": 27,
+    "labelled_n": 16
+  },
+  "pipeline_C": {
+    "pipeline": "C_d62_optimized",
+    "config": {
+      "HYBRID_FTS_ENABLED": true,
+      "HYBRID_RRF_ENABLED": true,
+      "QUERY_REWRITE_ENABLED": true
+    },
+    "labelled_aggregate": {
+      "n": 16,
+      "hit@1": 0.9375,
+      "hit@3": 0.9375,
+      "hit@5": 0.9375,
+      "mrr": 0.9375,
+      "precision@3": 0.9167,
+      "latency_ms": 8233.4919,
+      "latency_ms_p50": 8951.26,
+      "latency_ms_p95": 10758.54,
+      "latency_ms_max": 16419.06,
+      "pass_rate_hit@3": 0.9375,
+      "avg_embed_ms": 654.0,
+      "avg_dense_ms": 156.98,
+      "avg_fts_ms": 6738.81,
+      "avg_rerank_ms": 2.85
+    },
+    "labelled_cases": [
+      {
+        "case_id": "d5_ret_a01",
+        "question": "Who is the vendor / seller on the Hans Sumitron invoice?",
+        "expected_domain": "accounting",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "a20",
+          "firm",
+          "gst"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 4496.63,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 492.49,
+          "dense_ms": 28.47,
+          "fts_ms": 3381.9,
+          "rerank_ms": 1.23,
+          "total_ms": 4496.32
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "notes": "Label: path-substr hans_sumitron. Verified in live corpus sample_*_hans_sumitron.pdf. relevance_grade=3",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "hans_sumitron"
+        ]
+      },
+      {
+        "case_id": "d5_ret_a02",
+        "question": "What is the buyer / bill-to party on the Hans Sumitron sample invoice?",
+        "expected_domain": "accounting",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "a20",
+          "firm"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 4579.1,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 418.38,
+          "dense_ms": 74.72,
+          "fts_ms": 3516.41,
+          "rerank_ms": 1.23,
+          "total_ms": 4578.88
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf"
+        ],
+        "notes": "Label: path-substr hans_sumitron. relevance_grade=3",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "hans_sumitron"
+        ]
+      },
+      {
+        "case_id": "d5_ret_a03",
+        "question": "What is the taxable / subtotal amount on the Hans Sumitron invoice?",
+        "expected_domain": "accounting",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "a20",
+          "firm"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 4666.48,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 547.43,
+          "dense_ms": 87.5,
+          "fts_ms": 3468.29,
+          "rerank_ms": 1.36,
+          "total_ms": 4666.19
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "notes": "Label: path-substr hans_sumitron. relevance_grade=3",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "hans_sumitron"
+        ]
+      },
+      {
+        "case_id": "d62_gst_itc_01",
+        "question": "Explain ITC eligibility under section 16 with firm document support if available.",
+        "expected_domain": "gst",
+        "expected_topic": "itc",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "gst",
+          "itc",
+          "d62"
+        ],
+        "domain_id": "gst",
+        "topic_id": "itc",
+        "latency_ms": 8896.67,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 493.58,
+          "dense_ms": 59.98,
+          "fts_ms": 7272.16,
+          "rerank_ms": 3.69,
+          "total_ms": 8896.25
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf"
+        ],
+        "notes": "Verified: Audit_Tax_0012.pdf discusses ineligible ITC / s.17(5). No dedicated CGST Act s.16 PDF in corpus (coverage_gap for primary statute). relevance_grade=2 (adjacent firm evidence).",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_gst_itc_02",
+        "question": "Is a tax invoice and payment enough to claim ITC under GST?",
+        "expected_domain": "gst",
+        "expected_topic": "itc",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "gst",
+          "itc",
+          "d62"
+        ],
+        "domain_id": "gst",
+        "topic_id": "itc",
+        "latency_ms": 10758.54,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 491.74,
+          "dense_ms": 84.93,
+          "fts_ms": 8677.47,
+          "rerank_ms": 3.07,
+          "total_ms": 10758.27
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0007.pdf"
+        ],
+        "notes": "Same evidence family as d62_gst_itc_01. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_gst_itc_blocked_03",
+        "question": "What are blocked credits under section 17(5) of the CGST Act?",
+        "expected_domain": "gst",
+        "expected_topic": "itc",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "gst",
+          "itc",
+          "d62"
+        ],
+        "domain_id": "gst",
+        "topic_id": "itc",
+        "latency_ms": 9238.92,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 472.7,
+          "dense_ms": 57.27,
+          "fts_ms": 7754.19,
+          "rerank_ms": 3.15,
+          "total_ms": 9238.69
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf"
+        ],
+        "notes": "Verified chunk preview in Audit_Tax_0012.pdf page ~112 mentions section 17(5) blocked input tax credits. relevance_grade=3",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax_0012",
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_gst_invoice_sample_05",
+        "question": "Show GSTIN and tax invoice fields from the Hans Sumitron sample invoice",
+        "expected_domain": "gst",
+        "expected_topic": "tax_invoice",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "gst",
+          "sample",
+          "d62"
+        ],
+        "domain_id": "gst",
+        "topic_id": "tax_invoice",
+        "latency_ms": 9010.08,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 664.04,
+          "dense_ms": 47.19,
+          "fts_ms": 7238.18,
+          "rerank_ms": 2.65,
+          "total_ms": 9009.85
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf"
+        ],
+        "notes": "Sample illustration — not Rule 46 statute. relevance_grade=3 for sample path.",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "hans_sumitron"
+        ]
+      },
+      {
+        "case_id": "d62_it_44ab_01",
+        "question": "State the main tax audit rules under section 44AB.",
+        "expected_domain": "income_tax",
+        "expected_topic": "tax_audit",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "d62"
+        ],
+        "domain_id": "income_tax",
+        "topic_id": "tax_audit",
+        "latency_ms": 16419.06,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 911.23,
+          "dense_ms": 343.27,
+          "fts_ms": 15143.99,
+          "rerank_ms": 6.4,
+          "total_ms": 16412.86
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT__e-Filing_ITR-6_Validation%20Rules_Version%201.0%20%281%29.pdf"
+        ],
+        "notes": "D6.1 live top paths included Audit_Tax/Audit_Tax_0002.pdf. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_it_itr_04",
+        "question": "Where are ITR-6 validation rules for AY 2024-25 documented in our corpus?",
+        "expected_domain": "income_tax",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "d62"
+        ],
+        "domain_id": "income_tax",
+        "topic_id": "itr_concepts",
+        "latency_ms": 4252.19,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 484.49,
+          "dense_ms": 284.5,
+          "fts_ms": 3481.26,
+          "rerank_ms": 1.32,
+          "total_ms": 4251.84
+        },
+        "top_paths": [
+          "raw/itr_downloads/2024-25/General/CBDT__e-Filing_ITR%206_Validation%20Rules_AY%202024-25_V1.0.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-Filing_ITR%204_Validation%20Rules_AY%202024-25_V1.0.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-filing_ITR-3_Validation%20Rules%20-%20V1.0_AY%2024-25.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-Filing_ITR%205_Validation%20Rules_V%201.0.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT__e-Filing_ITR-6_Validation%20Rules_Version%201.0%20%281%29.pdf"
+        ],
+        "notes": "Corpus contains raw/itr_downloads/2024-25/... validation rules PDFs. Weak path label. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "ITR",
+          "2024-25"
+        ]
+      },
+      {
+        "case_id": "d62_it_hinglish_05",
+        "question": "Section 44AB tax audit kab compulsory hota hai?",
+        "expected_domain": "income_tax",
+        "expected_topic": "tax_audit",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "hinglish",
+          "d62"
+        ],
+        "domain_id": "income_tax",
+        "topic_id": "tax_audit",
+        "latency_ms": 10349.17,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 1867.64,
+          "dense_ms": 122.98,
+          "fts_ms": 8354.79,
+          "rerank_ms": 2.56,
+          "total_ms": 10348.81
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf"
+        ],
+        "notes": "Same Audit_Tax family as 44AB. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_it_form16_06",
+        "question": "What salary deductions appear under section 16 in ITR instructions?",
+        "expected_domain": "income_tax",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "d62"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 9005.86,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 493.26,
+          "dense_ms": 195.44,
+          "fts_ms": 7282.24,
+          "rerank_ms": 3.99,
+          "total_ms": 9005.53
+        },
+        "top_paths": [
+          "raw/itr_downloads/2019-20/General/Instructions_ITR_2_AY_2019-20.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_4_AY_2018-19.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_1_AY_2018-19.pdf",
+          "raw/itr_downloads/2019-20/General/Instructions_ITR_1_AY_2019-20.pdf",
+          "raw/itr_downloads/2020-21/General/Instructions_ITR3_AY2020_21_V1_0.pdf"
+        ],
+        "notes": "Verified: ITR instructions mention section 16 salary deductions — NOT CGST s.16. relevance_grade=3 for IT meaning.",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "itr_downloads"
+        ]
+      },
+      {
+        "case_id": "d62_audit_banks_01",
+        "question": "How should a bank auditor review long-outstanding suspense entries?",
+        "expected_domain": "audit",
+        "expected_topic": "banking_audit",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "audit",
+          "banking",
+          "d62"
+        ],
+        "domain_id": "audit",
+        "topic_id": "suspense_accounts",
+        "latency_ms": 5270.68,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 398.47,
+          "dense_ms": 515.76,
+          "fts_ms": 4016.32,
+          "rerank_ms": 1.8,
+          "total_ms": 5270.5
+        },
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/241MD.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/167MD.PDF"
+        ],
+        "notes": "Verified corpus file Guidance Note_Audit of Banks_2026.pdf. relevance_grade=3",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit of Banks"
+        ]
+      },
+      {
+        "case_id": "d62_audit_brs_02",
+        "question": "What are key procedures for bank reconciliation statement audit?",
+        "expected_domain": "audit",
+        "expected_topic": "brs",
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "audit",
+          "d62"
+        ],
+        "domain_id": "audit",
+        "topic_id": "brs",
+        "latency_ms": 9468.31,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 921.31,
+          "dense_ms": 184.85,
+          "fts_ms": 7270.95,
+          "rerank_ms": 3.3,
+          "total_ms": 9468.0
+        },
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/298MD47439C1E67454650A666D90BDDE73AC3.PDF",
+          "raw/ViewUploadFile (1).pdf"
+        ],
+        "notes": "Banking GN is appropriate primary source. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit of Banks"
+        ]
+      },
+      {
+        "case_id": "d62_audit_taxchecklist_05",
+        "question": "What tax audit checklist points appear in our Audit_Tax materials for Form 3CD?",
+        "expected_domain": "audit",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "audit",
+          "d62"
+        ],
+        "domain_id": "income_tax",
+        "topic_id": "tax_audit",
+        "latency_ms": 8265.03,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 682.78,
+          "dense_ms": 59.31,
+          "fts_ms": 7518.93,
+          "rerank_ms": 3.22,
+          "total_ms": 8264.77
+        },
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "raw/itr_downloads/2023-24/General/ITR3_Notified%20Form%20AY%202023-24.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf"
+        ],
+        "notes": "Audit_Tax PDFs present; Form 3CD checklist language seen in probes. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 0.6666666666666666,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Audit_Tax"
+        ]
+      },
+      {
+        "case_id": "d62_audit_cross_gst_07",
+        "question": "For a bank, how does GST Rule 46 interact with invoice documentation in the Guidance Note?",
+        "expected_domain": "audit",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "audit",
+          "cross_domain",
+          "d62"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 9993.28,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 557.7,
+          "dense_ms": 135.85,
+          "fts_ms": 8308.8,
+          "rerank_ms": 4.61,
+          "total_ms": 9992.89
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "notes": "Cross-domain: bank GN is correct when banking context is explicit. relevance_grade=3",
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "precision@3": 0.0,
+        "passed_hit@3": false,
+        "expected_path_substr": [
+          "Audit of Banks"
+        ]
+      },
+      {
+        "case_id": "d62_acc_beyond_bs_03",
+        "question": "What GST fake invoice risks are discussed in Beyond the Balancesheet materials?",
+        "expected_domain": "accounting",
+        "expected_topic": null,
+        "labelled": true,
+        "tags": [
+          "retrieval",
+          "accounting",
+          "d62"
+        ],
+        "domain_id": null,
+        "topic_id": null,
+        "latency_ms": 7065.87,
+        "strategy": "dense_fallback",
+        "timings_ms": {
+          "embed_ms": 566.74,
+          "dense_ms": 229.61,
+          "fts_ms": 5135.14,
+          "rerank_ms": 1.99,
+          "total_ms": 7065.58
+        },
+        "top_paths": [
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "notes": "Verified path raw/Rag/Beyond the Balancesheet_March 2026.pdf mentions fake invoices / ITC denial. relevance_grade=2",
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "expected_path_substr": [
+          "Beyond the Balancesheet"
+        ]
+      }
+    ],
+    "skipped_cases": [
+      {
+        "case_id": "d62_gst_rule46_gap_04",
+        "skip_reason": "coverage_gap",
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "tax_invoice",
+          "coverage_gap",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_gstr2b_06",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "raw/itr_downloads/2023-24/General/CBDT__e-Filing_ITR-2_Validation%20Rules_Version%201.0.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_gstr1_07",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_gstr3b_08",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0011.pdf",
+          "Audit_Tax/Audit_Tax_0009.pdf",
+          "Audit_Tax/Audit_Tax_0007.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_hinglish_09",
+        "skip_reason": "coverage_gap",
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "hinglish",
+          "coverage_gap",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_registration_10",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_tds_tcs_11",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/201MD.PDF",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/170MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_gst_ewb_12",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "gst",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_it_44ad_02",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/itr_downloads/2020-21/General/Instructions_ITR4_AY2020_21.pdf",
+          "raw/itr_downloads/2019-20/General/Instructions_ITR_4_AY_2019-20.pdf",
+          "raw/itr_downloads/2023-24/General/CBDT_e-Filing_ITR%203_Validation%20Rules_V%201.0.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-filing_ITR-3_Validation%20Rules%20-%20V1.0_AY%2024-25.pdf",
+          "raw/itr_downloads/2021-22/General/CBDT_e-Filing_ITR_3_Validation_Rules_V_1.0.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_it_tds_03",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/201MD.PDF",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_6_AY_2018-19.pdf",
+          "raw/itr_downloads/2021-22/General/ITR-2%20Notified%20Form%20AY%202021-22_1.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_it_unsupported_07",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT__e-Filing_ITR-6_Validation%20Rules_Version%201.0%20%281%29.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT__e-Filing_ITR-6_Validation%20Rules_Version%201.0%20%281%29.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "insufficient_evidence",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_it_cross_08",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "income_tax",
+          "cross_domain",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_audit_evidence_03",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "audit",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_audit_assertions_04",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "audit",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_audit_expense_06",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/314MD105FDB4D92954DC8A332FDDD468727E2.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/314MD105FDB4D92954DC8A332FDDD468727E2.PDF",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/198MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "audit",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_audit_unsupported_08",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/369MD595FB8D5A60A4858AEADC3DA61569214.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/194MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "audit",
+          "insufficient_evidence",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_139_01",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Deposit Insurance and Credit Guarantee Corporation Act, 1961PDF (575 kb).pdf",
+          "raw/itr_downloads/2020-21/General/ITR-7_GUIDANCE_NOTE.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/MD11024D1EF9CB39B44ABB23DF586173E0CDE.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/MD11024D1EF9CB39B44ABB23DF586173E0CDE.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/MD48290920160255C86B033F4C4691FE7D44C22327B5.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_board_02",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/365MD8214102C853241B98E06B2123AB42657.PDF",
+          "raw/rbi_downloads/Deposit Insurance and Credit Guarantee Corporation Act, 1961PDF (575 kb).pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/298MD47439C1E67454650A666D90BDDE73AC3.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/MD48290920160255C86B033F4C4691FE7D44C22327B5.PDF",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_adt1_03",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/itr_downloads/2025-26/General/CBDT_e-filing_ITR-3_Validation%20Rules_V1.0_AY%2025-26.pdf",
+          "raw/itr_downloads/2020-21/General/ITR-7_GUIDANCE_NOTE.pdf",
+          "raw/itr_downloads/2020-21/General/ITR-7_GUIDANCE_NOTE.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT_e-filing_ITR-3_Validation%20Rules_V1.0_AY%2025-26.pdf",
+          "raw/itr_downloads/2022-23/General/CBDT_e-Filing_ITR%2B2_Validation%2BRules_V1.0.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_hinglish_04",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/365MD8214102C853241B98E06B2123AB42657.PDF",
+          "raw/rbi_downloads/Deposit Insurance and Credit Guarantee Corporation Act, 1961PDF (575 kb).pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/373MD7F3656C99F764E2F9CE1BC4A1337861F.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/260MD.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/190MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "hinglish",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_ambiguous_05",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/373MD7F3656C99F764E2F9CE1BC4A1337861F.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/249MD.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/12MDFB8AD1B34BCB4D0A8F6869DA4A53082E.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/MD11024D1EF9CB39B44ABB23DF586173E0CDE.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/365MD8214102C853241B98E06B2123AB42657.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "ambiguous",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_cl_unsupported_06",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/159MD.PDF",
+          "raw/itr_downloads/2022-23/General/CBDT_e-Filing_ITR%206%20Validation%20Rules_V1.1.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/135MD89B55F672F36443FA02C0C53DC207FFF.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/388MD10032026C9C28BA2FD904454A24EE40607D82CC7.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/190MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "company_law",
+          "insufficient_evidence",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_acc_wc_01",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "raw/rbi_downloads/Notifications/Master_Circulars/14MC01042025B5575C2EF9D247CAA5FBB2585B1CBB4B.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/195MD.PDF",
+          "raw/rbi_downloads/Notifications/Master_Circulars/NT19E5A780CFF65B4D4583BB768C2E0897D8.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/164MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "accounting",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_acc_depr_02",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/itr_downloads/2017-18/General/Instructions_ITR_3_AY_2017-18.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_6_AY_2018-19.pdf",
+          "raw/itr_downloads/2017-18/General/Instructions_ITR%206_AY_2017-18.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_3_AY_2018-19.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_5_AY_2018-19.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "accounting",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_acc_ratio_04",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Deposit Insurance and Credit Guarantee Corporation Act, 1961PDF (575 kb).pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-filing_ITR-3_Validation%20Rules%20-%20V1.0_AY%2024-25.pdf",
+          "raw/itr_downloads/2022-23/General/ITR%207%20Notified%20Form_AY%202022-23.pdf",
+          "raw/itr_downloads/2020-21/General/Instructions_ITR6_AY2020_21_V1.pdf",
+          "raw/itr_downloads/2022-23/General/ITR%203%20Notified%20Form_AY%202022-23.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "accounting",
+          "calc",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_acc_hinglish_05",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Circulars/14MC01042025B5575C2EF9D247CAA5FBB2585B1CBB4B.PDF",
+          "raw/rbi_downloads/Notifications/Master_Circulars/14MC01042025B5575C2EF9D247CAA5FBB2585B1CBB4B.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/195MD.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/164MD.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/238MD.PDF"
+        ],
+        "tags": [
+          "retrieval",
+          "accounting",
+          "hinglish",
+          "unlabelled",
+          "d62"
+        ]
+      },
+      {
+        "case_id": "d62_acc_unsupported_06",
+        "skip_reason": "unlabelled_relevance",
+        "top_paths": [
+          "raw/itr_downloads/2021-22/General/ITR-6%20Notified%20Form%20AY%202021-22_0.pdf",
+          "raw/itr_downloads/2023-24/General/ITR6_Notified%20Form%20AY%202023-24.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/366MDF8A3AEF00BF24FFC8FA8F1B096F8E054.PDF",
+          "raw/itr_downloads/2021-22/General/ITR-6%20Notified%20Form%20AY%202021-22_0.pdf",
+          "raw/itr_downloads/2022-23/General/ITR%206%20Notified%20Form_AY%202022-23.pdf"
+        ],
+        "tags": [
+          "retrieval",
+          "accounting",
+          "insufficient_evidence",
+          "d62"
+        ]
+      }
+    ],
+    "failures": [
+      {
+        "case_id": "d62_audit_cross_gst_07",
+        "question": "For a bank, how does GST Rule 46 interact with invoice documentation in the Guidance Note?",
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ]
+      }
+    ],
+    "skipped_n": 27,
+    "labelled_n": 16
+  },
+  "comparison": {
+    "A": {
+      "n": 16,
+      "hit@1": 0.9375,
+      "hit@3": 0.9375,
+      "hit@5": 0.9375,
+      "mrr": 0.9375,
+      "precision@3": 0.9375,
+      "latency_ms": 6792.0219,
+      "latency_ms_p50": 6510.68,
+      "latency_ms_p95": 9129.3,
+      "latency_ms_max": 9515.59,
+      "pass_rate_hit@3": 0.9375,
+      "avg_embed_ms": 829.18,
+      "avg_dense_ms": 231.33,
+      "avg_fts_ms": 5269.89,
+      "avg_rerank_ms": 2.27
+    },
+    "B": {
+      "n": 16,
+      "hit@1": 0.9375,
+      "hit@3": 0.9375,
+      "hit@5": 0.9375,
+      "mrr": 0.9375,
+      "precision@3": 0.9167,
+      "latency_ms": 7413.63,
+      "latency_ms_p50": 8509.8,
+      "latency_ms_p95": 9769.72,
+      "latency_ms_max": 9847.33,
+      "pass_rate_hit@3": 0.9375,
+      "avg_embed_ms": 596.08,
+      "avg_dense_ms": 109.43,
+      "avg_fts_ms": 6051.6,
+      "avg_rerank_ms": 2.84
+    },
+    "C": {
+      "n": 16,
+      "hit@1": 0.9375,
+      "hit@3": 0.9375,
+      "hit@5": 0.9375,
+      "mrr": 0.9375,
+      "precision@3": 0.9167,
+      "latency_ms": 8233.4919,
+      "latency_ms_p50": 8951.26,
+      "latency_ms_p95": 10758.54,
+      "latency_ms_max": 16419.06,
+      "pass_rate_hit@3": 0.9375,
+      "avg_embed_ms": 654.0,
+      "avg_dense_ms": 156.98,
+      "avg_fts_ms": 6738.81,
+      "avg_rerank_ms": 2.85
+    }
+  }
+}

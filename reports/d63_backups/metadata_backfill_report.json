@@ -1,0 +1,99 @@
+{
+  "updates": [],
+  "skipped": [
+    {
+      "id": 1,
+      "relative_path": "sample_bot_hans_sumitron.pdf",
+      "doc_type": "sample",
+      "reason": "path_sample_prefix"
+    },
+    {
+      "id": 2,
+      "relative_path": "sample_dl_format_hans_sumitron.pdf",
+      "doc_type": "sample",
+      "reason": "path_sample_prefix"
+    },
+    {
+      "id": 3,
+      "relative_path": "Audit_Tax/Audit_0009_0001.pdf",
+      "doc_type": "other",
+      "reason": "audit_tax_insufficient_evidence_keep_other"
+    },
+    {
+      "id": 4,
+      "relative_path": "Audit_Tax/Audit_Tax_0002.pdf",
+      "doc_type": "other",
+      "reason": "audit_tax_insufficient_evidence_keep_other"
+    },
+    {
+      "id": 5,
+      "relative_path": "Audit_Tax/Audit_Tax_0004.pdf",
+      "doc_type": "other",
+      "reason": "audit_tax_practice_material_keep_other"
+    },
+    {
+      "id": 6,
+      "relative_path": "Audit_Tax/Audit_Tax_0007.pdf",
+      "doc_type": "other",
+      "reason": "audit_tax_insufficient_evidence_keep_other"
+    },
+    {
+      "id": 7,
+      "relative_path": "Audit_Tax/Audit_Tax_0009.pdf",
+      "doc_type": "other",
+      "reason": "audit_tax_insufficient_evidence_keep_other"
+    },
+    {
+      "id": 8,
+      "relative_path": "Audit_Tax/Audit_Tax_0010.pdf",
+      "doc_type": "other",
+      "reason": "audit_tax_insufficient_evidence_keep_other"
+    },
+    {
+      "id": 9,
+      "relative_path": "Audit_Tax/Audit_Tax_0012.pdf",
+      "doc_type": "other",
+      "reason": "audit_tax_practice_material_keep_other"
+    },
+    {
+      "id": 27,
+      "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+      "doc_type": "guidance_note",
+      "reason": "path_guidance_note"
+    },
+    {
+      "id": 44,
+      "relative_path": "Audit_Tax/Audit_Tax_0008.pdf",
+      "doc_type": "other",
+      "reason": "audit_tax_insufficient_evidence_keep_other"
+    },
+    {
+      "id": 45,
+      "relative_path": "Audit_Tax/Audit_Tax_0011.pdf",
+      "doc_type": "other",
+      "reason": "audit_tax_insufficient_evidence_keep_other"
+    },
+    {
+      "id": 807,
+      "relative_path": "statutory_gst/CGST_Act_Updated_31082021.pdf",
+      "doc_type": "statute",
+      "reason": "verified_cgst_act_ingest"
+    },
+    {
+      "id": 808,
+      "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+      "doc_type": "rules",
+      "reason": "verified_cgst_rules_ingest"
+    }
+  ],
+  "qdrant_payload_updates": [
+    {
+      "document_id": 807,
+      "doc_type": "statute"
+    },
+    {
+      "document_id": 808,
+      "doc_type": "rules"
+    }
+  ]
+}

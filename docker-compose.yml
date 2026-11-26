@@ -33,6 +33,10 @@ services:
       - .env
     environment:
       DATA_ROOT: /data
+      UPLOAD_ROOT: /uploads
+      QDRANT_UPLOAD_COLLECTION: ca_agent_uploads
+      CLAMAV_HOST: clamav
+      CLAMAV_PORT: "3310"
       # DB name stays invoice_rag (existing Postgres volume).
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-rag}:${POSTGRES_PASSWORD:-rag}@postgres:5432/${POSTGRES_DB:-invoice_rag}
       REDIS_URL: redis://redis:6379/0
@@ -42,6 +46,7 @@ services:
         source: D:/data
         target: /data
         read_only: true
+      - uploads_storage:/uploads
     depends_on:
       postgres:
         condition: service_healthy
@@ -49,6 +54,8 @@ services:
         condition: service_healthy
       qdrant:
         condition: service_healthy
+      clamav:
+        condition: service_started
     healthcheck:
       test:
         [
@@ -73,6 +80,10 @@ services:
       - .env
     environment:
       DATA_ROOT: /data
+      UPLOAD_ROOT: /uploads
+      QDRANT_UPLOAD_COLLECTION: ca_agent_uploads
+      CLAMAV_HOST: clamav
+      CLAMAV_PORT: "3310"
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-rag}:${POSTGRES_PASSWORD:-rag}@postgres:5432/${POSTGRES_DB:-invoice_rag}
       REDIS_URL: redis://redis:6379/0
       QDRANT_URL: http://qdrant:6333
@@ -81,6 +92,7 @@ services:
         source: D:/data
         target: /data
         read_only: true
+      - uploads_storage:/uploads
     depends_on:
       api:
         condition: service_started
@@ -90,6 +102,8 @@ services:
         condition: service_healthy
       qdrant:
         condition: service_healthy
+      clamav:
+        condition: service_started
     healthcheck:
       test:
         [
@@ -100,6 +114,38 @@ services:
       timeout: 10s
       retries: 5
       start_period: 40s
+    restart: unless-stopped
+
+  beat:
+    build:
+      context: ./backend
+    image: ca_agent-backend:latest
+    container_name: ca_agent_beat
+    command: ["celery", "-A", "app.celery_app.celery_app", "beat", "--loglevel=info", "--schedule", "/tmp/celerybeat-schedule"]
+    env_file:
+      - .env
+    environment:
+      DATA_ROOT: /data
+      UPLOAD_ROOT: /uploads
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-rag}:${POSTGRES_PASSWORD:-rag}@postgres:5432/${POSTGRES_DB:-invoice_rag}
+      REDIS_URL: redis://redis:6379/0
+      QDRANT_URL: http://qdrant:6333
+    volumes:
+      - type: bind
+        source: D:/data
+        target: /data
+        read_only: true
+      - uploads_storage:/uploads
+    depends_on:
+      worker:
+        condition: service_started
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  clamav:
+    image: clamav/clamav:1.4
+    container_name: ca_agent_clamav
     restart: unless-stopped
 
   postgres:
@@ -148,3 +194,5 @@ volumes:
   qdrant_storage:
     external: true
     name: rag_bot_qdrant_storage
+  uploads_storage:
+    name: ca_agent_uploads_storage

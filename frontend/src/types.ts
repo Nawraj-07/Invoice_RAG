@@ -63,12 +63,24 @@ export type ChatResponse = {
   domain_context?: DomainContext | null;
 };
 
+/** Persisted attachment refs shown inside a sent user message (localStorage-safe). */
+export type MessageAttachment = {
+  documentId: number;
+  name: string;
+  size: number;
+  extension: string;
+  /** Optional tiny data-URL thumbnail for images (survives refresh). */
+  previewDataUrl?: string;
+};
+
 export type ChatMessage = {
   id: string;
   role: "user" | "assistant";
   content: string;
   meta?: ChatResponse | null;
   error?: string | null;
+  /** Document chips rendered with this user turn (not re-uploaded). */
+  attachments?: MessageAttachment[];
 };
 
 export type Conversation = {
@@ -77,6 +89,8 @@ export type Conversation = {
   createdAt: number;
   updatedAt: number;
   messages: ChatMessage[];
+  /** Server UUID used for chat-scoped uploads (optional). */
+  serverId?: string | null;
 };
 
 export const SOURCE_LABELS: Record<string, string> = {
@@ -89,6 +103,7 @@ export const SOURCE_LABELS: Record<string, string> = {
   mixed: "Mixed Sources",
   calculated: "Calculated Result",
   insufficient_evidence: "Insufficient Evidence",
+  uploaded_documents: "Uploaded Documents",
 };
 
 export function sourceLabel(value?: string | null): string {

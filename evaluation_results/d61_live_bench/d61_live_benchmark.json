@@ -1,0 +1,775 @@
+{
+  "run_id": "d61_live_20261126T053153Z",
+  "timestamp": "2026-11-26T05:31:53.441910+00:00",
+  "scope": "D6.1 Controlled Live Retrieval Validation",
+  "constraints": [
+    "no_reindex",
+    "no_reembed",
+    "no_schema_change",
+    "no_sparse_vectors",
+    "no_gin_tsvector",
+    "no_docker_architecture_change",
+    "no_d7"
+  ],
+  "connectivity": {
+    "qdrant_url": "http://qdrant:6333",
+    "collection": "invoice_rag_chunks",
+    "points_count": 137830,
+    "status": "green",
+    "openai_key_set": true,
+    "database_host": "postgres:5432/invoice_rag",
+    "diagnosis_host_refusal": "Host localhost:6333 refused because Compose does not publish qdrant ports; in-network http://qdrant:6333 works from api/worker."
+  },
+  "label_note": "Labelled set is D5 retrieval_cases path-substr labels (hans_sumitron) — weak graded relevance, not full qrels.",
+  "baseline": {
+    "pipeline": "baseline_dense_fts_merge",
+    "config": {
+      "HYBRID_FTS_ENABLED": true,
+      "HYBRID_RRF_ENABLED": false,
+      "QUERY_REWRITE_ENABLED": false,
+      "QDRANT_COLLECTION": "invoice_rag_chunks",
+      "QDRANT_URL": "http://qdrant:6333"
+    },
+    "labelled_aggregate": {
+      "n": 3,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "latency_ms": 6199.4067,
+      "latency_ms_p50": 6387.83,
+      "latency_ms_max": 6555.64,
+      "pass_rate_hit@3": 1.0
+    },
+    "labelled_cases": [
+      {
+        "case_id": "d5_ret_a01",
+        "question": "Who is the vendor / seller on the Hans Sumitron invoice?",
+        "expected_path_substr": [
+          "hans_sumitron"
+        ],
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "latency_ms": 5654.75,
+        "strategy": "hybrid_merge",
+        "timings_ms": {
+          "embed_ms": 551.55,
+          "dense_ms": 82.29,
+          "fts_ms": 4404.01,
+          "rerank_ms": 2.46,
+          "total_ms": 5654.54
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "top_preview": [
+          {
+            "relative_path": "sample_dl_format_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.59,
+            "chunk_id": 10018,
+            "preview": "PREVIEW · not saved to invoice DB · existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, "
+          },
+          {
+            "relative_path": "sample_bot_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.59,
+            "chunk_id": 4,
+            "preview": "PREVIEW · not saved to invoice DB · existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, "
+          },
+          {
+            "relative_path": "sample_bot_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.5,
+            "chunk_id": 6,
+            "preview": "SECTOR-14, NEW DELHI 110075\nBANK ACCOUNT NO : 50200121012510\nIFSC CODE : HDFC0005749\nTerms & Conditions\n1. Payment is du"
+          },
+          {
+            "relative_path": "sample_dl_format_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.5,
+            "chunk_id": 10020,
+            "preview": "L, SECTOR-14, NEW DELHI 110075\nBANK ACCOUNT NO : 50200121012510\nIFSC CODE : HDFC0005749\nTerms & Conditions\n1. Payment is"
+          },
+          {
+            "relative_path": "sample_bot_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.3200000000000003,
+            "chunk_id": 5,
+            "preview": "IVATE LIMITED\nF-19/1, SECTOR-8, ROHINI, NEW DELHI, Delhi, 110085, India\nGSTIN 07AAACS8913K1Z3\nS.NO Item & Description\nHS"
+          }
+        ],
+        "citation": {
+          "cited_path": "sample_dl_format_hans_sumitron.pdf",
+          "cited_page": 1,
+          "supported_relevant_cite": true,
+          "rejected_fabricated_cite": true,
+          "cross_chunk_support": true,
+          "warn_good": [],
+          "warn_bad": [
+            "bad_citation:nonexistent_doc.pdf:p99",
+            "dropped_invalid_cited_bullet",
+            "all_claims_dropped"
+          ],
+          "path_matches_label": true
+        }
+      },
+      {
+        "case_id": "d5_ret_a02",
+        "question": "What is the buyer / bill-to party on the Hans Sumitron sample invoice?",
+        "expected_path_substr": [
+          "hans_sumitron"
+        ],
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "latency_ms": 6555.64,
+        "strategy": "hybrid_merge",
+        "timings_ms": {
+          "embed_ms": 443.89,
+          "dense_ms": 67.5,
+          "fts_ms": 5337.86,
+          "rerank_ms": 2.06,
+          "total_ms": 6554.5
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf"
+        ],
+        "top_preview": [
+          {
+            "relative_path": "sample_dl_format_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.7199999999999998,
+            "chunk_id": 10018,
+            "preview": "PREVIEW · not saved to invoice DB · existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, "
+          },
+          {
+            "relative_path": "sample_bot_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.7199999999999998,
+            "chunk_id": 4,
+            "preview": "PREVIEW · not saved to invoice DB · existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, "
+          },
+          {
+            "relative_path": "sample_dl_format_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.66,
+            "chunk_id": 10020,
+            "preview": "L, SECTOR-14, NEW DELHI 110075\nBANK ACCOUNT NO : 50200121012510\nIFSC CODE : HDFC0005749\nTerms & Conditions\n1. Payment is"
+          },
+          {
+            "relative_path": "sample_bot_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.66,
+            "chunk_id": 6,
+            "preview": "SECTOR-14, NEW DELHI 110075\nBANK ACCOUNT NO : 50200121012510\nIFSC CODE : HDFC0005749\nTerms & Conditions\n1. Payment is du"
+          },
+          {
+            "relative_path": "sample_dl_format_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.63,
+            "chunk_id": 10019,
+            "preview": " PRIVATE LIMITED\nF-19/1, SECTOR-8, ROHINI, NEW DELHI, Delhi, 110085, India\nGSTIN 07AAACS8913K1Z3\nS.NO Item & Description"
+          }
+        ],
+        "citation": {
+          "cited_path": "sample_dl_format_hans_sumitron.pdf",
+          "cited_page": 1,
+          "supported_relevant_cite": true,
+          "rejected_fabricated_cite": true,
+          "cross_chunk_support": true,
+          "warn_good": [],
+          "warn_bad": [
+            "bad_citation:nonexistent_doc.pdf:p99",
+            "dropped_invalid_cited_bullet",
+            "all_claims_dropped"
+          ],
+          "path_matches_label": true
+        }
+      },
+      {
+        "case_id": "d5_ret_a03",
+        "question": "What is the taxable / subtotal amount on the Hans Sumitron invoice?",
+        "expected_path_substr": [
+          "hans_sumitron"
+        ],
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "latency_ms": 6387.83,
+        "strategy": "hybrid_merge",
+        "timings_ms": {
+          "embed_ms": 854.5,
+          "dense_ms": 112.12,
+          "fts_ms": 4827.96,
+          "rerank_ms": 3.04,
+          "total_ms": 6387.59
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "top_preview": [
+          {
+            "relative_path": "sample_dl_format_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.28,
+            "chunk_id": 10018,
+            "preview": "PREVIEW · not saved to invoice DB · existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, "
+          },
+          {
+            "relative_path": "sample_bot_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.28,
+            "chunk_id": 4,
+            "preview": "PREVIEW · not saved to invoice DB · existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, "
+          },
+          {
+            "relative_path": "sample_dl_format_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.2199999999999998,
+            "chunk_id": 10019,
+            "preview": " PRIVATE LIMITED\nF-19/1, SECTOR-8, ROHINI, NEW DELHI, Delhi, 110085, India\nGSTIN 07AAACS8913K1Z3\nS.NO Item & Description"
+          },
+          {
+            "relative_path": "sample_bot_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.2199999999999998,
+            "chunk_id": 5,
+            "preview": "IVATE LIMITED\nF-19/1, SECTOR-8, ROHINI, NEW DELHI, Delhi, 110085, India\nGSTIN 07AAACS8913K1Z3\nS.NO Item & Description\nHS"
+          },
+          {
+            "relative_path": "sample_bot_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.19,
+            "chunk_id": 6,
+            "preview": "SECTOR-14, NEW DELHI 110075\nBANK ACCOUNT NO : 50200121012510\nIFSC CODE : HDFC0005749\nTerms & Conditions\n1. Payment is du"
+          }
+        ],
+        "citation": {
+          "cited_path": "sample_dl_format_hans_sumitron.pdf",
+          "cited_page": 1,
+          "supported_relevant_cite": true,
+          "rejected_fabricated_cite": true,
+          "cross_chunk_support": true,
+          "warn_good": [],
+          "warn_bad": [
+            "bad_citation:nonexistent_doc.pdf:p99",
+            "dropped_invalid_cited_bullet",
+            "all_claims_dropped"
+          ],
+          "path_matches_label": true
+        }
+      }
+    ],
+    "citation_metrics": {
+      "n": 3,
+      "supported_relevant_cite_rate": 1.0,
+      "rejected_fabricated_cite_rate": 1.0,
+      "cross_chunk_support_rate": 1.0,
+      "path_matches_label_rate": 1.0
+    },
+    "observability_queries": [
+      {
+        "question": "Who is the vendor / seller on the Hans Sumitron invoice?",
+        "latency_ms": 5472.83,
+        "strategy": "hybrid_merge",
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "fallback": null,
+        "timings_ms": {
+          "embed_ms": 495.06,
+          "dense_ms": 99.97,
+          "fts_ms": 4213.55,
+          "rerank_ms": 2.98,
+          "total_ms": 5472.6
+        }
+      },
+      {
+        "question": "What is the taxable / subtotal amount on the Hans Sumitron invoice?",
+        "latency_ms": 6330.47,
+        "strategy": "hybrid_merge",
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf"
+        ],
+        "fallback": null,
+        "timings_ms": {
+          "embed_ms": 659.33,
+          "dense_ms": 35.0,
+          "fts_ms": 5077.17,
+          "rerank_ms": 2.1,
+          "total_ms": 6330.24
+        }
+      },
+      {
+        "question": "Explain ITC eligibility under section 16 with firm document support if available.",
+        "latency_ms": 4676.31,
+        "strategy": "hybrid_merge",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/335MDB36143CAC69041858F40094B961AD8D1.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/291MDE108E59AC43D4C13B2D06598B296C877.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/335MDB36143CAC69041858F40094B961AD8D1.PDF"
+        ],
+        "fallback": null,
+        "timings_ms": {
+          "embed_ms": 579.62,
+          "dense_ms": 105.32,
+          "fts_ms": 3474.21,
+          "rerank_ms": 3.39,
+          "total_ms": 4676.0
+        }
+      },
+      {
+        "question": "State the main tax audit rules under section 44AB.",
+        "latency_ms": 5002.69,
+        "strategy": "hybrid_merge",
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "raw/itr_downloads/2023-24/General/CBDT__e-Filing_ITR-6_Validation%20Rules_Version%201.0.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf"
+        ],
+        "fallback": null,
+        "timings_ms": {
+          "embed_ms": 733.1,
+          "dense_ms": 141.68,
+          "fts_ms": 4124.83,
+          "rerank_ms": 2.14,
+          "total_ms": 5002.27
+        }
+      },
+      {
+        "question": "What are the mandatory fields on a GST tax invoice under Rule 46?",
+        "latency_ms": 5667.06,
+        "strategy": "hybrid_merge",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf"
+        ],
+        "fallback": null,
+        "timings_ms": {
+          "embed_ms": 518.25,
+          "dense_ms": 73.77,
+          "fts_ms": 4425.04,
+          "rerank_ms": 1.89,
+          "total_ms": 5666.84
+        }
+      }
+    ]
+  },
+  "d6_rrf": {
+    "pipeline": "d6_rrf_query_rewrite",
+    "config": {
+      "HYBRID_FTS_ENABLED": true,
+      "HYBRID_RRF_ENABLED": true,
+      "QUERY_REWRITE_ENABLED": true,
+      "QDRANT_COLLECTION": "invoice_rag_chunks",
+      "QDRANT_URL": "http://qdrant:6333"
+    },
+    "labelled_aggregate": {
+      "n": 3,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "latency_ms": 5765.6933,
+      "latency_ms_p50": 5516.5,
+      "latency_ms_max": 6318.85,
+      "pass_rate_hit@3": 1.0
+    },
+    "labelled_cases": [
+      {
+        "case_id": "d5_ret_a01",
+        "question": "Who is the vendor / seller on the Hans Sumitron invoice?",
+        "expected_path_substr": [
+          "hans_sumitron"
+        ],
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "latency_ms": 5461.73,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 596.27,
+          "dense_ms": 59.23,
+          "fts_ms": 4130.8,
+          "rerank_ms": 1.77,
+          "total_ms": 5461.49
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "top_preview": [
+          {
+            "relative_path": "sample_dl_format_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.59,
+            "chunk_id": 10018,
+            "preview": "PREVIEW · not saved to invoice DB · existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, "
+          },
+          {
+            "relative_path": "sample_bot_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.59,
+            "chunk_id": 4,
+            "preview": "PREVIEW · not saved to invoice DB · existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, "
+          },
+          {
+            "relative_path": "sample_bot_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.5,
+            "chunk_id": 6,
+            "preview": "SECTOR-14, NEW DELHI 110075\nBANK ACCOUNT NO : 50200121012510\nIFSC CODE : HDFC0005749\nTerms & Conditions\n1. Payment is du"
+          },
+          {
+            "relative_path": "sample_dl_format_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.5,
+            "chunk_id": 10020,
+            "preview": "L, SECTOR-14, NEW DELHI 110075\nBANK ACCOUNT NO : 50200121012510\nIFSC CODE : HDFC0005749\nTerms & Conditions\n1. Payment is"
+          },
+          {
+            "relative_path": "sample_bot_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.3200000000000003,
+            "chunk_id": 5,
+            "preview": "IVATE LIMITED\nF-19/1, SECTOR-8, ROHINI, NEW DELHI, Delhi, 110085, India\nGSTIN 07AAACS8913K1Z3\nS.NO Item & Description\nHS"
+          }
+        ],
+        "citation": {
+          "cited_path": "sample_dl_format_hans_sumitron.pdf",
+          "cited_page": 1,
+          "supported_relevant_cite": true,
+          "rejected_fabricated_cite": true,
+          "cross_chunk_support": true,
+          "warn_good": [],
+          "warn_bad": [
+            "bad_citation:nonexistent_doc.pdf:p99",
+            "dropped_invalid_cited_bullet",
+            "all_claims_dropped"
+          ],
+          "path_matches_label": true
+        }
+      },
+      {
+        "case_id": "d5_ret_a02",
+        "question": "What is the buyer / bill-to party on the Hans Sumitron sample invoice?",
+        "expected_path_substr": [
+          "hans_sumitron"
+        ],
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "latency_ms": 5516.5,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 454.34,
+          "dense_ms": 76.25,
+          "fts_ms": 4368.14,
+          "rerank_ms": 3.77,
+          "total_ms": 5516.26
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf"
+        ],
+        "top_preview": [
+          {
+            "relative_path": "sample_dl_format_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.7199999999999998,
+            "chunk_id": 10018,
+            "preview": "PREVIEW · not saved to invoice DB · existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, "
+          },
+          {
+            "relative_path": "sample_bot_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.7199999999999998,
+            "chunk_id": 4,
+            "preview": "PREVIEW · not saved to invoice DB · existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, "
+          },
+          {
+            "relative_path": "sample_dl_format_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.66,
+            "chunk_id": 10020,
+            "preview": "L, SECTOR-14, NEW DELHI 110075\nBANK ACCOUNT NO : 50200121012510\nIFSC CODE : HDFC0005749\nTerms & Conditions\n1. Payment is"
+          },
+          {
+            "relative_path": "sample_bot_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.66,
+            "chunk_id": 6,
+            "preview": "SECTOR-14, NEW DELHI 110075\nBANK ACCOUNT NO : 50200121012510\nIFSC CODE : HDFC0005749\nTerms & Conditions\n1. Payment is du"
+          },
+          {
+            "relative_path": "sample_dl_format_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.63,
+            "chunk_id": 10019,
+            "preview": " PRIVATE LIMITED\nF-19/1, SECTOR-8, ROHINI, NEW DELHI, Delhi, 110085, India\nGSTIN 07AAACS8913K1Z3\nS.NO Item & Description"
+          }
+        ],
+        "citation": {
+          "cited_path": "sample_dl_format_hans_sumitron.pdf",
+          "cited_page": 1,
+          "supported_relevant_cite": true,
+          "rejected_fabricated_cite": true,
+          "cross_chunk_support": true,
+          "warn_good": [],
+          "warn_bad": [
+            "bad_citation:nonexistent_doc.pdf:p99",
+            "dropped_invalid_cited_bullet",
+            "all_claims_dropped"
+          ],
+          "path_matches_label": true
+        }
+      },
+      {
+        "case_id": "d5_ret_a03",
+        "question": "What is the taxable / subtotal amount on the Hans Sumitron invoice?",
+        "expected_path_substr": [
+          "hans_sumitron"
+        ],
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0,
+        "passed_hit@3": true,
+        "latency_ms": 6318.85,
+        "strategy": "hybrid_rrf",
+        "timings_ms": {
+          "embed_ms": 986.99,
+          "dense_ms": 35.05,
+          "fts_ms": 4671.09,
+          "rerank_ms": 2.13,
+          "total_ms": 6318.26
+        },
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "top_preview": [
+          {
+            "relative_path": "sample_dl_format_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.28,
+            "chunk_id": 10018,
+            "preview": "PREVIEW · not saved to invoice DB · existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, "
+          },
+          {
+            "relative_path": "sample_bot_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.28,
+            "chunk_id": 4,
+            "preview": "PREVIEW · not saved to invoice DB · existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, "
+          },
+          {
+            "relative_path": "sample_dl_format_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.2199999999999998,
+            "chunk_id": 10019,
+            "preview": " PRIVATE LIMITED\nF-19/1, SECTOR-8, ROHINI, NEW DELHI, Delhi, 110085, India\nGSTIN 07AAACS8913K1Z3\nS.NO Item & Description"
+          },
+          {
+            "relative_path": "sample_bot_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.2199999999999998,
+            "chunk_id": 5,
+            "preview": "IVATE LIMITED\nF-19/1, SECTOR-8, ROHINI, NEW DELHI, Delhi, 110085, India\nGSTIN 07AAACS8913K1Z3\nS.NO Item & Description\nHS"
+          },
+          {
+            "relative_path": "sample_bot_hans_sumitron.pdf",
+            "page_number": 1,
+            "score": 2.19,
+            "chunk_id": 6,
+            "preview": "SECTOR-14, NEW DELHI 110075\nBANK ACCOUNT NO : 50200121012510\nIFSC CODE : HDFC0005749\nTerms & Conditions\n1. Payment is du"
+          }
+        ],
+        "citation": {
+          "cited_path": "sample_dl_format_hans_sumitron.pdf",
+          "cited_page": 1,
+          "supported_relevant_cite": true,
+          "rejected_fabricated_cite": true,
+          "cross_chunk_support": true,
+          "warn_good": [],
+          "warn_bad": [
+            "bad_citation:nonexistent_doc.pdf:p99",
+            "dropped_invalid_cited_bullet",
+            "all_claims_dropped"
+          ],
+          "path_matches_label": true
+        }
+      }
+    ],
+    "citation_metrics": {
+      "n": 3,
+      "supported_relevant_cite_rate": 1.0,
+      "rejected_fabricated_cite_rate": 1.0,
+      "cross_chunk_support_rate": 1.0,
+      "path_matches_label_rate": 1.0
+    },
+    "observability_queries": [
+      {
+        "question": "Who is the vendor / seller on the Hans Sumitron invoice?",
+        "latency_ms": 6358.59,
+        "strategy": "hybrid_rrf",
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ],
+        "fallback": null,
+        "timings_ms": {
+          "embed_ms": 596.8,
+          "dense_ms": 44.79,
+          "fts_ms": 5098.75,
+          "rerank_ms": 1.82,
+          "total_ms": 6358.32
+        }
+      },
+      {
+        "question": "What is the taxable / subtotal amount on the Hans Sumitron invoice?",
+        "latency_ms": 6215.58,
+        "strategy": "hybrid_rrf",
+        "top_paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf"
+        ],
+        "fallback": null,
+        "timings_ms": {
+          "embed_ms": 483.36,
+          "dense_ms": 43.2,
+          "fts_ms": 5016.27,
+          "rerank_ms": 3.49,
+          "total_ms": 6215.24
+        }
+      },
+      {
+        "question": "Explain ITC eligibility under section 16 with firm document support if available.",
+        "latency_ms": 4858.01,
+        "strategy": "hybrid_rrf",
+        "top_paths": [
+          "raw/rbi_downloads/Notifications/Master_Directions/335MDB36143CAC69041858F40094B961AD8D1.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/291MDE108E59AC43D4C13B2D06598B296C877.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/335MDB36143CAC69041858F40094B961AD8D1.PDF"
+        ],
+        "fallback": null,
+        "timings_ms": {
+          "embed_ms": 614.26,
+          "dense_ms": 66.56,
+          "fts_ms": 3668.77,
+          "rerank_ms": 3.06,
+          "total_ms": 4857.58
+        }
+      },
+      {
+        "question": "State the main tax audit rules under section 44AB.",
+        "latency_ms": 4253.43,
+        "strategy": "hybrid_rrf",
+        "top_paths": [
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "raw/itr_downloads/2023-24/General/CBDT__e-Filing_ITR-6_Validation%20Rules_Version%201.0.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf"
+        ],
+        "fallback": null,
+        "timings_ms": {
+          "embed_ms": 393.15,
+          "dense_ms": 39.7,
+          "fts_ms": 3817.84,
+          "rerank_ms": 1.94,
+          "total_ms": 4253.13
+        }
+      },
+      {
+        "question": "What are the mandatory fields on a GST tax invoice under Rule 46?",
+        "latency_ms": 4700.59,
+        "strategy": "hybrid_rrf",
+        "top_paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf"
+        ],
+        "fallback": null,
+        "timings_ms": {
+          "embed_ms": 466.52,
+          "dense_ms": 41.79,
+          "fts_ms": 3606.44,
+          "rerank_ms": 2.3,
+          "total_ms": 4700.35
+        }
+      }
+    ]
+  },
+  "comparison": {
+    "baseline_hit@1": 1.0,
+    "d6_hit@1": 1.0,
+    "baseline_hit@3": 1.0,
+    "d6_hit@3": 1.0,
+    "baseline_mrr": 1.0,
+    "d6_mrr": 1.0,
+    "baseline_latency_ms": 6199.4067,
+    "d6_latency_ms": 5765.6933,
+    "baseline_citation": {
+      "n": 3,
+      "supported_relevant_cite_rate": 1.0,
+      "rejected_fabricated_cite_rate": 1.0,
+      "cross_chunk_support_rate": 1.0,
+      "path_matches_label_rate": 1.0
+    },
+    "d6_citation": {
+      "n": 3,
+      "supported_relevant_cite_rate": 1.0,
+      "rejected_fabricated_cite_rate": 1.0,
+      "cross_chunk_support_rate": 1.0,
+      "path_matches_label_rate": 1.0
+    }
+  },
+  "retrieval_failures": []
+}

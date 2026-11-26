@@ -1,0 +1,15 @@
+id,relative_path,doc_type,proposed,reason
+1,sample_bot_hans_sumitron.pdf,sample,sample,path_sample_prefix
+2,sample_dl_format_hans_sumitron.pdf,sample,sample,path_sample_prefix
+3,Audit_Tax/Audit_0009_0001.pdf,other,,audit_tax_insufficient_evidence_keep_other
+4,Audit_Tax/Audit_Tax_0002.pdf,other,,audit_tax_insufficient_evidence_keep_other
+5,Audit_Tax/Audit_Tax_0004.pdf,other,,audit_tax_practice_material_keep_other
+6,Audit_Tax/Audit_Tax_0007.pdf,other,,audit_tax_insufficient_evidence_keep_other
+7,Audit_Tax/Audit_Tax_0009.pdf,other,,audit_tax_insufficient_evidence_keep_other
+8,Audit_Tax/Audit_Tax_0010.pdf,other,,audit_tax_insufficient_evidence_keep_other
+9,Audit_Tax/Audit_Tax_0012.pdf,other,,audit_tax_practice_material_keep_other
+27,raw/Rag/Guidance Note_Audit of Banks_2026.pdf,guidance_note,guidance_note,path_guidance_note
+44,Audit_Tax/Audit_Tax_0008.pdf,other,,audit_tax_insufficient_evidence_keep_other
+45,Audit_Tax/Audit_Tax_0011.pdf,other,,audit_tax_insufficient_evidence_keep_other
+807,statutory_gst/CGST_Act_Updated_31082021.pdf,statute,statute,verified_cgst_act_ingest
+808,statutory_gst/CGST_Rules_Updated_18042018.pdf,rules,rules,verified_cgst_rules_ingest

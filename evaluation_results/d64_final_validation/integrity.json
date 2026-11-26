@@ -1,0 +1,57 @@
+{
+  "db_ok": true,
+  "docs_807_808": [
+    {
+      "id": 807,
+      "relative_path": "statutory_gst/CGST_Act_Updated_31082021.pdf",
+      "doc_type": "statute",
+      "ingest_status": "embedded",
+      "size_bytes": 1748798
+    },
+    {
+      "id": 808,
+      "relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+      "doc_type": "rules",
+      "ingest_status": "embedded",
+      "size_bytes": 6064069
+    }
+  ],
+  "chunk_counts": [
+    {
+      "document_id": 807,
+      "n": 1281,
+      "pages": 236
+    },
+    {
+      "document_id": 808,
+      "n": 2045,
+      "pages": 446
+    }
+  ],
+  "search_tsv_exists": true,
+  "gin_index_exists": true,
+  "sql_fts_sample_ms": 66.02,
+  "qdrant": {
+    "url": "http://qdrant:6333",
+    "collection": "invoice_rag_chunks",
+    "points_count": 141156,
+    "status": "green",
+    "delta_vs_141156": 0
+  },
+  "qdrant_sample_807": [
+    {
+      "id": 171922,
+      "document_id": 807,
+      "doc_type": "statute",
+      "relative_path": "statutory_gst/CGST_Act_Updated_31082021.pdf",
+      "page_number": 1
+    },
+    {
+      "id": 171923,
+      "document_id": 807,
+      "doc_type": "statute",
+      "relative_path": "statutory_gst/CGST_Act_Updated_31082021.pdf",
+      "page_number": 1
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "acquired_at": "2026-11-26",
+  "documents": [
+    {
+      "local_file": "CGST_Act_Updated_31082021.pdf",
+      "ingest_relative_path": "statutory_gst/CGST_Act_Updated_31082021.pdf",
+      "doc_type": "statute",
+      "title": "The Central Goods and Services Tax Act, 2017 (as amended) — CBIC updated version",
+      "source_url": "https://cbic-gst.gov.in/pdf/CGST-Act-Updated-31082021.pdf",
+      "source_authority": "CBIC (cbic-gst.gov.in)",
+      "version_note": "As on 31.08.2021. CBIC convenience consolidation; Gazette text remains authoritative.",
+      "contains_provisions_verified": ["s.16 Eligibility ITC (page ~39)", "s.17 blocked credits (page ~41)"],
+      "text_extractable": true,
+      "ocr_required": false
+    },
+    {
+      "local_file": "CGST_Rules_Updated_18042018.pdf",
+      "ingest_relative_path": "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+      "doc_type": "rules",
+      "title": "Central Goods and Services Tax (CGST) Rules, 2017 — CBIC updated version",
+      "source_url": "https://cbic-gst.gov.in/pdf/cgst-rules-18042018.pdf",
+      "source_authority": "CBIC (cbic-gst.gov.in)",
+      "version_note": "As on 18.04.2018. Later amendments exist; use taxinformation.cbic.gov.in for post-2018 deltas. Rule 46 present.",
+      "contains_provisions_verified": ["Rule 46 Tax invoice (page ~39)", "Rule 37 present"],
+      "text_extractable": true,
+      "ocr_required": false,
+      "notes": "Newer GST Council Part-A 01.06.2021 PDF URL could not be resolved to a downloadable file (404). CBIC 2018 Rules retained as verified official source covering Rule 46/36/37 themes."
+    }
+  ]
+}

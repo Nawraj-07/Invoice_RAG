@@ -1,0 +1,890 @@
+{
+  "run_id": "20261126T060309Z_8ded60c6",
+  "timestamp": "2026-11-26T06:04:55.868482+00:00",
+  "mode": "full",
+  "dataset_version": "d5_v1",
+  "config": {
+    "domain": null,
+    "category": "retrieval",
+    "live_answers": false,
+    "live_retrieval": true,
+    "domain_intelligence_enabled": true,
+    "limit": null
+  },
+  "total": 43,
+  "passed": 19,
+  "failed": 0,
+  "skipped": 24,
+  "metrics": {
+    "resolver_domain_accuracy": null,
+    "resolver_topic_accuracy": null,
+    "resolver_confusion_domain": {},
+    "calculation_pass_rate": null,
+    "retrieval_labelled_n": 16,
+    "retrieval_hit@3_avg": 1.0,
+    "retrieval_mrr_avg": 0.9688,
+    "latency_ms": {
+      "avg": 5432.62,
+      "median": 5086.6,
+      "p95": 8892.17,
+      "n": 19
+    },
+    "live_answer_token_rows": 0
+  },
+  "by_domain": {
+    "accounting": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "by_category": {
+    "resolver": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "pass_rate": 1.0
+    },
+    "retrieval": {
+      "total": 40,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 24,
+      "pass_rate": 1.0
+    }
+  },
+  "case_results": [
+    {
+      "case_id": "d5_ret_a01",
+      "category": "retrieval",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0
+      },
+      "details": {
+        "paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ]
+      },
+      "errors": [],
+      "latency_ms": 6246.99,
+      "tokens": {}
+    },
+    {
+      "case_id": "d5_ret_a02",
+      "category": "retrieval",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0
+      },
+      "details": {
+        "paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf"
+        ]
+      },
+      "errors": [],
+      "latency_ms": 5086.6,
+      "tokens": {}
+    },
+    {
+      "case_id": "d5_ret_a03",
+      "category": "retrieval",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0
+      },
+      "details": {
+        "paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ]
+      },
+      "errors": [],
+      "latency_ms": 4532.17,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_gst_itc_01",
+      "category": "retrieval",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0
+      },
+      "details": {
+        "paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0007.pdf"
+        ]
+      },
+      "errors": [],
+      "latency_ms": 8356.78,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_gst_itc_02",
+      "category": "retrieval",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.5,
+        "precision@3": 0.6666666666666666
+      },
+      "details": {
+        "paths": [
+          "sample_dl_format_hans_sumitron.pdf",
+          "Audit_Tax/Audit_Tax_0009.pdf",
+          "Audit_Tax/Audit_Tax_0007.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf"
+        ]
+      },
+      "errors": [],
+      "latency_ms": 8892.17,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_gst_itc_blocked_03",
+      "category": "retrieval",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0
+      },
+      "details": {
+        "paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0007.pdf",
+          "Audit_Tax/Audit_Tax_0007.pdf"
+        ]
+      },
+      "errors": [],
+      "latency_ms": 5313.88,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_gst_rule46_gap_04",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_gst_invoice_sample_05",
+      "category": "retrieval",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0
+      },
+      "details": {
+        "paths": [
+          "sample_bot_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ]
+      },
+      "errors": [],
+      "latency_ms": 8217.46,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_gst_gstr2b_06",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_gst_gstr1_07",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_gst_gstr3b_08",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_gst_hinglish_09",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_gst_registration_10",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_gst_tds_tcs_11",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_gst_ewb_12",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_it_44ab_01",
+      "category": "retrieval",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0
+      },
+      "details": {
+        "paths": [
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT__e-Filing_ITR-6_Validation%20Rules_Version%201.0%20%281%29.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT__e-Filing_ITR%206_Validation%20Rules_AY%202024-25_V1.0.pdf"
+        ]
+      },
+      "errors": [],
+      "latency_ms": 7696.89,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_it_44ad_02",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_it_tds_03",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_it_itr_04",
+      "category": "retrieval",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0
+      },
+      "details": {
+        "paths": [
+          "raw/itr_downloads/2024-25/General/CBDT__e-Filing_ITR%206_Validation%20Rules_AY%202024-25_V1.0.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-Filing_ITR%205_Validation%20Rules_V%201.0.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-Filing_ITR%204_Validation%20Rules_AY%202024-25_V1.0.pdf",
+          "raw/itr_downloads/2024-25/General/CBDT_e-filing_ITR-3_Validation%20Rules%20-%20V1.0_AY%2024-25.pdf",
+          "raw/itr_downloads/2025-26/General/CBDT__e-Filing_ITR-6_Validation%20Rules_Version%201.0%20%281%29.pdf"
+        ]
+      },
+      "errors": [],
+      "latency_ms": 4783.88,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_it_hinglish_05",
+      "category": "retrieval",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0
+      },
+      "details": {
+        "paths": [
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0002.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf"
+        ]
+      },
+      "errors": [],
+      "latency_ms": 7979.9,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_it_form16_06",
+      "category": "retrieval",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0
+      },
+      "details": {
+        "paths": [
+          "raw/itr_downloads/2019-20/General/Instructions_ITR_2_AY_2019-20.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_4_AY_2018-19.pdf",
+          "raw/itr_downloads/2018-19/General/Instructions_ITR_1_AY_2018-19.pdf",
+          "raw/itr_downloads/2019-20/General/Instructions_ITR_1_AY_2019-20.pdf",
+          "raw/itr_downloads/2020-21/General/Instructions_ITR3_AY2020_21_V1_0.pdf"
+        ]
+      },
+      "errors": [],
+      "latency_ms": 8643.54,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_it_unsupported_07",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_it_cross_08",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_audit_banks_01",
+      "category": "retrieval",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0
+      },
+      "details": {
+        "paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Email for Details From Branch.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf"
+        ]
+      },
+      "errors": [],
+      "latency_ms": 4782.16,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_audit_brs_02",
+      "category": "retrieval",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0
+      },
+      "details": {
+        "paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/rbi_downloads/Notifications/Master_Directions/298MD47439C1E67454650A666D90BDDE73AC3.PDF",
+          "raw/rbi_downloads/Notifications/Master_Directions/162MD.PDF"
+        ]
+      },
+      "errors": [],
+      "latency_ms": 4667.06,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_audit_evidence_03",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_audit_assertions_04",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_audit_taxchecklist_05",
+      "category": "retrieval",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0
+      },
+      "details": {
+        "paths": [
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "Audit_Tax/Audit_Tax_0004.pdf",
+          "Audit_Tax/Audit_Tax_0012.pdf"
+        ]
+      },
+      "errors": [],
+      "latency_ms": 4349.95,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_audit_expense_06",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_audit_cross_gst_07",
+      "category": "retrieval",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0
+      },
+      "details": {
+        "paths": [
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ]
+      },
+      "errors": [],
+      "latency_ms": 8744.99,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_audit_unsupported_08",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_cl_139_01",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_cl_board_02",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_cl_adt1_03",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_cl_hinglish_04",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_cl_ambiguous_05",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_cl_unsupported_06",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_acc_wc_01",
+      "category": "resolver",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "route_match": 1.0,
+        "conceptual_calc": 1.0
+      },
+      "details": {
+        "predicted_domain": "accounting",
+        "predicted_topic": "working_capital",
+        "predicted_status": "resolved",
+        "confidence": 1.0,
+        "reason": "Selected accounting/working_capital with heuristic score 129.0.",
+        "predicted_route": "web_search",
+        "calc_raw_ok": null,
+        "detected_language": "en"
+      },
+      "errors": [],
+      "latency_ms": 78.97,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_acc_depr_02",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_acc_beyond_bs_03",
+      "category": "retrieval",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "precision@3": 1.0
+      },
+      "details": {
+        "paths": [
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+          "sample_dl_format_hans_sumitron.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ]
+      },
+      "errors": [],
+      "latency_ms": 4839.31,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_acc_ratio_04",
+      "category": "resolver",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "route_match": 1.0,
+        "conceptual_calc": 1.0
+      },
+      "details": {
+        "predicted_domain": "accounting",
+        "predicted_topic": "ratios",
+        "predicted_status": "resolved",
+        "confidence": 1.0,
+        "reason": "Selected accounting/ratios with heuristic score 104.0.",
+        "predicted_route": "web_search",
+        "calc_raw_ok": null,
+        "detected_language": "en"
+      },
+      "errors": [],
+      "latency_ms": 4.36,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_acc_hinglish_05",
+      "category": "resolver",
+      "passed": true,
+      "skipped": false,
+      "skip_reason": null,
+      "scores": {
+        "route_match": 1.0,
+        "conceptual_calc": 1.0
+      },
+      "details": {
+        "predicted_domain": "accounting",
+        "predicted_topic": "working_capital",
+        "predicted_status": "resolved",
+        "confidence": 1.0,
+        "reason": "Selected accounting/working_capital with heuristic score 105.0.",
+        "predicted_route": "professional",
+        "calc_raw_ok": null,
+        "detected_language": "hinglish"
+      },
+      "errors": [],
+      "latency_ms": 2.74,
+      "tokens": {}
+    },
+    {
+      "case_id": "d62_acc_unsupported_06",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    }
+  ],
+  "failures": [],
+  "limitations": [
+    "Answer rubric is deterministic concept-coverage heuristic — not expert legal ground truth.",
+    "Retrieval labels are weak path-substrates from A20 where present; else unlabelled.",
+    "Embedding token costs are not included in usage.estimated_cost_usd.",
+    "Legal expected_answer_points are concept tags; expert_review_required where noted.",
+    "Live answer evaluation skipped (use --live-answers)."
+  ]
+}

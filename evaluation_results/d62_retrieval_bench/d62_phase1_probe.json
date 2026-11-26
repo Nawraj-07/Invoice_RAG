@@ -1,0 +1,725 @@
+﻿{
+  "chunk_count": 137830,
+  "embedded_docs": 786,
+  "coverage": {
+    "paths_audit_tax": 9,
+    "paths_cgst": 0,
+    "paths_bank_gn": 1,
+    "chunks_section16_itc": 8,
+    "chunks_rule_46": 6,
+    "chunks_rule46_in_bank_gn": 9,
+    "chunks_section16_in_bank_gn": 12
+  },
+  "sample_gstish_paths": [
+    {
+      "path": "Audit_Tax/Audit_0009_0001.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "Audit_Tax/Audit_Tax_0002.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "Audit_Tax/Audit_Tax_0004.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "Audit_Tax/Audit_Tax_0007.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "Audit_Tax/Audit_Tax_0008.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "Audit_Tax/Audit_Tax_0009.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "Audit_Tax/Audit_Tax_0010.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "Audit_Tax/Audit_Tax_0011.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "Audit_Tax/Audit_Tax_0012.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2015-16/General/ITR1_Rules_AY2015-16.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2015-16/General/ITR2A_Rules_AY_2015-16_V1.2.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2015-16/General/ITR2_Rules_AY_2015-16_V1.2.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2015-16/General/ITR3_Rules_AY_2015-16_V1.2.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2015-16/General/ITR4_Rules_AY_2015-16_V1.2.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2015-16/General/ITR4S_Rules_AY2015-16.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2015-16/General/ITR5_Rules_AY_2015-16_V1.3.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2015-16/General/ITR6_Rules_AY_2015-16_V1.2.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2015-16/General/ITR7_Rules_AY_2015-16_V1.1.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2016-17/General/ITR1_Rules_AY_2016-17_V1.2.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2016-17/General/ITR%207_Rules_AY%202016-17_V1.5.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2016-17/General/ITR2A_Rules_AY_2016-17_V1.1.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2016-17/General/ITR2_Rules_AY_2016-17_V1.1.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2016-17/General/ITR3_Rules_AY_2016-17_V1.1.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2016-17/General/ITR4_Rules_AY_2016-17_V1.1.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2016-17/General/ITR4S_Rules_AY_2016-17_V1.2.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2016-17/General/ITR5_Rules_AY_2016-17_V1.2.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2016-17/General/ITR6_Rules_AY_2016-17_V1.2.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2017-18/General/ITR1_Rules_AY2017-18_V1.3.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2017-18/General/ITR2_Rules_AY-2017-18_V1.2.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2017-18/General/ITR3_Rules_AY-2017-18_V1.3_0.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2017-18/General/ITR4_Rules_AY_2017-18_V1.3.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2017-18/General/ITR5_Rules_AY2017-18_V1.5.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2017-18/General/ITR6_Rules_AY_2017-18_V1.2.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2017-18/General/ITR7_Rules_AY2017-18_V1.4.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2018-19/General/ITR_1_Rules_AY_2018-19_V1.4.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2018-19/General/ITR_2_Rules_AY_2018-19_V1.4.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2018-19/General/ITR_4_Rules_AY_2018-19_V1.3.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2018-19/General/ITR5_Rules_AY2018-19_V1.2.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2018-19/General/ITR6_Rules_AY_2018-19_V1.3.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2018-19/General/ITR7_Rules_AY2018-19_V1.3.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2019-20/General/ITR_1_Rules_AY_2019-20_V1.4.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2019-20/General/ITR_2_Rules_AY_2019-20_V1.7.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2019-20/General/ITR_3_Rules_AY_2019-20_V1.8.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2019-20/General/ITR_4_Rules_AY_2019-20_V1.3.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2019-20/General/ITR_5_Rules_AY_2019-20_V1.4.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2019-20/General/ITR_6_Rules_AY_2019-20_V1.2.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2019-20/General/ITR_7_Rules_AY_2019-20_V1.5.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2020-21/General/ITR_1_Rules_AY_2020-21_V1.3.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2020-21/General/ITR_2_Rules_AY_2020-21_V1.4.pdf",
+      "doc_type": "other"
+    },
+    {
+      "path": "raw/itr_downloads/2020-21/General/ITR_3_Rules_AY_2020-21_V1.0_0.pdf",
+      "doc_type": "other"
+    }
+  ],
+  "evidence_section16": [],
+  "evidence_rule46": [],
+  "indexes_document_chunks": [
+    {
+      "indexname": "document_chunks_pkey",
+      "indexdef": "CREATE UNIQUE INDEX document_chunks_pkey ON public.document_chunks USING btree (id)"
+    },
+    {
+      "indexname": "uq_document_page_chunk",
+      "indexdef": "CREATE UNIQUE INDEX uq_document_page_chunk ON public.document_chunks USING btree (document_id, page_number, chunk_index)"
+    },
+    {
+      "indexname": "ix_document_chunks_document_id",
+      "indexdef": "CREATE INDEX ix_document_chunks_document_id ON public.document_chunks USING btree (document_id)"
+    }
+  ],
+  "fts_query_itc": "ITC section 16 explain eligibility section",
+  "explain_fts": [
+    {
+      "Plan": {
+        "Node Type": "Limit",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 24966.92,
+        "Total Cost": 24966.93,
+        "Plan Rows": 1,
+        "Plan Width": 8,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 24966.92,
+            "Total Cost": 24966.93,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Sort Key": [
+              "(ts_rank(to_tsvector('english'::regconfig, COALESCE(c.text, ''::text)), '''itc'' & ''section'' & ''16'' & ''explain'' & ''elig'' & ''section'''::tsquery)) DESC"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Join Type": "Inner",
+                "Startup Cost": 1000.0,
+                "Total Cost": 24966.91,
+                "Plan Rows": 1,
+                "Plan Width": 8,
+                "Inner Unique": true,
+                "Join Filter": "(c.document_id = d.id)",
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 1000.0,
+                    "Total Cost": 24918.79,
+                    "Plan Rows": 1,
+                    "Plan Width": 459,
+                    "Workers Planned": 2,
+                    "Single Copy": false,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": true,
+                        "Async Capable": false,
+                        "Relation Name": "document_chunks",
+                        "Alias": "c",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 23918.69,
+                        "Plan Rows": 1,
+                        "Plan Width": 459,
+                        "Filter": "(to_tsvector('english'::regconfig, COALESCE(text, ''::text)) @@ '''itc'' & ''section'' & ''16'' & ''explain'' & ''elig'' & ''section'''::tsquery)"
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Inner",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "documents",
+                    "Alias": "d",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 38.05,
+                    "Plan Rows": 786,
+                    "Plan Width": 4,
+                    "Filter": "((ingest_status)::text = 'embedded'::text)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "explain_analyze_fts_ms": 3427.48,
+  "explain_analyze_fts": [
+    {
+      "Plan": {
+        "Node Type": "Limit",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 24966.92,
+        "Total Cost": 24966.93,
+        "Plan Rows": 1,
+        "Plan Width": 8,
+        "Actual Startup Time": 3421.305,
+        "Actual Total Time": 3425.883,
+        "Actual Rows": 0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 9126,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 24966.92,
+            "Total Cost": 24966.93,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Actual Startup Time": 3421.304,
+            "Actual Total Time": 3425.881,
+            "Actual Rows": 0,
+            "Actual Loops": 1,
+            "Sort Key": [
+              "(ts_rank(to_tsvector('english'::regconfig, COALESCE(c.text, ''::text)), '''itc'' & ''section'' & ''16'' & ''explain'' & ''elig'' & ''section'''::tsquery)) DESC"
+            ],
+            "Sort Method": "quicksort",
+            "Sort Space Used": 25,
+            "Sort Space Type": "Memory",
+            "Shared Hit Blocks": 9126,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Join Type": "Inner",
+                "Startup Cost": 1000.0,
+                "Total Cost": 24966.91,
+                "Plan Rows": 1,
+                "Plan Width": 8,
+                "Actual Startup Time": 3421.22,
+                "Actual Total Time": 3425.797,
+                "Actual Rows": 0,
+                "Actual Loops": 1,
+                "Inner Unique": true,
+                "Join Filter": "(c.document_id = d.id)",
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 9123,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 1000.0,
+                    "Total Cost": 24918.79,
+                    "Plan Rows": 1,
+                    "Plan Width": 459,
+                    "Actual Startup Time": 3421.219,
+                    "Actual Total Time": 3425.794,
+                    "Actual Rows": 0,
+                    "Actual Loops": 1,
+                    "Workers Planned": 2,
+                    "Workers Launched": 2,
+                    "Single Copy": false,
+                    "Shared Hit Blocks": 9123,
+                    "Shared Read Blocks": 0,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": true,
+                        "Async Capable": false,
+                        "Relation Name": "document_chunks",
+                        "Alias": "c",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 23918.69,
+                        "Plan Rows": 1,
+                        "Plan Width": 459,
+                        "Actual Startup Time": 3415.653,
+                        "Actual Total Time": 3415.654,
+                        "Actual Rows": 0,
+                        "Actual Loops": 3,
+                        "Filter": "(to_tsvector('english'::regconfig, COALESCE(text, ''::text)) @@ '''itc'' & ''section'' & ''16'' & ''explain'' & ''elig'' & ''section'''::tsquery)",
+                        "Rows Removed by Filter": 45943,
+                        "Shared Hit Blocks": 9123,
+                        "Shared Read Blocks": 0,
+                        "Shared Dirtied Blocks": 0,
+                        "Shared Written Blocks": 0,
+                        "Local Hit Blocks": 0,
+                        "Local Read Blocks": 0,
+                        "Local Dirtied Blocks": 0,
+                        "Local Written Blocks": 0,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Workers": []
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Inner",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "documents",
+                    "Alias": "d",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 38.05,
+                    "Plan Rows": 786,
+                    "Plan Width": 4,
+                    "Actual Startup Time": 0.0,
+                    "Actual Total Time": 0.0,
+                    "Actual Rows": 0,
+                    "Actual Loops": 0,
+                    "Filter": "((ingest_status)::text = 'embedded'::text)",
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 0,
+                    "Shared Read Blocks": 0,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "Planning": {
+        "Shared Hit Blocks": 11,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.312,
+      "Triggers": [],
+      "Execution Time": 3425.911
+    }
+  ],
+  "failure_query_trace": [
+    {
+      "question": "Explain ITC eligibility under section 16 with firm document support if available.",
+      "domain_id": "gst",
+      "topic_id": "itc",
+      "resolution_status": "resolved",
+      "hints": {
+        "preferred_doc_types": [
+          "statute",
+          "rules"
+        ],
+        "excluded_doc_types": [
+          "sample"
+        ],
+        "path_ban_substrings": [
+          "Guidance Note on Audit of Banks",
+          "Audit of Banks"
+        ],
+        "path_boost_substrings": [
+          "GST",
+          "CGST",
+          "Audit_Tax",
+          "tax"
+        ],
+        "search_terms": [
+          "CGST Act Section 16 Input Tax Credit",
+          "Rule 36 Rule 37 180 days",
+          "Section 17(5) blocked credit",
+          "GSTR-2B supplier reporting"
+        ],
+        "applied": true
+      },
+      "rewrite": {
+        "original": "Explain ITC eligibility under section 16 with firm document support if available.",
+        "embed_query": "Explain ITC eligibility under section 16 with firm document support if available.",
+        "rewritten": "Explain ITC eligibility under section 16 with firm document support if available. Input Tax Credit Section 16 CGST GSTR-2B Rule 36",
+        "expansions_used": [
+          "Input Tax Credit",
+          "Section 16 CGST",
+          "GSTR-2B",
+          "Rule 36"
+        ],
+        "identifiers": [
+          "section 16"
+        ],
+        "skipped_reason": null
+      },
+      "latency_ms": 7292.95,
+      "strategy": "hybrid_rrf",
+      "timings_ms": {
+        "embed_ms": 1389.85,
+        "dense_ms": 511.03,
+        "fts_ms": 3741.13,
+        "rerank_ms": 4.93,
+        "total_ms": 7292.61
+      },
+      "top": [
+        {
+          "path": "Audit_Tax/Audit_Tax_0012.pdf",
+          "page": 112,
+          "score": 1.4363502000000001,
+          "doc_type": "other",
+          "preview": "a In case of ineligible input tax credits, which are blocked under section 17(5)\nof the CGST Act, 20 17 or in case of purchases from persons"
+        },
+        {
+          "path": "raw/itr_downloads/2024-25/General/CBDT__e-Filing_ITR%206_Validation%20Rules_AY%202024-25_V1.0.pdf",
+          "page": 78,
+          "score": 1.1737905300000002,
+          "doc_type": null,
+          "preview": "\nField in \nITR  \nField in Form 3CD  \nSchedule \nOI  \nSection 28   \n   \nthe items falling within \nthe scope of section 28  \nSl.  No.  \n5(a)  \n"
+        },
+        {
+          "path": "Audit_Tax/Audit_Tax_0012.pdf",
+          "page": 2,
+          "score": 1.1400000000000001,
+          "doc_type": "other",
+          "preview": "dJSgJJtg \nrD tl4ulv \nLv yal\nof the Act.\nA Section 201(1A) provides for payment of interest at a specifi.ed rate in case\nthe tax has not been"
+        }
+      ],
+      "fts_only_top": [
+        {
+          "path": "raw/itr_downloads/2022-23/General/ITR%205%20Notified%20Form_AY%202022-23.pdf",
+          "score": 0.42,
+          "preview": "ings from lotteries, crossword puzzles etc. chargeable u/s \n115BB \n2a \n \n \nb Income chargeable u/s 1"
+        },
+        {
+          "path": "raw/itr_downloads/2022-23/General/ITR%206%20Notified%20Form_AY%202022-23.pdf",
+          "score": 0.42,
+          "preview": "rom lotteries, crossword puzzles etc. \n2a  \n \nb Income chargeable u/s 115BBE (bi + bii + biii + biv+"
+        },
+        {
+          "path": "raw/itr_downloads/2022-23/General/ITR%207%20Notified%20Form_AY%202022-23.pdf",
+          "score": 0.42,
+          "preview": "t special rates  (2a+ 2b+ 2c+ 2d + 2e elements related to Sl. no 1) \n2 \n \n \na Income from winnings f"
+        },
+        {
+          "path": "raw/itr_downloads/2022-23/General/Validations.pdf",
+          "score": 0.42,
+          "preview": "dule OS\", Income chargeable u/s 115BBE is should be equal to the sum of (Cash credits u/s 68 \n+Unexp"
+        },
+        {
+          "path": "raw/itr_downloads/2023-24/General/ITR6_Notified%20Form%20AY%202023-24.pdf",
+          "score": 0.42,
+          "preview": " related to sl.no.1) \n2 \n \n \n \na \nIncome by way of winnings from lotteries, crossword puzzles etc. \n"
+        }
+      ]
+    },
+    {
+      "question": "What are the mandatory fields on a GST tax invoice under Rule 46?",
+      "domain_id": "gst",
+      "topic_id": "tax_invoice",
+      "resolution_status": "resolved",
+      "hints": {
+        "preferred_doc_types": [
+          "rules",
+          "statute",
+          "sample"
+        ],
+        "excluded_doc_types": [],
+        "path_ban_substrings": [],
+        "path_boost_substrings": [],
+        "search_terms": [
+          "GST tax invoice Rule 46 mandatory particulars"
+        ],
+        "applied": true
+      },
+      "rewrite": {
+        "original": "What are the mandatory fields on a GST tax invoice under Rule 46?",
+        "embed_query": "What are the mandatory fields on a GST tax invoice under Rule 46?",
+        "rewritten": "What are the mandatory fields on a GST tax invoice under Rule 46? Rule 46 tax invoice GSTIN HSN GST tax invoice Rule 46 mandatory particulars",
+        "expansions_used": [
+          "Rule 46 tax invoice",
+          "GSTIN HSN",
+          "GST tax invoice Rule 46 mandatory particulars"
+        ],
+        "identifiers": [
+          "Rule 46"
+        ],
+        "skipped_reason": null
+      },
+      "latency_ms": 5736.06,
+      "strategy": "hybrid_rrf",
+      "timings_ms": {
+        "embed_ms": 865.8,
+        "dense_ms": 282.76,
+        "fts_ms": 3698.18,
+        "rerank_ms": 3.1,
+        "total_ms": 5735.8
+      },
+      "top": [
+        {
+          "path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "page": 864,
+          "score": 1.6051970400000002,
+          "doc_type": "guidance_note",
+          "preview": "Guidance Note on Audit of Banks (Revised 2026) \n835 \n26.19 \nIn terms of Rule 46 of the CGST Rules, 2017, subject to Rule 54 \n(Tax invoice in"
+        },
+        {
+          "path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "page": 871,
+          "score": 1.5479695500000004,
+          "doc_type": "guidance_note",
+          "preview": "he case may \nbe.\u201d. \n\u2022 \nThe GST law specifies the following particulars to be contained in \ndocuments evidencing supply: \nCGST Rule \nDocument"
+        },
+        {
+          "path": "sample_dl_format_hans_sumitron.pdf",
+          "page": 1,
+          "score": 1.54,
+          "doc_type": "sample",
+          "preview": "PREVIEW \u00b7 not saved to invoice DB \u00b7 existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, KHASRA NO. 297, POLE"
+        },
+        {
+          "path": "sample_bot_hans_sumitron.pdf",
+          "page": 1,
+          "score": 1.54,
+          "doc_type": "sample",
+          "preview": "PREVIEW \u00b7 not saved to invoice DB \u00b7 existing invoices untouched\nHANS I TECH PVT LTD\nHANS I TECH PVT LTD\nPLOT NO. 500/A, KHASRA NO. 297, POLE"
+        },
+        {
+          "path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+          "page": 871,
+          "score": 1.5014513000000003,
+          "doc_type": "guidance_note",
+          "preview": "ng anything contained in rule \n47, where an invoice referred to in rule 46 is required to be issued under \nclause (f) of sub-section (3) of "
+        }
+      ],
+      "fts_only_top": [
+        {
+          "path": "raw/rbi_downloads/Notifications/Master_Directions/180MD.PDF",
+          "score": 0.42,
+          "preview": " year. \nFurther, joining / sign-on bonus shall be in the form of share-\nlinked instruments only, sin"
+        },
+        {
+          "path": "raw/rbi_downloads/Notifications/Master_Directions/181MD.PDF",
+          "score": 0.42,
+          "preview": "utory requirement up to \ntwo percent of its NDTL, the bank shall not have the obligation to seek a s"
+        },
+        {
+          "path": "raw/rbi_downloads/Notifications/Master_Directions/181MD.PDF",
+          "score": 0.42,
+          "preview": " \n16 \n \ncomputing Liquidity Coverage Ratio (LCR) of banks. In addition to this, banks are \npermitted"
+        },
+        {
+          "path": "raw/rbi_downloads/Notifications/Master_Directions/182MD.PDF",
+          "score": 0.42,
+          "preview": "m only to \nthe underlying exposures.  \n(5) \nThe holders of the securitisation notes issued by the SP"
+        },
+        {
+          "path": "raw/rbi_downloads/Notifications/Master_Directions/182MD.PDF",
+          "score": 0.42,
+          "preview": "rterly basis; and \n(6) \nFrequency and location of disclosure \n(i) \nWith the exception of the mandato"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "n": 7,
+  "pass_rate": 1.0,
+  "cases": [
+    {
+      "id": "amb_form16",
+      "q": "Explain Form 16 issued by an employer.",
+      "expect_domain": "income_tax",
+      "ban_top_substr": [
+        "CGST_Act"
+      ],
+      "domain_id": "income_tax",
+      "topic_id": "form16_salary",
+      "top_paths": [
+        "raw/itr_downloads/2018-19/General/Instructions_ITR_4_AY_2018-19.pdf",
+        "raw/itr_downloads/2018-19/General/Instructions_ITR_1_AY_2018-19.pdf",
+        "raw/itr_downloads/2023-24/General/ITR3_Notified%20Form%20AY%202023-24.pdf"
+      ],
+      "domain_ok": true,
+      "prefer_ok": null,
+      "ban_ok": true,
+      "passed": true,
+      "latency_ms": 2799.76
+    },
+    {
+      "id": "amb_it_s16",
+      "q": "What is Section 16 deduction under the Income Tax Act?",
+      "expect_domain": "income_tax",
+      "prefer_substr": [
+        "itr_downloads",
+        "ITR"
+      ],
+      "ban_top_only_cgst": true,
+      "domain_id": "income_tax",
+      "topic_id": "form16_salary",
+      "top_paths": [
+        "raw/itr_downloads/2018-19/General/Instructions_ITR_4_AY_2018-19.pdf",
+        "raw/itr_downloads/2023-24/General/ITR3_Notified%20Form%20AY%202023-24.pdf",
+        "raw/itr_downloads/2019-20/General/Instructions_ITR_2_AY_2019-20.pdf"
+      ],
+      "domain_ok": true,
+      "prefer_ok": true,
+      "ban_ok": true,
+      "passed": true,
+      "latency_ms": 2177.07
+    },
+    {
+      "id": "amb_cgst_s16",
+      "q": "Explain CGST Section 16 ITC eligibility.",
+      "expect_domain": "gst",
+      "prefer_substr": [
+        "CGST_Act",
+        "statutory_gst"
+      ],
+      "domain_id": "gst",
+      "topic_id": "itc",
+      "top_paths": [
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf"
+      ],
+      "domain_ok": true,
+      "prefer_ok": true,
+      "ban_ok": true,
+      "passed": true,
+      "latency_ms": 2351.03
+    },
+    {
+      "id": "amb_cgst_s16_cond",
+      "q": "Conditions for claiming ITC under Section 16 of CGST Act.",
+      "expect_domain": "gst",
+      "prefer_substr": [
+        "CGST_Act",
+        "statutory_gst"
+      ],
+      "domain_id": "gst",
+      "topic_id": "itc",
+      "top_paths": [
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf"
+      ],
+      "domain_ok": true,
+      "prefer_ok": true,
+      "ban_ok": true,
+      "passed": true,
+      "latency_ms": 2540.7
+    },
+    {
+      "id": "amb_form16_parts",
+      "q": "Form 16 Part A versus Part B.",
+      "expect_domain": "income_tax",
+      "ban_top_substr": [
+        "CGST_Act"
+      ],
+      "domain_id": "income_tax",
+      "topic_id": "form16_salary",
+      "top_paths": [
+        "raw/itr_downloads/2018-19/General/Instructions_ITR_1_AY_2018-19.pdf",
+        "raw/itr_downloads/2023-24/General/ITR3_Notified%20Form%20AY%202023-24.pdf",
+        "raw/itr_downloads/2023-24/General/ITR2_Notified%20Form%20AY%202023-24.pdf"
+      ],
+      "domain_ok": true,
+      "prefer_ok": null,
+      "ban_ok": true,
+      "passed": true,
+      "latency_ms": 1252.13
+    },
+    {
+      "id": "amb_diff",
+      "q": "Difference between salary deduction under section 16 and GST input tax credit.",
+      "expect_domain_any": [
+        "income_tax",
+        "gst",
+        null
+      ],
+      "notes": "Cross-domain clarification acceptable",
+      "domain_id": "gst",
+      "topic_id": "itc",
+      "top_paths": [
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "Audit_Tax/Audit_Tax_0011.pdf",
+        "Audit_Tax/Audit_Tax_0009.pdf"
+      ],
+      "domain_ok": true,
+      "prefer_ok": null,
+      "ban_ok": true,
+      "passed": true,
+      "latency_ms": 2774.71
+    },
+    {
+      "id": "amb_hinglish_it",
+      "q": "Form 16 employer se milta hai usme section 16 deduction kya hota hai?",
+      "expect_domain": "income_tax",
+      "ban_top_substr": [
+        "CGST_Act"
+      ],
+      "domain_id": "income_tax",
+      "topic_id": "form16_salary",
+      "top_paths": [
+        "raw/itr_downloads/2018-19/General/Instructions_ITR_4_AY_2018-19.pdf"
+      ],
+      "domain_ok": true,
+      "prefer_ok": null,
+      "ban_ok": true,
+      "passed": true,
+      "latency_ms": 1752.74
+    }
+  ]
+}

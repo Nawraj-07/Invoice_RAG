@@ -1,0 +1,819 @@
+{
+  "run_id": "d63_live_20261126T072957Z",
+  "sql_fts_microbench_ms": 55.15,
+  "sql_fts_hits": 22,
+  "qdrant_collection": "invoice_rag_chunks",
+  "labelled_n": 22,
+  "d63_new_labelled_n": 6,
+  "aggregate_all_labelled": {
+    "hit@1": 0.9545,
+    "hit@3": 0.9545,
+    "mrr": 0.9545,
+    "latency_ms": 1829.6227,
+    "avg_fts_ms": 411.51,
+    "pass_rate_hit@3": 0.9545
+  },
+  "aggregate_d63_new": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr": 1.0,
+    "latency_ms": 2435.4367
+  },
+  "failures": [
+    {
+      "case_id": "d62_it_form16_06",
+      "hit@3": 0.0,
+      "top_paths": [
+        "statutory_gst/CGST_Act_Updated_31082021.pdf",
+        "statutory_gst/CGST_Act_Updated_31082021.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf"
+      ],
+      "expected": [
+        "itr_downloads"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "d5_ret_a01",
+      "question": "Who is the vendor / seller on the Hans Sumitron invoice?",
+      "tags": [
+        "retrieval",
+        "a20",
+        "firm",
+        "gst"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 1347.97,
+      "timings_ms": {
+        "embed_ms": 563.63,
+        "dense_ms": 73.38,
+        "fts_ms": 3.11,
+        "rerank_ms": 1.2,
+        "total_ms": 1347.74
+      },
+      "strategy": "dense_fallback",
+      "top_paths": [
+        "sample_dl_format_hans_sumitron.pdf",
+        "sample_bot_hans_sumitron.pdf",
+        "sample_bot_hans_sumitron.pdf",
+        "sample_dl_format_hans_sumitron.pdf",
+        "sample_bot_hans_sumitron.pdf"
+      ],
+      "expected": [
+        "hans_sumitron"
+      ]
+    },
+    {
+      "case_id": "d5_ret_a02",
+      "question": "What is the buyer / bill-to party on the Hans Sumitron sample invoice?",
+      "tags": [
+        "retrieval",
+        "a20",
+        "firm"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 1408.62,
+      "timings_ms": {
+        "embed_ms": 409.15,
+        "dense_ms": 280.42,
+        "fts_ms": 7.9,
+        "rerank_ms": 1.77,
+        "total_ms": 1408.38
+      },
+      "strategy": "dense_fallback",
+      "top_paths": [
+        "sample_dl_format_hans_sumitron.pdf",
+        "sample_bot_hans_sumitron.pdf",
+        "sample_bot_hans_sumitron.pdf",
+        "sample_dl_format_hans_sumitron.pdf",
+        "sample_dl_format_hans_sumitron.pdf"
+      ],
+      "expected": [
+        "hans_sumitron"
+      ]
+    },
+    {
+      "case_id": "d5_ret_a03",
+      "question": "What is the taxable / subtotal amount on the Hans Sumitron invoice?",
+      "tags": [
+        "retrieval",
+        "a20",
+        "firm"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 1473.58,
+      "timings_ms": {
+        "embed_ms": 444.41,
+        "dense_ms": 315.84,
+        "fts_ms": 4.59,
+        "rerank_ms": 1.24,
+        "total_ms": 1473.35
+      },
+      "strategy": "dense_fallback",
+      "top_paths": [
+        "sample_dl_format_hans_sumitron.pdf",
+        "sample_bot_hans_sumitron.pdf",
+        "sample_dl_format_hans_sumitron.pdf",
+        "sample_bot_hans_sumitron.pdf",
+        "sample_bot_hans_sumitron.pdf"
+      ],
+      "expected": [
+        "hans_sumitron"
+      ]
+    },
+    {
+      "case_id": "d62_gst_itc_01",
+      "question": "Explain ITC eligibility under section 16 with firm document support if available.",
+      "tags": [
+        "retrieval",
+        "gst",
+        "itc",
+        "d62"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 4551.5,
+      "timings_ms": {
+        "embed_ms": 508.69,
+        "dense_ms": 240.58,
+        "fts_ms": 2557.95,
+        "rerank_ms": 3.79,
+        "total_ms": 4551.23
+      },
+      "strategy": "hybrid_rrf",
+      "top_paths": [
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "Audit_Tax/Audit_Tax_0012.pdf"
+      ],
+      "expected": [
+        "statutory_gst",
+        "CGST_Act",
+        "CGST_Rules",
+        "Audit_Tax"
+      ]
+    },
+    {
+      "case_id": "d62_gst_itc_02",
+      "question": "Is a tax invoice and payment enough to claim ITC under GST?",
+      "tags": [
+        "retrieval",
+        "gst",
+        "itc",
+        "d62"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 3329.68,
+      "timings_ms": {
+        "embed_ms": 559.63,
+        "dense_ms": 127.49,
+        "fts_ms": 817.31,
+        "rerank_ms": 3.4,
+        "total_ms": 3329.4
+      },
+      "strategy": "hybrid_rrf",
+      "top_paths": [
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "Audit_Tax/Audit_Tax_0007.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf"
+      ],
+      "expected": [
+        "statutory_gst",
+        "CGST_Act",
+        "CGST_Rules",
+        "Audit_Tax"
+      ]
+    },
+    {
+      "case_id": "d62_gst_itc_blocked_03",
+      "question": "What are blocked credits under section 17(5) of the CGST Act?",
+      "tags": [
+        "retrieval",
+        "gst",
+        "itc",
+        "d62"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 2426.26,
+      "timings_ms": {
+        "embed_ms": 502.52,
+        "dense_ms": 113.57,
+        "fts_ms": 728.17,
+        "rerank_ms": 3.63,
+        "total_ms": 2425.92
+      },
+      "strategy": "hybrid_rrf",
+      "top_paths": [
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Act_Updated_31082021.pdf",
+        "Audit_Tax/Audit_Tax_0012.pdf"
+      ],
+      "expected": [
+        "statutory_gst",
+        "CGST_Act",
+        "CGST_Rules",
+        "Audit_Tax"
+      ]
+    },
+    {
+      "case_id": "d62_gst_rule46_gap_04",
+      "question": "What are the mandatory fields on a GST tax invoice under Rule 46?",
+      "tags": [
+        "retrieval",
+        "gst",
+        "tax_invoice",
+        "d62",
+        "d63"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 2155.85,
+      "timings_ms": {
+        "embed_ms": 467.34,
+        "dense_ms": 144.23,
+        "fts_ms": 615.67,
+        "rerank_ms": 2.13,
+        "total_ms": 2155.53
+      },
+      "strategy": "hybrid_rrf",
+      "top_paths": [
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "sample_dl_format_hans_sumitron.pdf",
+        "sample_bot_hans_sumitron.pdf"
+      ],
+      "expected": [
+        "CGST_Rules",
+        "statutory_gst"
+      ]
+    },
+    {
+      "case_id": "d62_gst_invoice_sample_05",
+      "question": "Show GSTIN and tax invoice fields from the Hans Sumitron sample invoice",
+      "tags": [
+        "retrieval",
+        "gst",
+        "sample",
+        "d62"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 1961.27,
+      "timings_ms": {
+        "embed_ms": 386.77,
+        "dense_ms": 42.22,
+        "fts_ms": 571.65,
+        "rerank_ms": 2.31,
+        "total_ms": 1960.89
+      },
+      "strategy": "hybrid_rrf",
+      "top_paths": [
+        "sample_dl_format_hans_sumitron.pdf",
+        "sample_bot_hans_sumitron.pdf",
+        "sample_dl_format_hans_sumitron.pdf",
+        "sample_bot_hans_sumitron.pdf",
+        "sample_dl_format_hans_sumitron.pdf"
+      ],
+      "expected": [
+        "hans_sumitron"
+      ]
+    },
+    {
+      "case_id": "d62_it_44ab_01",
+      "question": "State the main tax audit rules under section 44AB.",
+      "tags": [
+        "retrieval",
+        "income_tax",
+        "d62"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 0.6666666666666666,
+      "passed_hit@3": true,
+      "latency_ms": 626.72,
+      "timings_ms": {
+        "embed_ms": 475.57,
+        "dense_ms": 140.18,
+        "fts_ms": 6.42,
+        "rerank_ms": 3.66,
+        "total_ms": 626.27
+      },
+      "strategy": "hybrid_rrf",
+      "top_paths": [
+        "Audit_Tax/Audit_Tax_0002.pdf",
+        "Audit_Tax/Audit_Tax_0002.pdf",
+        "statutory_gst/CGST_Act_Updated_31082021.pdf",
+        "Audit_Tax/Audit_Tax_0002.pdf",
+        "Audit_Tax/Audit_Tax_0004.pdf"
+      ],
+      "expected": [
+        "Audit_Tax"
+      ]
+    },
+    {
+      "case_id": "d62_it_itr_04",
+      "question": "Where are ITR-6 validation rules for AY 2024-25 documented in our corpus?",
+      "tags": [
+        "retrieval",
+        "income_tax",
+        "d62"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 578.47,
+      "timings_ms": {
+        "embed_ms": 455.27,
+        "dense_ms": 117.91,
+        "fts_ms": 3.45,
+        "rerank_ms": 1.37,
+        "total_ms": 578.26
+      },
+      "strategy": "dense_fallback",
+      "top_paths": [
+        "raw/itr_downloads/2024-25/General/CBDT__e-Filing_ITR%206_Validation%20Rules_AY%202024-25_V1.0.pdf",
+        "raw/itr_downloads/2024-25/General/CBDT_e-Filing_ITR%204_Validation%20Rules_AY%202024-25_V1.0.pdf",
+        "raw/itr_downloads/2024-25/General/CBDT_e-filing_ITR-3_Validation%20Rules%20-%20V1.0_AY%2024-25.pdf",
+        "raw/itr_downloads/2024-25/General/CBDT_e-Filing_ITR%205_Validation%20Rules_V%201.0.pdf",
+        "raw/itr_downloads/2025-26/General/CBDT__e-Filing_ITR-6_Validation%20Rules_Version%201.0%20%281%29.pdf"
+      ],
+      "expected": [
+        "ITR",
+        "2024-25"
+      ]
+    },
+    {
+      "case_id": "d62_it_hinglish_05",
+      "question": "Section 44AB tax audit kab compulsory hota hai?",
+      "tags": [
+        "retrieval",
+        "income_tax",
+        "hinglish",
+        "d62"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 543.33,
+      "timings_ms": {
+        "embed_ms": 462.42,
+        "dense_ms": 60.58,
+        "fts_ms": 15.55,
+        "rerank_ms": 3.57,
+        "total_ms": 542.91
+      },
+      "strategy": "hybrid_rrf",
+      "top_paths": [
+        "Audit_Tax/Audit_Tax_0002.pdf",
+        "Audit_Tax/Audit_Tax_0002.pdf",
+        "Audit_Tax/Audit_Tax_0002.pdf",
+        "Audit_Tax/Audit_Tax_0004.pdf",
+        "Audit_Tax/Audit_Tax_0004.pdf"
+      ],
+      "expected": [
+        "Audit_Tax"
+      ]
+    },
+    {
+      "case_id": "d62_it_form16_06",
+      "question": "What salary deductions appear under section 16 in ITR instructions?",
+      "tags": [
+        "retrieval",
+        "income_tax",
+        "d62"
+      ],
+      "hit@1": 0.0,
+      "hit@3": 0.0,
+      "hit@5": 0.0,
+      "mrr": 0.0,
+      "precision@3": 0.0,
+      "passed_hit@3": false,
+      "latency_ms": 1143.59,
+      "timings_ms": {
+        "embed_ms": 416.39,
+        "dense_ms": 117.13,
+        "fts_ms": 10.63,
+        "rerank_ms": 3.08,
+        "total_ms": 1143.29
+      },
+      "strategy": "hybrid_rrf",
+      "top_paths": [
+        "statutory_gst/CGST_Act_Updated_31082021.pdf",
+        "statutory_gst/CGST_Act_Updated_31082021.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf"
+      ],
+      "expected": [
+        "itr_downloads"
+      ]
+    },
+    {
+      "case_id": "d62_audit_banks_01",
+      "question": "How should a bank auditor review long-outstanding suspense entries?",
+      "tags": [
+        "retrieval",
+        "audit",
+        "banking",
+        "d62"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 1021.37,
+      "timings_ms": {
+        "embed_ms": 427.32,
+        "dense_ms": 235.4,
+        "fts_ms": 6.76,
+        "rerank_ms": 3.56,
+        "total_ms": 1020.99
+      },
+      "strategy": "dense_fallback",
+      "top_paths": [
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "raw/rbi_downloads/Notifications/Master_Directions/241MD.PDF",
+        "raw/rbi_downloads/Notifications/Master_Directions/167MD.PDF"
+      ],
+      "expected": [
+        "Audit of Banks"
+      ]
+    },
+    {
+      "case_id": "d62_audit_brs_02",
+      "question": "What are key procedures for bank reconciliation statement audit?",
+      "tags": [
+        "retrieval",
+        "audit",
+        "d62"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 1887.43,
+      "timings_ms": {
+        "embed_ms": 444.34,
+        "dense_ms": 131.06,
+        "fts_ms": 6.52,
+        "rerank_ms": 3.51,
+        "total_ms": 1887.18
+      },
+      "strategy": "hybrid_rrf",
+      "top_paths": [
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "raw/rbi_downloads/Notifications/Master_Directions/298MD47439C1E67454650A666D90BDDE73AC3.PDF",
+        "raw/ViewUploadFile (1).pdf"
+      ],
+      "expected": [
+        "Audit of Banks"
+      ]
+    },
+    {
+      "case_id": "d62_audit_taxchecklist_05",
+      "question": "What tax audit checklist points appear in our Audit_Tax materials for Form 3CD?",
+      "tags": [
+        "retrieval",
+        "audit",
+        "d62"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 0.6666666666666666,
+      "passed_hit@3": true,
+      "latency_ms": 870.01,
+      "timings_ms": {
+        "embed_ms": 579.29,
+        "dense_ms": 272.9,
+        "fts_ms": 11.06,
+        "rerank_ms": 5.59,
+        "total_ms": 869.72
+      },
+      "strategy": "hybrid_rrf",
+      "top_paths": [
+        "Audit_Tax/Audit_Tax_0012.pdf",
+        "Audit_Tax/Audit_Tax_0012.pdf",
+        "raw/itr_downloads/2023-24/General/ITR3_Notified%20Form%20AY%202023-24.pdf",
+        "Audit_Tax/Audit_Tax_0002.pdf",
+        "Audit_Tax/Audit_Tax_0002.pdf"
+      ],
+      "expected": [
+        "Audit_Tax"
+      ]
+    },
+    {
+      "case_id": "d62_audit_cross_gst_07",
+      "question": "For a bank, how does GST Rule 46 interact with invoice documentation in the Guidance Note?",
+      "tags": [
+        "retrieval",
+        "audit",
+        "cross_domain",
+        "d62"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 1231.58,
+      "timings_ms": {
+        "embed_ms": 396.04,
+        "dense_ms": 70.45,
+        "fts_ms": 4.51,
+        "rerank_ms": 4.05,
+        "total_ms": 1231.07
+      },
+      "strategy": "hybrid_rrf",
+      "top_paths": [
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf"
+      ],
+      "expected": [
+        "Audit of Banks"
+      ]
+    },
+    {
+      "case_id": "d62_acc_beyond_bs_03",
+      "question": "What GST fake invoice risks are discussed in Beyond the Balancesheet materials?",
+      "tags": [
+        "retrieval",
+        "accounting",
+        "d62"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 1237.7,
+      "timings_ms": {
+        "embed_ms": 431.37,
+        "dense_ms": 70.94,
+        "fts_ms": 3.34,
+        "rerank_ms": 1.9,
+        "total_ms": 1237.48
+      },
+      "strategy": "dense_fallback",
+      "top_paths": [
+        "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+        "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+        "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+        "sample_dl_format_hans_sumitron.pdf",
+        "sample_bot_hans_sumitron.pdf"
+      ],
+      "expected": [
+        "Beyond the Balancesheet"
+      ]
+    },
+    {
+      "case_id": "d63_gst_s16_statute_01",
+      "question": "What are the eligibility and conditions for taking input tax credit under section 16 of the CGST Act?",
+      "tags": [
+        "retrieval",
+        "gst",
+        "itc",
+        "d63",
+        "statute"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 0.3333333333333333,
+      "passed_hit@3": true,
+      "latency_ms": 2148.43,
+      "timings_ms": {
+        "embed_ms": 420.75,
+        "dense_ms": 34.11,
+        "fts_ms": 622.93,
+        "rerank_ms": 3.32,
+        "total_ms": 2148.2
+      },
+      "strategy": "hybrid_rrf",
+      "top_paths": [
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "Audit_Tax/Audit_Tax_0011.pdf",
+        "Audit_Tax/Audit_Tax_0009.pdf",
+        "Audit_Tax/Audit_Tax_0007.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf"
+      ],
+      "expected": [
+        "CGST_Act",
+        "statutory_gst"
+      ]
+    },
+    {
+      "case_id": "d63_gst_s17_statute_02",
+      "question": "What are blocked credits under section 17 of the CGST Act?",
+      "tags": [
+        "retrieval",
+        "gst",
+        "itc",
+        "d63",
+        "statute"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 2818.87,
+      "timings_ms": {
+        "embed_ms": 431.11,
+        "dense_ms": 88.11,
+        "fts_ms": 950.9,
+        "rerank_ms": 4.24,
+        "total_ms": 2818.37
+      },
+      "strategy": "hybrid_rrf",
+      "top_paths": [
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Act_Updated_31082021.pdf",
+        "Audit_Tax/Audit_Tax_0012.pdf"
+      ],
+      "expected": [
+        "CGST_Act",
+        "statutory_gst"
+      ]
+    },
+    {
+      "case_id": "d63_gst_rule46_rules_03",
+      "question": "What are the mandatory fields on a GST tax invoice under Rule 46 of the CGST Rules?",
+      "tags": [
+        "retrieval",
+        "gst",
+        "tax_invoice",
+        "d63",
+        "rules"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 3226.45,
+      "timings_ms": {
+        "embed_ms": 566.51,
+        "dense_ms": 60.9,
+        "fts_ms": 951.95,
+        "rerank_ms": 3.36,
+        "total_ms": 3226.17
+      },
+      "strategy": "hybrid_rrf",
+      "top_paths": [
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "sample_dl_format_hans_sumitron.pdf",
+        "sample_bot_hans_sumitron.pdf"
+      ],
+      "expected": [
+        "CGST_Rules",
+        "statutory_gst"
+      ]
+    },
+    {
+      "case_id": "d63_gst_rule36_rules_04",
+      "question": "What documentary requirements apply for ITC under Rule 36 of the CGST Rules?",
+      "tags": [
+        "retrieval",
+        "gst",
+        "itc",
+        "d63",
+        "rules"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 2190.91,
+      "timings_ms": {
+        "embed_ms": 437.58,
+        "dense_ms": 77.8,
+        "fts_ms": 580.87,
+        "rerank_ms": 3.35,
+        "total_ms": 2190.6
+      },
+      "strategy": "hybrid_rrf",
+      "top_paths": [
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "Audit_Tax/Audit_Tax_0012.pdf"
+      ],
+      "expected": [
+        "CGST_Rules",
+        "statutory_gst"
+      ]
+    },
+    {
+      "case_id": "d63_gst_rule37_rules_05",
+      "question": "When must ITC be reversed under Rule 37 if consideration is not paid?",
+      "tags": [
+        "retrieval",
+        "gst",
+        "itc",
+        "d63",
+        "rules"
+      ],
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "precision@3": 1.0,
+      "passed_hit@3": true,
+      "latency_ms": 2072.11,
+      "timings_ms": {
+        "embed_ms": 422.78,
+        "dense_ms": 36.74,
+        "fts_ms": 572.06,
+        "rerank_ms": 14.05,
+        "total_ms": 2070.23
+      },
+      "strategy": "hybrid_rrf",
+      "top_paths": [
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf",
+        "statutory_gst/CGST_Rules_Updated_18042018.pdf"
+      ],
+      "expected": [
+        "CGST_Rules",
+        "statutory_gst"
+      ]
+    }
+  ]
+}

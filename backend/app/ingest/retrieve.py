@@ -7,6 +7,7 @@ collections.
 
 from __future__ import annotations
 
+import logging
 import re
 import time
 from contextvars import ContextVar
@@ -20,6 +21,8 @@ from app.ingest.embed import embed_texts
 from app.ingest.query_rewrite import expand_retrieval_query
 from app.ingest.qdrant_store import get_qdrant_client
 from app.models.document import Document
+
+logger = logging.getLogger(__name__)
 
 # Dense search alone drowns invoice questions in ITR "Amount"/"CGST" pages.
 # Fetch a wider pool, inject path-matched firm docs, then rerank.
@@ -216,12 +219,21 @@ def search_chunks(
     else:
         hits = list(dense_hits)
 
-    entity_hits = _entity_document_hits(client, cleaned)
-    if retrieval_query != cleaned:
-        entity_hits = _merge_hits_best(
-            entity_hits, _entity_document_hits(client, retrieval_query)
+    # Entity path injection is best-effort. Qdrant scroll timeouts must not
+    # 500 the whole /chat route — dense+FTS hits remain usable.
+    entity_hits: list[dict] = []
+    try:
+        entity_hits = _entity_document_hits(client, cleaned)
+        if retrieval_query != cleaned:
+            entity_hits = _merge_hits_best(
+                entity_hits, _entity_document_hits(client, retrieval_query)
+            )
+        hits = _merge_hits_best(hits, entity_hits)
+    except Exception:
+        logger.exception(
+            "entity_document_hits failed; continuing with dense/FTS hits only"
         )
-    hits = _merge_hits_best(hits, entity_hits)
+        entity_hits = []
 
     t_rerank = time.perf_counter()
     if settings.RETRIEVAL_LEXICAL_RERANK_ENABLED:
@@ -338,10 +350,10 @@ def _apply_domain_pack_filters(
     return kept if kept else hits
 
 
-def _filter_itc_offtopic_banking(query: str, hits: list[dict]) -> list[dict]:
-    """Remove Audit-of-Banks pages from ITC retrieval unless ITC-law text."""
+def _is_gst_statutory_query(query: str) -> bool:
+    """True for GST statute/rules asks (ITC, Rule 46, CGST) — not banking audit."""
     q = (query or "").lower()
-    itcish = any(
+    return any(
         t in q
         for t in (
             "input tax credit",
@@ -350,12 +362,24 @@ def _filter_itc_offtopic_banking(query: str, hits: list[dict]) -> list[dict]:
             "section 16",
             "gstr-2b",
             "gstr 2b",
+            "gstr-1",
+            "gstr-3b",
             "blocked credit",
             "rule 37",
             "rule 36",
+            "rule 46",
+            "cgst",
+            "gst tax invoice",
+            "tax invoice",
+            "gst invoice",
+            "mandatory fields on a gst",
         )
     )
-    bankingish = any(
+
+
+def _is_banking_audit_query(query: str) -> bool:
+    q = (query or "").lower()
+    if any(
         t in q
         for t in (
             "bank reconcil",
@@ -364,46 +388,94 @@ def _filter_itc_offtopic_banking(query: str, hits: list[dict]) -> list[dict]:
             "nostro",
             "suspense",
             "inter-branch",
+            "audit of banks",
         )
-    )
-    if not itcish or bankingish:
+    ):
+        return True
+    # Cross-domain: explicit bank + guidance-note asks should keep bank GN.
+    if "guidance note" in q and "bank" in q:
+        return True
+    if "for a bank" in q or "bank auditor" in q:
+        return True
+    return False
+
+
+def _filter_itc_offtopic_banking(query: str, hits: list[dict]) -> list[dict]:
+    """Remove Audit-of-Banks pages from GST statutory retrieval (D6.2).
+
+    Extends the D4/D6 ITC ban to Rule 46 / GST tax-invoice asks. Banking-audit
+    questions still keep Guidance Note hits. Never empties the list.
+    """
+    if not _is_gst_statutory_query(query) or _is_banking_audit_query(query):
         return hits
     kept: list[dict] = []
     for hit in hits:
         path = str(hit.get("relative_path") or "").lower()
-        # Hard ban: Guidance Note on Audit of Banks is the wrong primary source
-        # for ITC Q&A even when it embeds GST excerpts (and may say "Section 36"
-        # incorrectly for documentary rules). Prefer Audit_Tax / GST materials.
+        # Hard ban: bank GN is the wrong *primary* source for GST statute Q&A
+        # even when it embeds Rule 46 / ITC excerpts.
         if "audit of banks" in path or "guidance note_audit of banks" in path:
             continue
         kept.append(hit)
-    return kept
+    return kept if kept else hits
 
 
-def _fts_query_text(english_query: str, original_query: str) -> str:
-    """Build a shorter lexical query emphasizing identifiers and content tokens."""
+def _fts_identifier_tokens(english_query: str, original_query: str) -> list[str]:
+    """Legal/technical identifiers for FTS (D6.2: prefer these over prose)."""
     parts: list[str] = []
     for raw in (english_query, original_query):
         if not raw:
             continue
-        # Prefer legal/technical identifiers first.
         for m in re.finditer(
             r"\b(section\s*\d+[a-z0-9()]*|rule\s*\d+[a-z]?|gstr[\s-]*\d+[a-z]?|"
-            r"44ab|44ad|44ada|gstin|hsn|itc|brs|\d{2,4}md)\b",
+            r"44ab|44ad|44ada|gstin|hsn|itc|brs|cgst|sgst|igst|\d{2,4}md)\b",
             raw,
             re.I,
         ):
             tok = re.sub(r"\s+", " ", m.group(0).strip())
             if tok.lower() not in {p.lower() for p in parts}:
                 parts.append(tok)
-        for tok in _tokenize(raw):
-            if tok not in _STOPWORDS and tok not in {p.lower() for p in parts}:
+    return parts
+
+
+def _fts_query_text(english_query: str, original_query: str) -> str:
+    """Build a short lexical query emphasizing identifiers (D6.2).
+
+    Avoid AND-bombing ``plainto_tsquery`` with prose ("explain", "eligibility")
+    which often yields zero hits then expensive ILIKE fallbacks.
+    """
+    idents = _fts_identifier_tokens(english_query, original_query)
+    parts: list[str] = list(idents)
+    # Add a few content tokens only when identifiers alone are sparse.
+    if len(parts) < 3:
+        for raw in (english_query, original_query):
+            if not raw:
+                continue
+            for tok in _tokenize(raw):
+                if tok in _STOPWORDS or tok in {p.lower() for p in parts}:
+                    continue
+                # Skip generic verbs that force empty AND matches.
+                if tok in {
+                    "explain",
+                    "state",
+                    "list",
+                    "what",
+                    "which",
+                    "under",
+                    "available",
+                    "support",
+                    "document",
+                    "firm",
+                    "mandatory",
+                    "fields",
+                    "details",
+                }:
+                    continue
                 parts.append(tok)
-            if len(parts) >= 12:
+                if len(parts) >= 6:
+                    break
+            if len(parts) >= 6:
                 break
-        if len(parts) >= 12:
-            break
-    return " ".join(parts[:12]) if parts else (english_query or original_query or "").strip()
+    return " ".join(parts[:8]) if parts else (english_query or original_query or "").strip()
 
 
 def _postgres_fts_hits(
@@ -419,12 +491,28 @@ def _postgres_fts_hits(
 
     session = SessionLocal()
     try:
-        q = _fts_query_text(english_query, original_query)
-        if not q:
-            return []
-        rows = session.execute(
-            sql_text(
+        # D6.3: prefer stored search_tsv + GIN; fall back to on-the-fly
+        # to_tsvector if the column is absent (pre-migration environments).
+        fts_sql = """
+                SELECT c.id AS chunk_id,
+                       c.document_id,
+                       c.page_number,
+                       c.chunk_index,
+                       c.text,
+                       d.relative_path,
+                       d.doc_type,
+                       ts_rank(
+                         c.search_tsv,
+                         plainto_tsquery('english', :q)
+                       ) AS rank
+                FROM document_chunks c
+                JOIN documents d ON d.id = c.document_id
+                WHERE d.ingest_status = 'embedded'
+                  AND c.search_tsv @@ plainto_tsquery('english', :q)
+                ORDER BY rank DESC
+                LIMIT :lim
                 """
+        fts_sql_legacy = """
                 SELECT c.id AS chunk_id,
                        c.document_id,
                        c.page_number,
@@ -444,9 +532,45 @@ def _postgres_fts_hits(
                 ORDER BY rank DESC
                 LIMIT :lim
                 """
-            ),
-            {"q": q, "lim": int(limit)},
-        ).mappings().all()
+
+        use_legacy_fts = False
+
+        def _rows_for(q: str):
+            nonlocal use_legacy_fts
+            if not q:
+                return []
+            sql = fts_sql_legacy if use_legacy_fts else fts_sql
+            try:
+                return (
+                    session.execute(
+                        sql_text(sql),
+                        {"q": q, "lim": int(limit)},
+                    )
+                    .mappings()
+                    .all()
+                )
+            except Exception:
+                # Missing search_tsv column → one-time fallback for this call.
+                if not use_legacy_fts:
+                    use_legacy_fts = True
+                    session.rollback()
+                    return (
+                        session.execute(
+                            sql_text(fts_sql_legacy),
+                            {"q": q, "lim": int(limit)},
+                        )
+                        .mappings()
+                        .all()
+                    )
+                raise
+
+        q = _fts_query_text(english_query, original_query)
+        rows = _rows_for(q)
+        # D6.2: if AND-query empty, retry identifiers only.
+        if not rows:
+            idents = _fts_identifier_tokens(english_query, original_query)
+            if idents:
+                rows = _rows_for(" ".join(idents[:4]))
 
         hits: list[dict] = []
         for row in rows:
@@ -469,15 +593,17 @@ def _postgres_fts_hits(
                 }
             )
 
-        # Lightweight ILIKE fallback for short original tokens (Hinglish/Hindi
-        # Latin script) when FTS returned nothing useful.
-        if len(hits) < 3 and original_query:
-            tokens = [
-                t
-                for t in _tokenize(original_query)
-                if len(t) >= 4 and t not in _STOPWORDS
-            ][:5]
-            for token in tokens:
+        # D6.2: at most one ILIKE probe, and only for a strong identifier token.
+        # Multiple ILIKE seq-scans were a major latency + pollution source.
+        if len(hits) < 2:
+            idents = _fts_identifier_tokens(english_query, original_query)
+            token = None
+            for cand in idents:
+                compact = re.sub(r"\s+", "", cand)
+                if len(compact) >= 3:
+                    token = cand
+                    break
+            if token:
                 like_rows = session.execute(
                     sql_text(
                         """
@@ -954,20 +1080,30 @@ def _entity_document_hits(client, query: str) -> list[dict]:
 
     injected: list[dict] = []
     for affinity, doc_id, _path in chosen:
-        points = client.scroll(
-            collection_name=settings.QDRANT_COLLECTION,
-            scroll_filter=Filter(
-                must=[
-                    FieldCondition(
-                        key="document_id",
-                        match=MatchValue(value=doc_id),
-                    )
-                ]
-            ),
-            limit=16,
-            with_payload=True,
-            with_vectors=False,
-        )[0]
+        try:
+            points = client.scroll(
+                collection_name=settings.QDRANT_COLLECTION,
+                scroll_filter=Filter(
+                    must=[
+                        FieldCondition(
+                            key="document_id",
+                            match=MatchValue(value=doc_id),
+                        )
+                    ]
+                ),
+                limit=16,
+                with_payload=True,
+                with_vectors=False,
+                timeout=8,
+            )[0]
+        except Exception:
+            logger.warning(
+                "entity scroll timed out/failed for document_id=%s; skipping",
+                doc_id,
+                exc_info=True,
+            )
+            continue
+
         # Prefer English title-like chunks, then early pages.
         def _point_rank(point) -> tuple:
             payload = point.payload or {}
@@ -1002,6 +1138,16 @@ def _rerank_hits(
     entity_tokens = _entity_tokens(query)
     preferred_types = {d.lower() for d in (preferred_doc_types or []) if d}
     path_boosts = [p.lower() for p in (path_boost_substrings or []) if p]
+    # D6.2: when preferred doc_types are absent in the candidate set (common
+    # when corpus tags Audit_Tax as ``other``), lean harder on path_boosts.
+    preferred_present = False
+    if preferred_types:
+        for h in hits:
+            dt = str(h.get("doc_type") or "").lower()
+            if dt in preferred_types:
+                preferred_present = True
+                break
+    path_boost_weight = 0.16 if (preferred_types and not preferred_present) else 0.08
 
     scored: list[tuple[float, dict]] = []
     for hit in hits:
@@ -1141,21 +1287,9 @@ def _rerank_hits(
             ):
                 bonus -= 0.3
 
-        # ITC queries must not prefer bank Guidance Note pages.
-        itc_q = any(
-            term in query_lower
-            for term in (
-                "input tax credit",
-                " itc",
-                "itc ",
-                "section 16",
-                "gstr-2b",
-                "gstr 2b",
-                "blocked credit",
-                "rule 37",
-            )
-        )
-        if itc_q and not banking_q:
+        # GST statutory queries must not prefer bank Guidance Note pages (D6.2).
+        gst_stat_q = _is_gst_statutory_query(query) and not banking_q
+        if gst_stat_q:
             if any(
                 term in text
                 for term in (
@@ -1165,6 +1299,8 @@ def _rerank_hits(
                     "cgst",
                     "blocked credit",
                     "rule 37",
+                    "rule 46",
+                    "tax invoice",
                     "180",
                 )
             ):
@@ -1173,6 +1309,9 @@ def _rerank_hits(
                 bonus -= 0.55
             if "media interactions" in path:
                 bonus -= 0.4
+            # Soft-penalize RBI/ITR noise on GST statute asks.
+            if "rbi_downloads" in path or "itr_downloads" in path:
+                bonus -= 0.35
 
         # Source-quality ranking by doc_type (R2-4).
         doc_type = ""
@@ -1219,7 +1358,7 @@ def _rerank_hits(
                 bonus += 0.12
         for frag in path_boosts:
             if frag and frag in path:
-                bonus += 0.08
+                bonus += path_boost_weight
                 break
 
         # Strong filename / title affinity (246MD, Accessibility, CBS, etc.).

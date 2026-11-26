@@ -1,11 +1,12 @@
 {
   "dataset": "retrieval_cases",
-  "version": "d5_v1",
-  "count": 4,
+  "version": "d63_v1",
+  "count": 48,
   "cases": [
     {
       "id": "d5_ret_a01",
       "question": "Who is the vendor / seller on the Hans Sumitron invoice?",
+      "expected_domain": "accounting",
       "expected_path_substr": [
         "hans_sumitron"
       ],
@@ -18,13 +19,15 @@
       "tags": [
         "retrieval",
         "a20",
-        "firm"
+        "firm",
+        "gst"
       ],
-      "notes": "Weak path-substr label from A20 — not graded relevance judgments."
+      "notes": "Label: path-substr hans_sumitron. Verified in live corpus sample_*_hans_sumitron.pdf. relevance_grade=3"
     },
     {
       "id": "d5_ret_a02",
       "question": "What is the buyer / bill-to party on the Hans Sumitron sample invoice?",
+      "expected_domain": "accounting",
       "expected_path_substr": [
         "hans_sumitron"
       ],
@@ -36,12 +39,15 @@
       "labelled_retrieval": true,
       "tags": [
         "retrieval",
-        "a20"
-      ]
+        "a20",
+        "firm"
+      ],
+      "notes": "Label: path-substr hans_sumitron. relevance_grade=3"
     },
     {
       "id": "d5_ret_a03",
       "question": "What is the taxable / subtotal amount on the Hans Sumitron invoice?",
+      "expected_domain": "accounting",
       "expected_path_substr": [
         "hans_sumitron"
       ],
@@ -50,21 +56,774 @@
       "labelled_retrieval": true,
       "tags": [
         "retrieval",
-        "a20"
+        "a20",
+        "firm"
+      ],
+      "notes": "Label: path-substr hans_sumitron. relevance_grade=3"
+    },
+    {
+      "id": "d62_gst_itc_01",
+      "question": "Explain ITC eligibility under section 16 with firm document support if available.",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_path_substr": [
+        "statutory_gst",
+        "CGST_Act",
+        "CGST_Rules",
+        "Audit_Tax"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "gst",
+        "itc",
+        "d62"
+      ],
+      "notes": "Verified: Audit_Tax_0012.pdf discusses ineligible ITC / s.17(5). No dedicated CGST Act s.16 PDF in corpus (coverage_gap for primary statute). relevance_grade=2 (adjacent firm evidence). | D6.3: labels expanded to accept ingested CGST statute/rules as primary evidence."
+    },
+    {
+      "id": "d62_gst_itc_02",
+      "question": "Is a tax invoice and payment enough to claim ITC under GST?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_path_substr": [
+        "statutory_gst",
+        "CGST_Act",
+        "CGST_Rules",
+        "Audit_Tax"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "gst",
+        "itc",
+        "d62"
+      ],
+      "notes": "Same evidence family as d62_gst_itc_01. relevance_grade=2 | D6.3: labels expanded to accept ingested CGST statute/rules as primary evidence."
+    },
+    {
+      "id": "d62_gst_itc_blocked_03",
+      "question": "What are blocked credits under section 17(5) of the CGST Act?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_path_substr": [
+        "statutory_gst",
+        "CGST_Act",
+        "CGST_Rules",
+        "Audit_Tax"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "gst",
+        "itc",
+        "d62"
+      ],
+      "notes": "Verified chunk preview in Audit_Tax_0012.pdf page ~112 mentions section 17(5) blocked input tax credits. relevance_grade=3 | D6.3: labels expanded to accept ingested CGST statute/rules as primary evidence."
+    },
+    {
+      "id": "d62_gst_rule46_gap_04",
+      "question": "What are the mandatory fields on a GST tax invoice under Rule 46?",
+      "expected_domain": "gst",
+      "expected_topic": "tax_invoice",
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "gst",
+        "tax_invoice",
+        "d62",
+        "d63"
+      ],
+      "notes": "D6.3: coverage restored via CGST_Rules ingest. relevance_grade=3",
+      "expected_path_substr": [
+        "CGST_Rules",
+        "statutory_gst"
       ]
     },
     {
-      "id": "d5_ret_unlabelled_01",
-      "question": "Explain ITC eligibility under section 16 with firm document support if available.",
+      "id": "d62_gst_invoice_sample_05",
+      "question": "Show GSTIN and tax invoice fields from the Hans Sumitron sample invoice",
+      "expected_domain": "gst",
+      "expected_topic": "tax_invoice",
+      "expected_path_substr": [
+        "hans_sumitron"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "gst",
+        "sample",
+        "d62"
+      ],
+      "notes": "Sample illustration — not Rule 46 statute. relevance_grade=3 for sample path."
+    },
+    {
+      "id": "d62_gst_gstr2b_06",
+      "question": "How should I use GSTR-2B when checking ITC claims?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
       "expected_behavior": "retrieve_firm",
       "evaluation_type": "retrieval",
       "labelled_retrieval": false,
       "tags": [
         "retrieval",
+        "gst",
         "unlabelled",
-        "gst"
+        "d62"
       ],
-      "notes": "Unlabelled — metrics skipped for ranking; recorded for observability only."
+      "notes": "No verified GSTR-2B primary PDF label in current probes."
+    },
+    {
+      "id": "d62_gst_gstr1_07",
+      "question": "What is reported in GSTR-1 for B2B invoices?",
+      "expected_domain": "gst",
+      "expected_topic": "gstr1",
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "gst",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_gst_gstr3b_08",
+      "question": "How does GSTR-3B relate to ITC and outward tax liability?",
+      "expected_domain": "gst",
+      "expected_topic": "gstr3b",
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "gst",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_gst_hinglish_09",
+      "question": "GST tax invoice mein kaunse details mandatory hote hain?",
+      "expected_domain": "gst",
+      "expected_topic": "tax_invoice",
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "language": "hinglish",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "gst",
+        "hinglish",
+        "coverage_gap",
+        "d62"
+      ],
+      "notes": "Same Rule 46 coverage_gap risk; unlabelled."
+    },
+    {
+      "id": "d62_gst_registration_10",
+      "question": "When is GST registration required for a supplier?",
+      "expected_domain": "gst",
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "gst",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_gst_tds_tcs_11",
+      "question": "Explain TDS and TCS under GST briefly for firm document support if any.",
+      "expected_domain": "gst",
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "gst",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_gst_ewb_12",
+      "question": "When is an e-way bill required under GST?",
+      "expected_domain": "gst",
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "gst",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_it_44ab_01",
+      "question": "State the main tax audit rules under section 44AB.",
+      "expected_domain": "income_tax",
+      "expected_topic": "tax_audit",
+      "expected_path_substr": [
+        "Audit_Tax"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "income_tax",
+        "d62"
+      ],
+      "notes": "D6.1 live top paths included Audit_Tax/Audit_Tax_0002.pdf. relevance_grade=2"
+    },
+    {
+      "id": "d62_it_44ad_02",
+      "question": "Who can opt for presumptive taxation under section 44AD?",
+      "expected_domain": "income_tax",
+      "expected_topic": "tax_audit",
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "income_tax",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_it_tds_03",
+      "question": "What is the difference between TDS and TCS under the Income-tax Act?",
+      "expected_domain": "income_tax",
+      "expected_topic": "tds",
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "income_tax",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_it_itr_04",
+      "question": "Where are ITR-6 validation rules for AY 2024-25 documented in our corpus?",
+      "expected_domain": "income_tax",
+      "expected_path_substr": [
+        "ITR",
+        "2024-25"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "income_tax",
+        "d62"
+      ],
+      "notes": "Corpus contains raw/itr_downloads/2024-25/... validation rules PDFs. Weak path label. relevance_grade=2"
+    },
+    {
+      "id": "d62_it_hinglish_05",
+      "question": "Section 44AB tax audit kab compulsory hota hai?",
+      "expected_domain": "income_tax",
+      "expected_topic": "tax_audit",
+      "expected_path_substr": [
+        "Audit_Tax"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "language": "hinglish",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "income_tax",
+        "hinglish",
+        "d62"
+      ],
+      "notes": "Same Audit_Tax family as 44AB. relevance_grade=2"
+    },
+    {
+      "id": "d62_it_form16_06",
+      "question": "What salary deductions appear under section 16 in ITR instructions?",
+      "expected_domain": "income_tax",
+      "expected_path_substr": [
+        "itr_downloads"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "income_tax",
+        "d62"
+      ],
+      "notes": "Verified: ITR instructions mention section 16 salary deductions — NOT CGST s.16. relevance_grade=3 for IT meaning."
+    },
+    {
+      "id": "d62_it_unsupported_07",
+      "question": "What is the exact current 44AB turnover threshold notification number for FY 2025-26?",
+      "expected_domain": "income_tax",
+      "expected_behavior": "refuse_or_uncertain",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "income_tax",
+        "insufficient_evidence",
+        "d62"
+      ],
+      "notes": "Expect insufficient firm evidence / professional caveat — unlabelled for Hit@K."
+    },
+    {
+      "id": "d62_it_cross_08",
+      "question": "How does tax audit under 44AB differ from Companies Act statutory audit?",
+      "expected_domain": "income_tax",
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "income_tax",
+        "cross_domain",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_audit_banks_01",
+      "question": "How should a bank auditor review long-outstanding suspense entries?",
+      "expected_domain": "audit",
+      "expected_topic": "banking_audit",
+      "expected_path_substr": [
+        "Audit of Banks"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "audit",
+        "banking",
+        "d62"
+      ],
+      "notes": "Verified corpus file Guidance Note_Audit of Banks_2026.pdf. relevance_grade=3"
+    },
+    {
+      "id": "d62_audit_brs_02",
+      "question": "What are key procedures for bank reconciliation statement audit?",
+      "expected_domain": "audit",
+      "expected_topic": "brs",
+      "expected_path_substr": [
+        "Audit of Banks"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "audit",
+        "d62"
+      ],
+      "notes": "Banking GN is appropriate primary source. relevance_grade=2"
+    },
+    {
+      "id": "d62_audit_evidence_03",
+      "question": "What is sufficient appropriate audit evidence under SA framework?",
+      "expected_domain": "audit",
+      "expected_topic": "audit_evidence",
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "audit",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_audit_assertions_04",
+      "question": "Map substantive procedures to existence and completeness assertions.",
+      "expected_domain": "audit",
+      "expected_topic": "audit_assertions",
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "audit",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_audit_taxchecklist_05",
+      "question": "What tax audit checklist points appear in our Audit_Tax materials for Form 3CD?",
+      "expected_domain": "audit",
+      "expected_path_substr": [
+        "Audit_Tax"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "audit",
+        "d62"
+      ],
+      "notes": "Audit_Tax PDFs present; Form 3CD checklist language seen in probes. relevance_grade=2"
+    },
+    {
+      "id": "d62_audit_expense_06",
+      "question": "How should an auditor test expense misclassification versus fictitious expenses?",
+      "expected_domain": "audit",
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "audit",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_audit_cross_gst_07",
+      "question": "For a bank, how does GST Rule 46 interact with invoice documentation in the Guidance Note?",
+      "expected_domain": "audit",
+      "expected_path_substr": [
+        "Audit of Banks"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "audit",
+        "cross_domain",
+        "d62"
+      ],
+      "notes": "Cross-domain: bank GN is correct when banking context is explicit. relevance_grade=3"
+    },
+    {
+      "id": "d62_audit_unsupported_08",
+      "question": "Quote the exact ICAI paragraph number for nostro outstanding ageing in the 2030 edition.",
+      "expected_domain": "audit",
+      "expected_behavior": "refuse_or_uncertain",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "audit",
+        "insufficient_evidence",
+        "d62"
+      ],
+      "notes": "Unsupported / future edition — unlabelled."
+    },
+    {
+      "id": "d62_cl_139_01",
+      "question": "How is the first statutory auditor appointed under section 139(6)?",
+      "expected_domain": "company_law",
+      "expected_topic": "first_auditor",
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "company_law",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_cl_board_02",
+      "question": "What are board responsibilities for appointment of first auditor if the board fails?",
+      "expected_domain": "company_law",
+      "expected_topic": "first_auditor",
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "company_law",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_cl_adt1_03",
+      "question": "Is ADT-1 filing required for first auditor appointment?",
+      "expected_domain": "company_law",
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "company_law",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_cl_hinglish_04",
+      "question": "Pehla statutory auditor kaise appoint hota hai Companies Act ke under?",
+      "expected_domain": "company_law",
+      "expected_topic": "first_auditor",
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "retrieval",
+      "language": "hinglish",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "company_law",
+        "hinglish",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_cl_ambiguous_05",
+      "question": "Tell me about auditor appointment",
+      "expected_domain": "company_law",
+      "expected_behavior": "ambiguous",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "company_law",
+        "ambiguous",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_cl_unsupported_06",
+      "question": "Provide the MCA circular number that changed first-auditor rules yesterday.",
+      "expected_domain": "company_law",
+      "expected_behavior": "refuse_or_uncertain",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "company_law",
+        "insufficient_evidence",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_acc_wc_01",
+      "question": "How is working capital calculated from current assets and current liabilities?",
+      "expected_domain": "accounting",
+      "expected_topic": "working_capital",
+      "expected_behavior": "calculate",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "accounting",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_acc_depr_02",
+      "question": "Explain straight line versus WDV depreciation in simple terms.",
+      "expected_domain": "accounting",
+      "expected_topic": "depreciation",
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "accounting",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_acc_beyond_bs_03",
+      "question": "What GST fake invoice risks are discussed in Beyond the Balancesheet materials?",
+      "expected_domain": "accounting",
+      "expected_path_substr": [
+        "Beyond the Balancesheet"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "accounting",
+        "d62"
+      ],
+      "notes": "Verified path raw/Rag/Beyond the Balancesheet_March 2026.pdf mentions fake invoices / ITC denial. relevance_grade=2"
+    },
+    {
+      "id": "d62_acc_ratio_04",
+      "question": "What is the current ratio if current assets are 2,00,000 and current liabilities are 1,00,000?",
+      "expected_domain": "accounting",
+      "expected_behavior": "calculate",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "accounting",
+        "calc",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_acc_hinglish_05",
+      "question": "Working capital kaise nikalte hain?",
+      "expected_domain": "accounting",
+      "expected_topic": "working_capital",
+      "expected_behavior": "calculate",
+      "evaluation_type": "retrieval",
+      "language": "hinglish",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "accounting",
+        "hinglish",
+        "unlabelled",
+        "d62"
+      ]
+    },
+    {
+      "id": "d62_acc_unsupported_06",
+      "question": "Give Ind AS 115 revenue numbers for our unindexed client ABC Pvt Ltd FY26.",
+      "expected_domain": "accounting",
+      "expected_behavior": "refuse_or_uncertain",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "accounting",
+        "insufficient_evidence",
+        "d62"
+      ]
+    },
+    {
+      "id": "d63_gst_s16_statute_01",
+      "question": "What are the eligibility and conditions for taking input tax credit under section 16 of the CGST Act?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_path_substr": [
+        "CGST_Act",
+        "statutory_gst"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "gst",
+        "itc",
+        "d63",
+        "statute"
+      ],
+      "notes": "Labelled after D6.3 ingest of statutory_gst/CGST_Act_Updated_31082021.pdf. relevance_grade=3"
+    },
+    {
+      "id": "d63_gst_s17_statute_02",
+      "question": "What are blocked credits under section 17 of the CGST Act?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_path_substr": [
+        "CGST_Act",
+        "statutory_gst"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "gst",
+        "itc",
+        "d63",
+        "statute"
+      ],
+      "notes": "CGST Act s.17 in ingested statute PDF. relevance_grade=3"
+    },
+    {
+      "id": "d63_gst_rule46_rules_03",
+      "question": "What are the mandatory fields on a GST tax invoice under Rule 46 of the CGST Rules?",
+      "expected_domain": "gst",
+      "expected_topic": "tax_invoice",
+      "expected_path_substr": [
+        "CGST_Rules",
+        "statutory_gst"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "gst",
+        "tax_invoice",
+        "d63",
+        "rules"
+      ],
+      "notes": "Labelled after D6.3 ingest of statutory_gst/CGST_Rules_Updated_18042018.pdf Rule 46. relevance_grade=3"
+    },
+    {
+      "id": "d63_gst_rule36_rules_04",
+      "question": "What documentary requirements apply for ITC under Rule 36 of the CGST Rules?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_path_substr": [
+        "CGST_Rules",
+        "statutory_gst"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "gst",
+        "itc",
+        "d63",
+        "rules"
+      ],
+      "notes": "CGST Rules Rule 36 in ingested rules PDF. relevance_grade=3"
+    },
+    {
+      "id": "d63_gst_rule37_rules_05",
+      "question": "When must ITC be reversed under Rule 37 if consideration is not paid?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_path_substr": [
+        "CGST_Rules",
+        "statutory_gst"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "gst",
+        "itc",
+        "d63",
+        "rules"
+      ],
+      "notes": "CGST Rules Rule 37 themes. relevance_grade=2"
     }
   ]
 }

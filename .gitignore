@@ -17,6 +17,9 @@ dist/
 # Local data must never enter git (lives on D:\data)
 knowledge/
 /data/
+# Uploaded client documents (Docker volume / local UPLOAD_ROOT)
+uploads/
+/uploads/
 *.sqlite
 # Keep versioned app registries under backend/data/
 !backend/data/
