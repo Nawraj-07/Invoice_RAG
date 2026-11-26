@@ -1,0 +1,15 @@
+{
+  "questions": 110,
+  "overall_counts": {
+    "PASS": 91,
+    "PARTIAL": 19
+  },
+  "firm_retrieval_n": 49,
+  "top1_relevance_rate": 0.7551020408163265,
+  "top3_relevance_rate": 0.7755102040816326,
+  "top5_relevance_rate": 0.7755102040816326,
+  "no_relevant_result_count": 11,
+  "grounded_incorrect_count": 3,
+  "avg_retrieval_latency_ms": 723.5,
+  "avg_answer_latency_ms": 4588.7
+}

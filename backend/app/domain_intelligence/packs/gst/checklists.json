@@ -1,0 +1,95 @@
+{
+  "checklists": [
+    {
+      "id": "itc_eligibility_review",
+      "name": "ITC eligibility review",
+      "description": "Practical verification themes for Input Tax Credit. Confirm current CGST Act/Rules text for the FY.",
+      "applicability_notes": "Does not determine eligibility by itself. GSTR-2B mismatch is a control signal, not automatic ineligibility.",
+      "source_references": [
+        {
+          "reference_type": "Section",
+          "identifier": "CGST Act s.16",
+          "title": "Eligibility and conditions for taking input tax credit",
+          "verification_status": "needs_review",
+          "notes": "Verify current text and s.16(4) time-limit framing for the FY asked."
+        },
+        {
+          "reference_type": "Rule",
+          "identifier": "CGST Rules r.36",
+          "title": "Documentary requirements for claiming ITC",
+          "verification_status": "needs_review",
+          "notes": "Documentary themes are Rule 36 — never label as Section 36."
+        },
+        {
+          "reference_type": "Rule",
+          "identifier": "CGST Rules r.37",
+          "title": "Reversal of ITC for non-payment of consideration",
+          "verification_status": "needs_review",
+          "notes": "180-day payment themes; facts and current rule text matter."
+        }
+      ],
+      "items": [
+        {"id": "itc_inv", "text": "Confirm possession of a valid tax invoice / debit note / prescribed document."},
+        {"id": "itc_receipt", "text": "Confirm receipt of goods or services (or as otherwise prescribed)."},
+        {"id": "itc_tax_paid", "text": "Confirm tax appears paid to Government per applicable framework (verify mechanism for FY)."},
+        {"id": "itc_return", "text": "Confirm return furnished as required for the claim period."},
+        {"id": "itc_time", "text": "Check s.16(4) time-limit themes for the FY/return period; state assumptions if FY unknown."},
+        {"id": "itc_rule36", "text": "Map documentary support to Rule 36 themes (not Section 36)."},
+        {"id": "itc_rule37", "text": "If consideration unpaid, review Rule 37 / 180-day reversal and re-availment themes."},
+        {"id": "itc_blocked", "text": "Screen s.17(5) blocked-credit themes at a high level (not exhaustive)."},
+        {"id": "itc_2b", "text": "Reconcile with GSTR-2A/2B as a control — do not treat every mismatch as automatic denial."},
+        {"id": "itc_no_bank_gn", "text": "Do not cite Guidance Note on Audit of Banks for ITC statutory claims."}
+      ]
+    },
+    {
+      "id": "gst_tax_invoice_verification",
+      "name": "GST tax invoice verification",
+      "description": "Rule 46–oriented invoice field review. Separate mandatory statutory themes from commercial extras.",
+      "applicability_notes": "Sample invoices and logos/T&Cs are not proof of mandatory fields.",
+      "source_references": [
+        {
+          "reference_type": "Rule",
+          "identifier": "CGST Rules r.46",
+          "title": "Tax invoice",
+          "verification_status": "needs_review",
+          "notes": "Confirm current mandatory particulars from official rule text."
+        }
+      ],
+      "items": [
+        {"id": "inv_supplier", "text": "Supplier name and GSTIN present where required."},
+        {"id": "inv_number_date", "text": "Invoice number and date present."},
+        {"id": "inv_recipient", "text": "Recipient details present where required."},
+        {"id": "inv_desc_hsn", "text": "Description / HSN as applicable for the supply."},
+        {"id": "inv_value_rate", "text": "Taxable value and rate(s) shown."},
+        {"id": "inv_tax_amounts", "text": "CGST/SGST/IGST amounts shown as applicable."},
+        {"id": "inv_pos", "text": "Place of supply shown where required."},
+        {"id": "inv_optional", "text": "Treat bank details, logos, signatures, T&Cs as commercial unless statute/rules require them."}
+      ]
+    },
+    {
+      "id": "gstr1_review",
+      "name": "GSTR-1 review",
+      "description": "High-level outward supply return review themes. Confirm current portal/rule requirements for the tax period.",
+      "applicability_notes": "Configuration checklist only — verify due dates and tables from current GSTN/CBIC guidance for the period.",
+      "items": [
+        {"id": "g1_period", "text": "Confirm tax period and filing frequency applicable to the registrant."},
+        {"id": "g1_b2b", "text": "Review B2B invoice reporting completeness vs books."},
+        {"id": "g1_b2c", "text": "Review B2C / summary reporting as applicable."},
+        {"id": "g1_credit_notes", "text": "Reconcile credit/debit notes reported."},
+        {"id": "g1_amend", "text": "Note amendment windows and prior-period corrections (verify current rules)."}
+      ]
+    },
+    {
+      "id": "gstr3b_review",
+      "name": "GSTR-3B review",
+      "description": "High-level summary return / payment review themes.",
+      "applicability_notes": "Do not invent liability figures; compare to books and GSTR-1 with documented assumptions.",
+      "items": [
+        {"id": "g3_liability", "text": "Compare outward tax liability themes to books / GSTR-1."},
+        {"id": "g3_itc", "text": "Review ITC claimed vs eligible ITC working papers."},
+        {"id": "g3_payment", "text": "Confirm tax payment / offset approach for the period (verify portal process)."},
+        {"id": "g3_interest", "text": "Flag interest/late fee themes only when facts support; verify computation basis."}
+      ]
+    }
+  ]
+}

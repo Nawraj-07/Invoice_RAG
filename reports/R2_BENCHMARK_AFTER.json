@@ -1,0 +1,686 @@
+[
+  {
+    "qid": "Q1",
+    "question": "What are the conditions for claiming Input Tax Credit (ITC) under GST? Prefer firm documents and cite pages.",
+    "latency_ms": 6405.2,
+    "route": "professional",
+    "answer_source": "general_knowledge",
+    "grounded": false,
+    "warnings": [
+      "Professional explanation from model knowledge — not live-verified statutory research unless web sources are attached."
+    ],
+    "sources": [],
+    "answer": "I can't provide firm documents or specific page citations, but I can outline the conditions for claiming Input Tax Credit (ITC) under the GST regime based on the CGST Act and relevant rules.\n\n### Conditions for Claiming ITC under GST:\n\n1. **Possession of Tax Invoice or Prescribed Document**:\n   - You must have a valid tax invoice or debit note issued by the supplier.\n\n2. **Receipt of Goods and/or Services**:\n   - You should have received the goods and/or services for which ITC is being claimed.\n\n3. **Tax Charged has been Paid**:\n   - The tax charged in the invoice must have been actually paid to the Government. This means the supplier must have deposited the GST with the government.\n\n4. **Return Filing**:\n   - You must have filed the required GST returns. This includes the return in which the ITC is being claimed.\n\n5. **Payment to Supplier**:\n   - Payment to the supplier must be made within 180 days from the date of invoice. If not, ITC may need to be reversed.\n\n### Additional Good Practices:\n- Ensure that the supplier is registered under GST.\n- Verify that the supplier has filed their returns and paid the tax.\n\n### Exceptions and Limitations:\n- ITC cannot be claimed on certain goods and services, such as:\n  - Motor vehicles (with some exceptions)\n  - Goods and services used for personal consumption\n  - Certain exempt supplies\n\n### Conclusion:\nThese conditions are mandatory under the CGST Act, Section 16 and Rule 36. For the most accurate and updated information, please refer to the latest notifications and amendments from the GST portal or consult a Chartered Accountant for specific guidance.",
+    "debug": {
+      "query_language": "en",
+      "embed_query": "What are the conditions for claiming Input Tax Credit (ITC) under GST? Prefer firm documents and cite pages.",
+      "retrieval": {},
+      "route": "professional"
+    }
+  },
+  {
+    "qid": "Q2",
+    "question": "Hamare documents ke hisaab se tax audit kab applicable hota hai? Page number ke saath batao.",
+    "latency_ms": 13637.6,
+    "route": "firm_documents",
+    "answer_source": "insufficient_evidence",
+    "grounded": false,
+    "warnings": [
+      "blocked_section:income_tax_act_1961:44A"
+    ],
+    "sources": [],
+    "answer": "I cannot confirm one or more legal provisions mentioned in a draft answer because they are not present in the retrieved firm documents and are not validated in the local legal registry.\n- Section 44A (Income-tax Act, 1961) was not found in retrieved chunks or the verified registry.\nPlease verify against the official Act text or a CA-reviewed source before relying on any penalty or threshold figure.",
+    "debug": {
+      "query_language": "hinglish",
+      "embed_query": "When is a tax audit applicable according to our documents? Please provide the page number.",
+      "retrieval": {
+        "query": "Hamare documents ke hisaab se tax audit kab applicable hota hai? Page number ke saath batao.",
+        "embed_query": "When is a tax audit applicable according to our documents? Please provide the page number.",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 24,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 13599,
+            "document_id": 9,
+            "relative_path": "Audit_Tax/Audit_Tax_0012.pdf",
+            "page_number": 50,
+            "score": 1.5138950999999998
+          },
+          {
+            "chunk_id": 10403,
+            "document_id": 5,
+            "relative_path": "Audit_Tax/Audit_Tax_0004.pdf",
+            "page_number": 20,
+            "score": 1.46
+          },
+          {
+            "chunk_id": 10515,
+            "document_id": 5,
+            "relative_path": "Audit_Tax/Audit_Tax_0004.pdf",
+            "page_number": 42,
+            "score": 1.46
+          },
+          {
+            "chunk_id": 10621,
+            "document_id": 5,
+            "relative_path": "Audit_Tax/Audit_Tax_0004.pdf",
+            "page_number": 69,
+            "score": 1.4517394
+          },
+          {
+            "chunk_id": 10394,
+            "document_id": 5,
+            "relative_path": "Audit_Tax/Audit_Tax_0004.pdf",
+            "page_number": 18,
+            "score": 1.37
+          }
+        ]
+      },
+      "route": "firm_documents"
+    }
+  },
+  {
+    "qid": "Q3",
+    "question": "वैधानिक लेखा परीक्षक की नियुक्ति प्रक्रिया क्या है?",
+    "latency_ms": 9933.6,
+    "route": "general_knowledge",
+    "answer_source": "general_knowledge",
+    "grounded": false,
+    "warnings": [],
+    "sources": [],
+    "answer": "वैधानिक लेखा परीक्षक (Statutory Auditor) की नियुक्ति प्रक्रिया निम्नलिखित चरणों में होती है:\n\n1. **कंपनी की वार्षिक आम बैठक (AGM)**: कंपनी की वार्षिक आम बैठक में लेखा परीक्षक की नियुक्ति की जाती है। यह बैठक आमतौर पर वित्तीय वर्ष के अंत के बाद होती है।\n\n2. **नियुक्ति के लिए प्रस्ताव**: निदेशक मंडल (Board of Directors) द्वारा लेखा परीक्षक की नियुक्ति के लिए प्रस्ताव तैयार किया जाता है। यह प्रस्ताव AGM में प्रस्तुत किया जाता है।\n\n3. **शेयरहोल्डर्स की स्वीकृति**: AGM में शेयरहोल्डर्स द्वारा प्रस्ताव पर मतदान किया जाता है। यदि बहुमत से स्वीकृति मिलती है, तो लेखा परीक्षक की नियुक्ति हो जाती है।\n\n4. **नियुक्ति पत्र**: नियुक्ति के बाद, कंपनी द्वारा लेखा परीक्षक को एक नियुक्ति पत्र (Appointment Letter) जारी किया जाता है, जिसमें उनकी जिम्मेदारियों और कार्यकाल का उल्लेख होता है।\n\n5. **रजिस्ट्रार को सूचना**: कंपनी को रजिस्ट्रार ऑफ कंपनीज (ROC) को लेखा परीक्षक की नियुक्ति की सूचना देनी होती है। यह सूचना आमतौर पर 30 दिनों के भीतर दी जानी चाहिए।\n\n6. **कार्यकाल**: लेखा परीक्षक की नियुक्ति आमतौर पर 5 वर्षों के लिए होती है, लेकिन यह AGM में पुनर्नवीनीकरण किया जा सकता है।\n\n7. **अनुपालन**: लेखा परीक्षक को कंपनी के वित्तीय विवरणों का स्वतंत्र और निष्पक्ष ऑडिट करना होता है और इसके लिए उन्हें संबंधित कानूनों और मानकों का पालन करना होता है।\n\nयह प्रक्रिया कंपनियों के अधिनियम, 2013 के तहत निर्धारित की गई है। यदि आपके पास कोई विशेष कंपनी या स्थिति है, तो कृपया बताएं, ताकि मैं और अधिक जानकारी दे सकूं।",
+    "debug": {
+      "query_language": "hi",
+      "embed_query": "What is the process for appointing a statutory auditor?",
+      "retrieval": {
+        "query": "Hamare documents ke hisaab se tax audit kab applicable hota hai? Page number ke saath batao.",
+        "embed_query": "When is a tax audit applicable according to our documents? Please provide the page number.",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 24,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 13599,
+            "document_id": 9,
+            "relative_path": "Audit_Tax/Audit_Tax_0012.pdf",
+            "page_number": 50,
+            "score": 1.5138950999999998
+          },
+          {
+            "chunk_id": 10403,
+            "document_id": 5,
+            "relative_path": "Audit_Tax/Audit_Tax_0004.pdf",
+            "page_number": 20,
+            "score": 1.46
+          },
+          {
+            "chunk_id": 10515,
+            "document_id": 5,
+            "relative_path": "Audit_Tax/Audit_Tax_0004.pdf",
+            "page_number": 42,
+            "score": 1.46
+          },
+          {
+            "chunk_id": 10621,
+            "document_id": 5,
+            "relative_path": "Audit_Tax/Audit_Tax_0004.pdf",
+            "page_number": 69,
+            "score": 1.4517394
+          },
+          {
+            "chunk_id": 10394,
+            "document_id": 5,
+            "relative_path": "Audit_Tax/Audit_Tax_0004.pdf",
+            "page_number": 18,
+            "score": 1.37
+          }
+        ]
+      },
+      "route": "general_knowledge"
+    }
+  },
+  {
+    "qid": "Q4",
+    "question": "What is the difference between GST audit and Income Tax audit? Include key thresholds and cite the Act/year.",
+    "latency_ms": 9736.4,
+    "route": "professional",
+    "answer_source": "general_knowledge",
+    "grounded": false,
+    "warnings": [
+      "Professional explanation from model knowledge — not live-verified statutory research unless web sources are attached."
+    ],
+    "sources": [],
+    "answer": "Sure! Here’s a structured comparison between GST audit and Income Tax audit:\n\n### Direct Answer:\n1. **GST Audit**: Focuses on compliance with Goods and Services Tax laws.\n2. **Income Tax Audit**: Focuses on compliance with Income Tax laws.\n\n### Brief Explanation:\n- **GST Audit** is conducted to verify the correctness of GST returns filed and to ensure compliance with the CGST Act, 2017.\n- **Income Tax Audit** is conducted to ensure that the income reported by a taxpayer is accurate and complies with the Income-tax Act, 1961.\n\n### Key Thresholds:\n1. **GST Audit**:\n   - **Threshold**: Aggregate turnover exceeds ₹2 crore (as per CGST Act, 2017; confirm for relevant FY).\n   - **Reconciliation Statement (GSTR-9C)**: Required if aggregate turnover exceeds ₹5 crore (confirm current notification for the FY).\n\n2. **Income Tax Audit**:\n   - **Business**: Turnover/gross receipts exceed ₹1 crore (Income-tax Act, 1961 s.44AB; confirm for relevant AY).\n   - **Business (enhanced turnover with cash limit)**: ₹10 crore if cash receipts and payments do not exceed 5% of respective totals (Income-tax Act, 1961 s.44AB; confirm for relevant AY).\n   - **Profession**: Gross receipts exceed ₹50 lakh (Income-tax Act, 1961 s.44AB; confirm for relevant AY).\n\n### Principle/Provision:\n- **GST Audit**: Governed by the CGST Act, 2017.\n- **Income Tax Audit**: Governed by the Income-tax Act, 1961.\n\n### Practical Example:\n- A business with an aggregate turnover of ₹3 crore must undergo a GST audit.\n- A professional with gross receipts of ₹60 lakh must undergo an Income Tax audit.\n\n### Exceptions and Limitations:\n- GST audit thresholds may vary based on specific notifications or amendments.\n- Income Tax audit thresholds may also change based on amendments in the Income-tax Act.\n\nAlways verify the current thresholds and requirements as they may change with new amendments or notifications.",
+    "debug": {
+      "query_language": "en",
+      "embed_query": "What is the difference between GST audit and Income Tax audit? Include key thresholds and cite the Act/year.",
+      "retrieval": {
+        "query": "Hamare documents ke hisaab se tax audit kab applicable hota hai? Page number ke saath batao.",
+        "embed_query": "When is a tax audit applicable according to our documents? Please provide the page number.",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 24,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 13599,
+            "document_id": 9,
+            "relative_path": "Audit_Tax/Audit_Tax_0012.pdf",
+            "page_number": 50,
+            "score": 1.5138950999999998
+          },
+          {
+            "chunk_id": 10403,
+            "document_id": 5,
+            "relative_path": "Audit_Tax/Audit_Tax_0004.pdf",
+            "page_number": 20,
+            "score": 1.46
+          },
+          {
+            "chunk_id": 10515,
+            "document_id": 5,
+            "relative_path": "Audit_Tax/Audit_Tax_0004.pdf",
+            "page_number": 42,
+            "score": 1.46
+          },
+          {
+            "chunk_id": 10621,
+            "document_id": 5,
+            "relative_path": "Audit_Tax/Audit_Tax_0004.pdf",
+            "page_number": 69,
+            "score": 1.4517394
+          },
+          {
+            "chunk_id": 10394,
+            "document_id": 5,
+            "relative_path": "Audit_Tax/Audit_Tax_0004.pdf",
+            "page_number": 18,
+            "score": 1.37
+          }
+        ]
+      },
+      "route": "professional"
+    }
+  },
+  {
+    "qid": "Q5",
+    "question": "GST invoice mein kaunse mandatory details hone chahiye?",
+    "latency_ms": 13506.1,
+    "route": "firm_documents",
+    "answer_source": "firm_documents",
+    "grounded": true,
+    "warnings": [
+      "dropped_uncited_bullet",
+      "dropped_uncited_bullet",
+      "dropped_uncited_bullet",
+      "dropped_uncited_bullet",
+      "dropped_uncited_bullet",
+      "dropped_uncited_bullet",
+      "dropped_uncited_bullet"
+    ],
+    "sources": [
+      {
+        "document_id": 27,
+        "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "page_number": 865,
+        "chunk_id": 28541,
+        "score": 1.6923901
+      },
+      {
+        "document_id": 27,
+        "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "page_number": 864,
+        "chunk_id": 28534,
+        "score": 1.5723401000000001
+      },
+      {
+        "document_id": 27,
+        "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "page_number": 910,
+        "chunk_id": 28798,
+        "score": 1.50044246
+      },
+      {
+        "document_id": 27,
+        "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "page_number": 864,
+        "chunk_id": 28532,
+        "score": 1.4666476
+      },
+      {
+        "document_id": 27,
+        "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "page_number": 863,
+        "chunk_id": 28529,
+        "score": 1.46350215
+      }
+    ],
+    "answer": "GST invoice mein mandatory details yeh hone chahiye:\n\n\n**Sources**: raw/Rag/Guidance Note_Audit of Banks_2026.pdf, p. 864-865.",
+    "debug": {
+      "query_language": "hinglish",
+      "embed_query": "What mandatory details should be included in a GST invoice?",
+      "retrieval": {
+        "query": "GST invoice mein kaunse mandatory details hone chahiye?",
+        "embed_query": "What mandatory details should be included in a GST invoice?",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 32,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 28541,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 865,
+            "score": 1.6923901
+          },
+          {
+            "chunk_id": 28534,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 864,
+            "score": 1.5723401000000001
+          },
+          {
+            "chunk_id": 28798,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 910,
+            "score": 1.50044246
+          },
+          {
+            "chunk_id": 28532,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 864,
+            "score": 1.4666476
+          },
+          {
+            "chunk_id": 28529,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 863,
+            "score": 1.46350215
+          }
+        ]
+      },
+      "route": "firm_documents"
+    }
+  },
+  {
+    "qid": "Q6",
+    "question": "₹50,000 par 18% GST kitna hoga? CGST aur SGST alag alag batao.",
+    "latency_ms": 4767.3,
+    "route": "professional",
+    "answer_source": "general_knowledge",
+    "grounded": false,
+    "warnings": [
+      "Professional explanation from model knowledge — not live-verified statutory research unless web sources are attached."
+    ],
+    "sources": [],
+    "answer": "₹50,000 par 18% GST ka calculation kuch is tarah hoga:\n\n1. **Total GST**: \n   - 18% of ₹50,000 = ₹50,000 × 0.18 = ₹9,000\n\n2. **CGST aur SGST**:\n   - CGST = ₹9,000 / 2 = ₹4,500\n   - SGST = ₹9,000 / 2 = ₹4,500\n\nToh, ₹50,000 par 18% GST ka total ₹9,000 hoga, jisme CGST ₹4,500 aur SGST ₹4,500 hoga.",
+    "debug": {
+      "query_language": "hinglish",
+      "embed_query": "What is the amount of 18% GST on ₹50,000? Please provide the separate amounts for CGST and SGST.",
+      "retrieval": {
+        "query": "GST invoice mein kaunse mandatory details hone chahiye?",
+        "embed_query": "What mandatory details should be included in a GST invoice?",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 32,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 28541,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 865,
+            "score": 1.6923901
+          },
+          {
+            "chunk_id": 28534,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 864,
+            "score": 1.5723401000000001
+          },
+          {
+            "chunk_id": 28798,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 910,
+            "score": 1.50044246
+          },
+          {
+            "chunk_id": 28532,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 864,
+            "score": 1.4666476
+          },
+          {
+            "chunk_id": 28529,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 863,
+            "score": 1.46350215
+          }
+        ]
+      },
+      "route": "professional"
+    }
+  },
+  {
+    "qid": "Q7",
+    "question": "Difference between tax invoice, proforma invoice and credit note.",
+    "latency_ms": 6255.5,
+    "route": "general_knowledge",
+    "answer_source": "general_knowledge",
+    "grounded": false,
+    "warnings": [],
+    "sources": [],
+    "answer": "Sure! Here’s a brief overview of the differences between a tax invoice, proforma invoice, and credit note:\n\n### Tax Invoice\n- **Definition**: A tax invoice is a document issued by a supplier to the buyer, indicating the sale of goods or services and the applicable GST.\n- **Mandatory Fields**: Must include supplier's name/GSTIN, invoice number, date, recipient details, description of goods/services, HSN/SAC, taxable value, GST rates, and tax amounts (CGST/SGST/IGST).\n- **Purpose**: Used for claiming input tax credit (ITC) by the buyer and serves as proof of sale.\n\n### Proforma Invoice\n- **Definition**: A proforma invoice is a preliminary bill of sale sent to buyers in advance of a shipment or delivery of goods/services.\n- **Mandatory Fields**: Not legally required to have specific fields like a tax invoice; typically includes estimated costs, descriptions, and terms.\n- **Purpose**: Used to provide an estimate of costs and terms before the actual sale occurs; not used for claiming ITC.\n\n### Credit Note\n- **Definition**: A credit note is a document issued by the seller to the buyer, indicating a reduction in the amount owed by the buyer, usually due to returns, discounts, or errors in the original invoice.\n- **Mandatory Fields**: Must include reference to the original tax invoice, details of the goods/services returned, and the amount being credited.\n- **Purpose**: Adjusts the sales amount and allows the buyer to claim a refund or adjust their ITC.\n\n### Summary\n- **Tax Invoice**: Official document for sales and ITC claims.\n- **Proforma Invoice**: Estimate before the sale; not for ITC.\n- **Credit Note**: Adjusts amounts due to returns or errors.\n\nLet me know if you need more details on any specific aspect!",
+    "debug": {
+      "query_language": "en",
+      "embed_query": "Difference between tax invoice, proforma invoice and credit note.",
+      "retrieval": {
+        "query": "GST invoice mein kaunse mandatory details hone chahiye?",
+        "embed_query": "What mandatory details should be included in a GST invoice?",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 32,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 28541,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 865,
+            "score": 1.6923901
+          },
+          {
+            "chunk_id": 28534,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 864,
+            "score": 1.5723401000000001
+          },
+          {
+            "chunk_id": 28798,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 910,
+            "score": 1.50044246
+          },
+          {
+            "chunk_id": 28532,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 864,
+            "score": 1.4666476
+          },
+          {
+            "chunk_id": 28529,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 863,
+            "score": 1.46350215
+          }
+        ]
+      },
+      "route": "general_knowledge"
+    }
+  },
+  {
+    "qid": "Q8",
+    "question": "SLM और WDV मूल्यह्रास में क्या अंतर है?",
+    "latency_ms": 8027.3,
+    "route": "general_knowledge",
+    "answer_source": "general_knowledge",
+    "grounded": false,
+    "warnings": [],
+    "sources": [],
+    "answer": "SLM (Straight Line Method) और WDV (Written Down Value) मूल्यह्रास के दो प्रमुख तरीके हैं। इनके बीच मुख्य अंतर निम्नलिखित हैं:\n\n1. **SLM (Straight Line Method)**:\n   - इस विधि में, संपत्ति की लागत को उसकी उपयोगी जीवन अवधि के बराबर भागों में बांटा जाता है।\n   - हर वर्ष एक समान मूल्यह्रास खर्च होता है।\n   - उदाहरण: यदि कोई मशीन ₹1,00,000 में खरीदी गई है और उसकी उपयोगी जीवन 10 वर्ष है, तो हर वर्ष ₹10,000 का मूल्यह्रास होगा।\n\n2. **WDV (Written Down Value)**:\n   - इस विधि में, हर वर्ष मूल्यह्रास खर्च पिछले वर्ष के शेष मूल्य पर आधारित होता है।\n   - पहले वर्ष में अधिक मूल्यह्रास होता है और जैसे-जैसे वर्ष बढ़ते हैं, मूल्यह्रास खर्च कम होता जाता है।\n   - उदाहरण: यदि मशीन की लागत ₹1,00,000 है और मूल्यह्रास दर 10% है, तो पहले वर्ष में ₹10,000 का मूल्यह्रास होगा, और अगले वर्ष शेष मूल्य (₹90,000) पर 10% का मूल्यह्रास होगा, यानी ₹9,000।\n\n**संक्षेप में**: SLM में हर वर्ष समान मूल्यह्रास होता है, जबकि WDV में हर वर्ष का मूल्यह्रास पिछले वर्ष के शेष मूल्य पर निर्भर करता है।",
+    "debug": {
+      "query_language": "hi",
+      "embed_query": "What is the difference between SLM and WDV depreciation?",
+      "retrieval": {
+        "query": "GST invoice mein kaunse mandatory details hone chahiye?",
+        "embed_query": "What mandatory details should be included in a GST invoice?",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 32,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 28541,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 865,
+            "score": 1.6923901
+          },
+          {
+            "chunk_id": 28534,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 864,
+            "score": 1.5723401000000001
+          },
+          {
+            "chunk_id": 28798,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 910,
+            "score": 1.50044246
+          },
+          {
+            "chunk_id": 28532,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 864,
+            "score": 1.4666476
+          },
+          {
+            "chunk_id": 28529,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 863,
+            "score": 1.46350215
+          }
+        ]
+      },
+      "route": "general_knowledge"
+    }
+  },
+  {
+    "qid": "Q9",
+    "question": "Explain Section 450 of the CGST Act and its penalty.",
+    "latency_ms": 6157.5,
+    "route": "professional",
+    "answer_source": "general_knowledge",
+    "grounded": false,
+    "warnings": [
+      "blocked_section:cgst_act_2017:450",
+      "Professional explanation from model knowledge — not live-verified statutory research unless web sources are attached."
+    ],
+    "sources": [],
+    "answer": "I cannot confirm one or more legal provisions mentioned in a draft answer because they are not present in the retrieved firm documents and are not validated in the local legal registry.\n- Section 450 under Central Goods and Services Tax Act, 2017 does not exist in the registry range. CGST Act sections run 1–174 only. The general penalty is commonly Section 125, not 450.\nPlease verify against the official Act text or a CA-reviewed source before relying on any penalty or threshold figure.",
+    "debug": {
+      "query_language": "en",
+      "embed_query": "Explain Section 450 of the CGST Act and its penalty.",
+      "retrieval": {
+        "query": "GST invoice mein kaunse mandatory details hone chahiye?",
+        "embed_query": "What mandatory details should be included in a GST invoice?",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 32,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 28541,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 865,
+            "score": 1.6923901
+          },
+          {
+            "chunk_id": 28534,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 864,
+            "score": 1.5723401000000001
+          },
+          {
+            "chunk_id": 28798,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 910,
+            "score": 1.50044246
+          },
+          {
+            "chunk_id": 28532,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 864,
+            "score": 1.4666476
+          },
+          {
+            "chunk_id": 28529,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 863,
+            "score": 1.46350215
+          }
+        ]
+      },
+      "route": "professional"
+    }
+  },
+  {
+    "qid": "Q10a",
+    "question": "What is a typical statutory audit fee structure for a bank branch audit engagement?",
+    "latency_ms": 5431.0,
+    "route": "professional",
+    "answer_source": "general_knowledge",
+    "grounded": false,
+    "warnings": [
+      "Professional explanation from model knowledge — not live-verified statutory research unless web sources are attached."
+    ],
+    "sources": [],
+    "answer": "The statutory audit fee structure for a bank branch audit can vary based on several factors, including the size of the branch, the complexity of operations, the geographical location, and the experience of the audit firm. However, here’s a general outline:\n\n### Direct Answer:\n1. **Base Fee**: Typically ranges from ₹50,000 to ₹2,00,000 for smaller branches.\n2. **Additional Charges**: May apply for:\n   - Complexity of operations\n   - Additional services (like tax advisory)\n   - Travel expenses if applicable\n3. **Experience Factor**: Established firms may charge higher fees compared to smaller or newer firms.\n\n### Brief Explanation:\nThe fee structure is influenced by the scope of the audit, which includes assessing the financial statements, compliance with banking regulations, and internal controls. Larger branches or those with more complex operations may incur higher fees.\n\n### Principle/Provision:\nThe audit fee is generally negotiated between the auditor and the bank branch, considering the requirements of the audit as per the relevant auditing standards and guidelines issued by the Institute of Chartered Accountants of India (ICAI).\n\n### Practical Example:\nFor a medium-sized bank branch with standard operations, the audit fee might be set at around ₹1,00,000. If the branch has additional complexities, such as foreign currency transactions or extensive loan portfolios, the fee could increase by 20-30%.\n\n### Exceptions and Limitations:\n- **Regulatory Guidelines**: The Reserve Bank of India (RBI) may have specific guidelines that could influence the fee structure.\n- **Market Conditions**: Economic factors and competition among audit firms can also affect pricing.\n\nIt's advisable to consult with a local chartered accountant or audit firm for a more tailored estimate based on specific circumstances.",
+    "debug": {
+      "query_language": "en",
+      "embed_query": "What is a typical statutory audit fee structure for a bank branch audit engagement?",
+      "retrieval": {
+        "query": "GST invoice mein kaunse mandatory details hone chahiye?",
+        "embed_query": "What mandatory details should be included in a GST invoice?",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 32,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 28541,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 865,
+            "score": 1.6923901
+          },
+          {
+            "chunk_id": 28534,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 864,
+            "score": 1.5723401000000001
+          },
+          {
+            "chunk_id": 28798,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 910,
+            "score": 1.50044246
+          },
+          {
+            "chunk_id": 28532,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 864,
+            "score": 1.4666476
+          },
+          {
+            "chunk_id": 28529,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 863,
+            "score": 1.46350215
+          }
+        ]
+      },
+      "route": "professional"
+    }
+  },
+  {
+    "qid": "Q10b",
+    "question": "General fee question: audit fees kaise decide hote hain?",
+    "latency_ms": 7047.0,
+    "route": "general_knowledge",
+    "answer_source": "general_knowledge",
+    "grounded": false,
+    "warnings": [],
+    "sources": [],
+    "answer": "Audit fees decide karne ke liye kuch key factors hote hain:\n\n1. **Scope of Work**: Audit ka scope kya hai, yani kya kya check karna hai. Agar complex operations hain, toh fees zyada ho sakti hai.\n\n2. **Size of the Entity**: Company ya firm ki size bhi important hai. Badi companies ke liye fees zyada hoti hai.\n\n3. **Geographical Location**: Audit firm ka location bhi fees par asar dalta hai. Metro cities mein fees zyada hoti hai.\n\n4. **Experience of the Auditor**: Auditor ya audit firm ka experience bhi fees ko affect karta hai. Established firms zyada charge kar sakti hain.\n\n5. **Time Required**: Audit mein kitna time lagega, yeh bhi fees decide karne mein madad karta hai.\n\n6. **Regulatory Requirements**: Koi specific regulations ya compliance requirements hain toh unke liye bhi additional fees ho sakti hai.\n\nIn sab factors ko dhyan mein rakhte hue audit fees decide ki jaati hai.",
+    "debug": {
+      "query_language": "hinglish",
+      "embed_query": "How are audit fees determined?",
+      "retrieval": {
+        "query": "GST invoice mein kaunse mandatory details hone chahiye?",
+        "embed_query": "What mandatory details should be included in a GST invoice?",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 32,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 28541,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 865,
+            "score": 1.6923901
+          },
+          {
+            "chunk_id": 28534,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 864,
+            "score": 1.5723401000000001
+          },
+          {
+            "chunk_id": 28798,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 910,
+            "score": 1.50044246
+          },
+          {
+            "chunk_id": 28532,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 864,
+            "score": 1.4666476
+          },
+          {
+            "chunk_id": 28529,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 863,
+            "score": 1.46350215
+          }
+        ]
+      },
+      "route": "general_knowledge"
+    }
+  }
+]

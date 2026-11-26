@@ -15,6 +15,22 @@ export type WebSource = {
 
 export type HistoryTurn = { role: "user" | "assistant"; content: string };
 
+export type DomainContext = {
+  domain_id?: string | null;
+  domain_name?: string | null;
+  topic_id?: string | null;
+  topic_name?: string | null;
+  confidence?: number;
+  resolution_status?: string;
+  resolution_reason?: string;
+  matched_aliases?: string[];
+  matched_keywords?: string[];
+  matched_references?: string[];
+  applied_retrieval_hints?: Record<string, unknown>;
+  checklist_ids?: string[];
+  calculation_handler_id?: string | null;
+};
+
 export type ChatResponse = {
   mode: string;
   question: string;
@@ -43,6 +59,8 @@ export type ChatResponse = {
     page_number?: number;
     preview?: string;
   }>;
+  /** Optional D4 domain intelligence metadata (backward compatible). */
+  domain_context?: DomainContext | null;
 };
 
 export type ChatMessage = {

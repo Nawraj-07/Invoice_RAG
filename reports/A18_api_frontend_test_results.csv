@@ -1,0 +1,15 @@
+﻿test_name,ok,status,latency_ms,notes,error
+GET /health,True,200,8,"{""status"": ""ok"", ""service"": ""CA_AGENT"", ""data_root_exists"": true}",
+GET /docs,True,200,29,content_prefix=b'\n    <!DOCTYPE html>\n    <html>\n    <hea',
+POST /chat empty question,False,400,46,expect 422 validation,HTTP 400
+POST /chat limit=0,False,422,16,expect 422,HTTP 422
+POST /chat limit=99,False,422,27,expect 422 le=10,HTTP 422
+POST /chat dry_run=true,True,200,1079,hit_count=3 mode=dry_run,
+POST /chat dry_run=false,True,200,4036,mode=write grounded=True answer_type=firm_documents has_answer=True,
+frontend VITE_API_URL configured,True,,,VITE_API_URL=http://127.0.0.1:8001,
+frontend apiConfig requires VITE_API_URL,True,,,apiConfig throws if unset; documents Docker :8000 vs local :8001,
+frontend App renders answer/sources/errors,True,,,static inspection of App.tsx,
+frontend no hardcoded API host in App.tsx,True,,,uses API_URL from apiConfig,
+pytest test_answer.py (incl OpenAI failure mock),True,0,,"........                                                                 [100%]
+8 passed in 1.23s",
+live Qdrant/Postgres failure injection,,,,SKIPPED — would disrupt live infra; covered partially by unit mocks only,not_executed

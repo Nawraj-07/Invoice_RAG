@@ -1,0 +1,218 @@
+[
+  {
+    "case_id": "d2_au_eval_banking_05",
+    "category": "resolver",
+    "errors": [
+      "topic expected=banking_audit got=brs"
+    ],
+    "details": {
+      "predicted_domain": "audit",
+      "predicted_topic": "brs",
+      "predicted_status": "resolved"
+    }
+  },
+  {
+    "case_id": "d2_au_eval_banking_hinglish_06",
+    "category": "resolver",
+    "errors": [
+      "topic expected=banking_audit got=suspense_accounts"
+    ],
+    "details": {
+      "predicted_domain": "audit",
+      "predicted_topic": "suspense_accounts",
+      "predicted_status": "resolved"
+    }
+  },
+  {
+    "case_id": "d2_cl_eval_first_auditor_hi_02",
+    "category": "resolver",
+    "errors": [
+      "domain expected=company_law got=None",
+      "topic expected=first_auditor got=None"
+    ],
+    "details": {
+      "predicted_domain": null,
+      "predicted_topic": null,
+      "predicted_status": "unknown"
+    }
+  },
+  {
+    "case_id": "d2_cl_eval_fs_07",
+    "category": "resolver",
+    "errors": [
+      "domain expected=company_law got=accounting",
+      "topic expected=financial_statements_cl got=financial_statements_ac"
+    ],
+    "details": {
+      "predicted_domain": "accounting",
+      "predicted_topic": "financial_statements_ac",
+      "predicted_status": "resolved"
+    }
+  },
+  {
+    "case_id": "d2_gst_eval_gstr9c_12",
+    "category": "resolver",
+    "errors": [
+      "topic expected=gstr9c got=None"
+    ],
+    "details": {
+      "predicted_domain": "gst",
+      "predicted_topic": null,
+      "predicted_status": "domain_only"
+    }
+  },
+  {
+    "case_id": "d2_gst_eval_ambiguous_15",
+    "category": "resolver",
+    "errors": [
+      "domain expected=gst got=None",
+      "topic expected=gstr1 got=None"
+    ],
+    "details": {
+      "predicted_domain": null,
+      "predicted_topic": null,
+      "predicted_status": "unknown"
+    }
+  },
+  {
+    "case_id": "d2_gst_eval_cross_16",
+    "category": "resolver",
+    "errors": [
+      "topic expected=itc got=tax_invoice"
+    ],
+    "details": {
+      "predicted_domain": "gst",
+      "predicted_topic": "tax_invoice",
+      "predicted_status": "resolved"
+    }
+  },
+  {
+    "case_id": "d2_gst_eval_negative_17",
+    "category": "resolver",
+    "errors": [
+      "domain expected=gst got=None",
+      "topic expected=gstr3b got=None"
+    ],
+    "details": {
+      "predicted_domain": null,
+      "predicted_topic": null,
+      "predicted_status": "unknown"
+    }
+  },
+  {
+    "case_id": "d2_it_eval_44ada_04",
+    "category": "resolver",
+    "errors": [
+      "topic expected=s44ada got=None"
+    ],
+    "details": {
+      "predicted_domain": "income_tax",
+      "predicted_topic": null,
+      "predicted_status": "domain_only"
+    }
+  },
+  {
+    "case_id": "d5_gst_06",
+    "category": "resolver",
+    "errors": [
+      "domain expected=gst got=None",
+      "topic expected=gstr3b got=None"
+    ],
+    "details": {
+      "predicted_domain": null,
+      "predicted_topic": null,
+      "predicted_status": "unknown"
+    }
+  },
+  {
+    "case_id": "d5_gst_07",
+    "category": "resolver",
+    "errors": [
+      "domain expected=gst got=None",
+      "topic expected=e_invoicing got=None"
+    ],
+    "details": {
+      "predicted_domain": null,
+      "predicted_topic": null,
+      "predicted_status": "unknown"
+    }
+  },
+  {
+    "case_id": "d5_gst_09",
+    "category": "resolver",
+    "errors": [
+      "topic expected=gstr9 got=None"
+    ],
+    "details": {
+      "predicted_domain": "gst",
+      "predicted_topic": null,
+      "predicted_status": "domain_only"
+    }
+  },
+  {
+    "case_id": "d5_it_11",
+    "category": "resolver",
+    "errors": [],
+    "details": {
+      "predicted_domain": "income_tax",
+      "predicted_topic": "tds",
+      "predicted_status": "resolved"
+    }
+  },
+  {
+    "case_id": "d5_cl_07",
+    "category": "resolver",
+    "errors": [
+      "topic expected=s139_6 got=first_auditor"
+    ],
+    "details": {
+      "predicted_domain": "company_law",
+      "predicted_topic": "first_auditor",
+      "predicted_status": "resolved"
+    }
+  },
+  {
+    "case_id": "d5_cl_08",
+    "category": "resolver",
+    "errors": [
+      "domain expected=company_law got=None",
+      "topic expected=financial_statements_cl got=None"
+    ],
+    "details": {
+      "predicted_domain": null,
+      "predicted_topic": null,
+      "predicted_status": "unknown"
+    }
+  },
+  {
+    "case_id": "d5_cl_09",
+    "category": "resolver",
+    "errors": [],
+    "details": {
+      "predicted_domain": null,
+      "predicted_topic": null,
+      "predicted_status": "unknown"
+    }
+  },
+  {
+    "case_id": "d5_ac_02",
+    "category": "calculation",
+    "errors": [
+      "try_calculate returned None"
+    ],
+    "details": {}
+  },
+  {
+    "case_id": "d5_ac_08",
+    "category": "resolver",
+    "errors": [
+      "domain expected=accounting got=audit",
+      "topic expected=pnl_concepts got=expense_discrepancy"
+    ],
+    "details": {
+      "predicted_domain": "audit",
+      "predicted_topic": "expense_discrepancy",
+      "predicted_status": "resolved"
+    }
+  }
+]

@@ -1,0 +1,405 @@
+"""Answer generation for firm, general, web, and hybrid chat routes."""
+
+from __future__ import annotations
+
+from openai import (
+    APIConnectionError,
+    APIError,
+    APITimeoutError,
+    AuthenticationError,
+    OpenAI,
+    RateLimitError,
+)
+
+from app.core.config import settings
+
+_INSUFFICIENT_FIRM_MARKERS = (
+    "do not know from the indexed firm documents",
+    "don't know from the indexed firm documents",
+    "not know from the indexed firm documents",
+    "not found in the indexed firm",
+    "not present in the indexed firm",
+    "no relevant information in the provided context",
+    "context is irrelevant or insufficient",
+    "provided context does not contain",
+    "context does not contain enough",
+    "not enough information in the provided context",
+    "cannot answer from the provided context",
+    "cannot determine from the provided context",
+)
+
+
+def answer_from_chunks(question: str, hits: list[dict]) -> dict:
+    """Compatibility wrapper: firm answer when hits exist, else general.
+
+    Firm-private insufficiency is returned as ``insufficient_evidence`` and is
+    never filled from model general knowledge. Everyday questions should be
+    routed to ``answer_general_knowledge`` by the orchestrator instead.
+    """
+    cleaned = question.strip()
+    if not cleaned:
+        raise ValueError("Question must not be empty.")
+
+    if not hits:
+        return answer_general_knowledge(cleaned)
+
+    return answer_firm_documents(cleaned, hits)
+
+
+def answer_firm_documents(question: str, hits: list[dict]) -> dict:
+    """Answer using only retrieved firm-document chunks."""
+    cleaned = question.strip()
+    if not cleaned:
+        raise ValueError("Question must not be empty.")
+
+    sources = _firm_sources(hits)
+    if not hits:
+        return _insufficient_response(
+            "I do not know from the indexed firm documents.",
+            sources=[],
+        )
+
+    # Refuse to ground invoice-entity questions on unrelated ITR/RBI pages.
+    if _asks_about_sample_invoice(cleaned) and not _hits_look_like_sample_invoice(
+        hits
+    ):
+        return _insufficient_response(
+            "I do not know from the indexed firm documents.",
+            sources=[],
+        )
+
+    if not settings.OPENAI_API_KEY:
+        raise ValueError(
+            "OPENAI_API_KEY is missing. Set it in the project .env file."
+        )
+
+    context = _format_firm_context(hits)
+    answer = _chat_completion(
+        system=(
+            "You answer questions for a firm document assistant. "
+            "Use only the provided document context. "
+            "When the context includes invoice fields such as Total, "
+            "Balance Due, Sub Total, CGST, SGST, IGST, rates, GSTIN, "
+            "vendor, buyer, or amounts in digits or words, use those "
+            "literal values to answer. Do not refuse merely because "
+            "formatting is noisy or amounts use commas/currency marks. "
+            "Never invent facts, figures, case laws, notification "
+            "numbers, or citations that are not in the context. "
+            "If the context is truly irrelevant or lacks the asked "
+            "field, say clearly that you do not know from the indexed "
+            "firm documents and do not invent an answer. "
+            "Be concise and factual."
+        ),
+        user=f"Context:\n{context}\n\nQuestion: {cleaned}",
+    )
+    if _is_insufficient_firm_answer(answer):
+        return _insufficient_response(answer, sources=[])
+
+    return {
+        "answer": answer,
+        "grounded": True,
+        "model": settings.CHAT_MODEL,
+        "sources": sources,
+        "web_sources": [],
+        "answer_type": "firm_documents",
+        "answer_source": "firm_documents",
+    }
+
+
+def answer_general_knowledge(question: str) -> dict:
+    """Answer from the LLM only — never labeled as firm-grounded."""
+    cleaned = question.strip()
+    if not cleaned:
+        raise ValueError("Question must not be empty.")
+
+    if not settings.OPENAI_API_KEY:
+        return {
+            "answer": (
+                "I do not have enough information to answer that question "
+                "right now (OpenAI API key is not configured)."
+            ),
+            "grounded": False,
+            "model": settings.CHAT_MODEL,
+            "sources": [],
+            "web_sources": [],
+            "answer_type": "general_knowledge",
+            "answer_source": "general_knowledge",
+        }
+
+    answer = _chat_completion(
+        system=(
+            "You are a helpful general AI assistant. Answer naturally and "
+            "conversationally in the user's language (English, Hindi, or "
+            "Hinglish). Tolerate informal phrasing and spelling mistakes. "
+            "This answer is general knowledge, not from firm documents and "
+            "not from a live internet search — say so briefly when useful. "
+            "Do not invent citations, URLs, case laws, or notification "
+            "numbers. Do not claim firm-document grounding. "
+            "If asked for private firm/client facts you cannot know, say "
+            "you do not know."
+        ),
+        user=cleaned,
+    )
+    return {
+        "answer": answer
+        or "I am not sure how to answer that from general knowledge.",
+        "grounded": False,
+        "model": settings.CHAT_MODEL,
+        "sources": [],
+        "web_sources": [],
+        "answer_type": "general_knowledge",
+        "answer_source": "general_knowledge",
+    }
+
+
+def answer_from_web(question: str, web_results: list[dict]) -> dict:
+    """Answer using live web search results only."""
+    cleaned = question.strip()
+    if not cleaned:
+        raise ValueError("Question must not be empty.")
+
+    if not web_results:
+        return {
+            "answer": (
+                "Live web search returned no usable results for this "
+                "question. I cannot invent URLs or citations."
+            ),
+            "grounded": False,
+            "model": settings.CHAT_MODEL,
+            "sources": [],
+            "web_sources": [],
+            "answer_type": "web",
+            "answer_source": "web",
+        }
+
+    if not settings.OPENAI_API_KEY:
+        raise ValueError(
+            "OPENAI_API_KEY is missing. Set it in the project .env file."
+        )
+
+    context = _format_web_context(web_results)
+    answer = _chat_completion(
+        system=(
+            "You answer using only the provided web search results. "
+            "Prefer official Indian sources (GST, CBIC, Income Tax, RBI, "
+            "MCA, e-Gazette, courts) when present. "
+            "Include clickable markdown links to the provided URLs and "
+            "mention publication dates when available. "
+            "Never invent URLs, titles, or citations that are not listed. "
+            "Clearly state that this is internet research, not firm-document "
+            "evidence. Be concise."
+        ),
+        user=f"Web results:\n{context}\n\nQuestion: {cleaned}",
+    )
+    return {
+        "answer": answer,
+        "grounded": False,
+        "model": settings.CHAT_MODEL,
+        "sources": [],
+        "web_sources": web_results,
+        "answer_type": "web",
+        "answer_source": "web",
+    }
+
+
+def answer_hybrid(
+    question: str,
+    hits: list[dict],
+    web_results: list[dict],
+) -> dict:
+    """Combine firm evidence and public web research with clear separation."""
+    cleaned = question.strip()
+    if not cleaned:
+        raise ValueError("Question must not be empty.")
+
+    sources = _firm_sources(hits)
+    if not hits and not web_results:
+        return _insufficient_response(
+            "I could not find enough firm-document or web evidence "
+            "to answer that question.",
+            sources=[],
+        )
+
+    if not settings.OPENAI_API_KEY:
+        raise ValueError(
+            "OPENAI_API_KEY is missing. Set it in the project .env file."
+        )
+
+    firm_context = _format_firm_context(hits) if hits else "(none)"
+    web_context = _format_web_context(web_results) if web_results else "(none)"
+    answer = _chat_completion(
+        system=(
+            "You are a hybrid firm + public research assistant. "
+            "Structure the answer with clear sections:\n"
+            "1) Public / internet research\n"
+            "2) Firm document evidence\n"
+            "Only use the provided firm context for private/client claims. "
+            "Only use the provided web results for current public claims. "
+            "Never claim that internet data verifies private firm records. "
+            "If one side is missing, say so. Cite firm paths/pages and "
+            "web URLs from the provided materials only. "
+            "Do not invent citations."
+        ),
+        user=(
+            f"Firm document context:\n{firm_context}\n\n"
+            f"Web results:\n{web_context}\n\n"
+            f"Question: {cleaned}"
+        ),
+    )
+    grounded = bool(hits) and not _is_insufficient_firm_answer(answer)
+    # Hybrid answers are never wholly firm-grounded.
+    return {
+        "answer": answer,
+        "grounded": False,
+        "model": settings.CHAT_MODEL,
+        "sources": sources if hits else [],
+        "web_sources": web_results,
+        "answer_type": "hybrid",
+        "answer_source": "hybrid",
+        "firm_evidence_present": bool(hits),
+        "web_evidence_present": bool(web_results),
+        "partial_firm_grounding": grounded,
+    }
+
+
+def web_search_unavailable_message(question: str) -> dict:
+    """Fallback when the user needs live search but none is configured."""
+    cleaned = question.strip()
+    general = answer_general_knowledge(
+        "Explain any timeless background for this topic, and clearly say "
+        "that live internet search is unavailable so current amendments, "
+        "notifications, or news cannot be verified right now.\n\n"
+        f"Topic/question: {cleaned}"
+    )
+    general["answer"] = (
+        "Live web search is not configured on this server "
+        "(set SEARCH_PROVIDER=tavily and TAVILY_API_KEY). "
+        "I will not pretend to have browsed the internet.\n\n"
+        + general["answer"]
+    )
+    general["answer_type"] = "web"
+    general["answer_source"] = "web"
+    general["web_sources"] = []
+    general["grounded"] = False
+    return general
+
+
+def _insufficient_response(answer: str, *, sources: list[dict]) -> dict:
+    return {
+        "answer": answer,
+        "grounded": False,
+        "model": settings.CHAT_MODEL,
+        "sources": sources,
+        "web_sources": [],
+        "answer_type": "insufficient_evidence",
+        "answer_source": "insufficient_evidence",
+    }
+
+
+def _firm_sources(hits: list[dict]) -> list[dict]:
+    return [
+        {
+            "document_id": hit.get("document_id"),
+            "relative_path": hit.get("relative_path"),
+            "page_number": hit.get("page_number"),
+            "chunk_id": hit.get("chunk_id"),
+            "score": hit.get("score"),
+        }
+        for hit in hits
+    ]
+
+
+def _format_firm_context(hits: list[dict]) -> str:
+    blocks = []
+    for index, hit in enumerate(hits, start=1):
+        path = hit.get("relative_path") or "unknown"
+        page = hit.get("page_number")
+        doc_id = hit.get("document_id")
+        text = hit.get("text") or ""
+        blocks.append(
+            f"[{index}] document_id={doc_id} path={path} page={page}\n{text}"
+        )
+    return "\n\n".join(blocks)
+
+
+def _format_web_context(web_results: list[dict]) -> str:
+    blocks = []
+    for index, item in enumerate(web_results, start=1):
+        blocks.append(
+            f"[{index}] title={item.get('title')}\n"
+            f"url={item.get('url')}\n"
+            f"domain={item.get('domain')}\n"
+            f"published={item.get('published_date')}\n"
+            f"snippet={item.get('snippet')}"
+        )
+    return "\n\n".join(blocks)
+
+
+def _is_insufficient_firm_answer(answer: str) -> bool:
+    lowered = answer.lower().strip()
+    return any(marker in lowered for marker in _INSUFFICIENT_FIRM_MARKERS)
+
+
+def _asks_about_sample_invoice(question: str) -> bool:
+    q = question.lower()
+    if any(token in q for token in ("hans", "sumitron", "hans i tech")):
+        return True
+    return "invoice" in q and any(
+        token in q
+        for token in (
+            "sample",
+            "vendor",
+            "buyer",
+            "bill-to",
+            "bill to",
+            "gst",
+            "tax",
+            "line item",
+            "line items",
+            "total",
+            "amount",
+            "address",
+            "gstin",
+        )
+    )
+
+
+def _hits_look_like_sample_invoice(hits: list[dict]) -> bool:
+    for hit in hits:
+        path = str(hit.get("relative_path") or "").lower()
+        text = str(hit.get("text") or "").lower()
+        if (
+            path.startswith("sample_")
+            or "hans" in path
+            or "sumitron" in path
+            or "hans i tech" in text
+            or "sumitron export" in text
+        ):
+            return True
+    return False
+
+
+def _chat_completion(*, system: str, user: str) -> str:
+    try:
+        client = OpenAI(api_key=settings.OPENAI_API_KEY)
+        response = client.chat.completions.create(
+            model=settings.CHAT_MODEL,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            temperature=0,
+        )
+    except (
+        AuthenticationError,
+        RateLimitError,
+        APIConnectionError,
+        APITimeoutError,
+        APIError,
+    ) as exc:
+        raise ValueError(f"Chat model request failed: {exc}") from exc
+
+    answer = (response.choices[0].message.content or "").strip()
+    if not answer:
+        raise ValueError("Chat model returned an empty answer.")
+    return answer

@@ -15,6 +15,8 @@ from openai import (
 
 from app.chat.answer_quality import (
     classify_source_label,
+    completeness_issues,
+    dedupe_source_banners,
     is_thin_or_header_only,
     strip_invalid_source_footer,
 )
@@ -26,7 +28,12 @@ from app.chat.citations import (
 )
 from app.chat.language import detect_language
 from app.chat.legal_verifier import apply_legal_verifier, threshold_prompt_block
-from app.chat.topic_checklists import checklist_prompt_addon
+from app.chat.topic_checklists import (
+    checklist_prompt_addon,
+    first_auditor_mandatory_facts,
+    itc_mandatory_facts,
+    tax_audit_mandatory_facts,
+)
 from app.chat.tokens import UsageAccumulator
 from app.core.config import settings
 
@@ -150,11 +157,34 @@ def answer_conversational(
     )
 
 
+_GK_BANNER = (
+    "**General Knowledge** (not from firm documents; needs CA "
+    "verification for current law):\n\n"
+)
+
+
+def _ensure_single_gk_banner(answer: str) -> str:
+    """Prepend one GK banner; strip duplicate General Knowledge headers."""
+    text = (answer or "").strip()
+    # Remove repeated banners / near-duplicate headers.
+    pattern = re.compile(
+        r"(?i)^\s*\*\*general knowledge\*\*[^\n]*\n+",
+    )
+    while pattern.match(text):
+        text = pattern.sub("", text, count=1).strip()
+    return _GK_BANNER + text
+
+
 def abstention_message(question: str) -> str:
     lang = detect_language(question)
     if settings.REPLY_LANGUAGE_MATCH_ENABLED:
         return _ABSTENTION.get(lang, _ABSTENTION["en"])
     return _ABSTENTION["en"]
+
+
+def _domain_extras(domain_prompt_addon: str | None) -> str:
+    text = (domain_prompt_addon or "").strip()
+    return f"\n{text}" if text else ""
 
 
 def answer_firm_documents(
@@ -163,6 +193,7 @@ def answer_firm_documents(
     *,
     history: list[dict] | None = None,
     usage: UsageAccumulator | None = None,
+    domain_prompt_addon: str | None = None,
 ) -> dict:
     cleaned = question.strip()
     if not cleaned:
@@ -198,6 +229,7 @@ def answer_firm_documents(
         extras += checklist_prompt_addon(
             cleaned, enabled=True
         )
+    extras += _domain_extras(domain_prompt_addon)
 
     context = _format_firm_context(hits)
     answer = _chat_completion(
@@ -288,6 +320,28 @@ def answer_firm_documents(
         has_web=False,
         firm_claims_supported=firm_supported and bool(cited_sources),
     )
+    if settings.ANSWER_QUALITY_VALIDATION_ENABLED:
+        quality_warnings.extend(
+            completeness_issues(
+                answer,
+                question=cleaned,
+                source_label=source_label,
+                firm_claims_supported=firm_supported and bool(cited_sources),
+            )
+        )
+        hard = {
+            "empty_answer",
+            "thin_or_empty_structure",
+            "empty_headings",
+            "firm_label_without_support",
+        }
+        if hard.intersection(quality_warnings) and source_label != "insufficient_evidence":
+            return _insufficient_response(
+                abstention_message(cleaned)
+                + " Completeness validation failed before return.",
+                sources=[],
+                warnings=[*legal_warnings, *cite_warnings, *quality_warnings],
+            )
     if source_label == "insufficient_evidence":
         return _insufficient_response(
             answer if _is_insufficient_firm_answer(answer) else abstention_message(cleaned),
@@ -312,6 +366,7 @@ def answer_general_knowledge(
     *,
     history: list[dict] | None = None,
     usage: UsageAccumulator | None = None,
+    domain_prompt_addon: str | None = None,
 ) -> dict:
     cleaned = question.strip()
     if not cleaned:
@@ -335,6 +390,7 @@ def answer_general_knowledge(
         extras += "\n" + threshold_prompt_block()
     if settings.TOPIC_CHECKLISTS_ENABLED:
         extras += checklist_prompt_addon(cleaned, enabled=True)
+    extras += _domain_extras(domain_prompt_addon)
 
     answer = _chat_completion(
         system=(
@@ -360,6 +416,7 @@ def answer_general_knowledge(
         retrieved_texts=[],
         question=cleaned,
         enabled=settings.LEGAL_VERIFIER_ENABLED,
+        mode="advisory",
     )
     return _meta(
         answer,
@@ -376,6 +433,7 @@ def answer_professional(
     *,
     history: list[dict] | None = None,
     usage: UsageAccumulator | None = None,
+    domain_prompt_addon: str | None = None,
 ) -> dict:
     """CA / tax / accounting concepts without claiming firm grounding."""
     cleaned = question.strip()
@@ -395,6 +453,45 @@ def answer_professional(
         extras += "\n" + threshold_prompt_block()
     if settings.TOPIC_CHECKLISTS_ENABLED:
         extras += checklist_prompt_addon(cleaned, enabled=True)
+    extras += _domain_extras(domain_prompt_addon)
+
+    user_payload = cleaned
+    scrub_itc = False
+    if re.search(
+        r"\b(first\s+(statutory\s+)?auditor|section\s*139|"
+        r"वैधानिक\s+लेखा\s+परीक्षक)\b",
+        cleaned,
+        re.I,
+    ):
+        facts = first_auditor_mandatory_facts()
+        extras += "\n" + facts
+        user_payload = (
+            cleaned
+            + "\n\nUse these workflow themes (verify current Act text):\n"
+            + facts
+        )
+    elif re.search(r"\b(44ab|44ad|44ada|tax\s+audit|presumptive)\b", cleaned, re.I):
+        facts = tax_audit_mandatory_facts()
+        extras += "\n" + facts
+        user_payload = (
+            cleaned
+            + "\n\nCover these themes (verify current law for the FY/AY):\n"
+            + facts
+        )
+    elif re.search(
+        r"\b(itc|input\s+tax\s+credit|section\s*16|gstr[\s-]*2b|rule\s*37|"
+        r"180[\s-]?day|blocked\s+credit)\b",
+        cleaned,
+        re.I,
+    ):
+        scrub_itc = True
+        facts = itc_mandatory_facts()
+        extras += "\n" + facts
+        user_payload = (
+            cleaned
+            + "\n\nCover these ITC themes (verify current law for the FY):\n"
+            + facts
+        )
 
     answer = _chat_completion(
         system=(
@@ -402,18 +499,23 @@ def answer_professional(
             + " This is a professional accounting/tax/law explanation from "
             "general trained knowledge, not firm documents and not live "
             "verified research. Prefer Indian law when relevant. "
-            "Structure when helpful: direct answer, brief explanation, "
-            "principle/provision (without inventing section numbers if unsure), "
-            "practical example, exceptions, and limitations. "
-            "Never invent Act section numbers. CGST Act sections run 1–174 only. "
-            "For tax audit / GST audit answers, state Act and applicable year "
-            "(Income-tax Act, 1961 vs any newer Act only if clearly applicable). "
-            "If the question needs a current notification or amendment, say "
-            "that live verification is required."
+            "For complex questions use: Direct answer; Explanation; Relevant "
+            "provisions (if applicable); Practical verification checklist; "
+            "Firm-document evidence only if actually retrieved and supporting; "
+            "Limitations. Skip this skeleton for simple yes/no or arithmetic. "
+            "Never invent Act section numbers or firm PDF page cites. "
+            "CGST Act section numbers in the local registry run 1–174 only — "
+            "registry range alone is not full authoritative verification. "
+            "For tax audit answers, ask for or assume FY/AY explicitly. "
+            "Do not present outdated thresholds as confirmed current law. "
+            "If current notification verification is unavailable, say so. "
+            "Never answer only with firm-document refusal when the user asks "
+            "for statutory conditions or general recommendations — give labeled "
+            "general knowledge instead."
             + lang_line
             + extras
         ),
-        user=cleaned,
+        user=user_payload,
         history=history,
         model=settings.CHAT_MODEL_COMPLEX,
         usage=usage,
@@ -423,7 +525,11 @@ def answer_professional(
         retrieved_texts=[],
         question=cleaned,
         enabled=settings.LEGAL_VERIFIER_ENABLED,
+        mode="advisory",
     )
+    if scrub_itc:
+        answer = _scrub_itc_section36_slip(answer)
+    answer = dedupe_source_banners(_ensure_single_gk_banner(answer))
     return _meta(
         answer,
         source="general_knowledge",
@@ -436,6 +542,17 @@ def answer_professional(
             "statutory research unless web sources are attached.",
         ],
     )
+
+
+def _scrub_itc_section36_slip(answer: str) -> str:
+    """Correct common model slip: Section 36 used for ITC documentary rules."""
+    text = answer or ""
+    # Only rewrite when Section 36 is tied to documents / ITC / GSTR claims.
+    pattern = re.compile(
+        r"(?i)\bsection\s*36\b(?=[^\n.]{0,100}?"
+        r"(?:document|invoice|debit\s*note|itc|input\s+tax|gstr|claim))",
+    )
+    return pattern.sub("Rule 36", text)
 
 
 def answer_writing(
@@ -527,6 +644,7 @@ def answer_hybrid(
     *,
     history: list[dict] | None = None,
     usage: UsageAccumulator | None = None,
+    domain_prompt_addon: str | None = None,
 ) -> dict:
     cleaned = question.strip()
     if not cleaned:
@@ -555,6 +673,7 @@ def answer_hybrid(
             "2) Firm document evidence\n"
             "Never claim internet data verifies private firm records. "
             "Cite only provided paths/pages/URLs. If one side is missing, say so."
+            + _domain_extras(domain_prompt_addon)
         ),
         user=(
             f"Firm document context:\n{firm_context}\n\n"

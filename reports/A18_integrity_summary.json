@@ -1,0 +1,77 @@
+{
+  "generated_at_utc": "2026-11-23T13:03:30.629646+00:00",
+  "api_base_tested": "http://127.0.0.1:8001",
+  "verdict": "READY WITH CONDITIONS",
+  "conditions": [
+    "MVP covers only currently embedded PDFs (verify count in integrity summary), not full D:\\data",
+    "Exclude OCR docs, non-PDF discovered docs, hash-duplicate paths, and JSON schemas from coverage claims",
+    "Treat answers as assistive \u2014 validate citations for high-stakes tax/audit advice",
+    "5/5 general questions labeled as firm-document grounded"
+  ],
+  "mvp_scope": {
+    "approved_corpus": "embedded PDFs only",
+    "embedded_documents_live": 786,
+    "baseline_embedded": 786
+  },
+  "integrity": {
+    "documents": 804,
+    "embedded_documents": 786,
+    "pages": 27091,
+    "postgres_chunks": 137830,
+    "qdrant_reported": 137830,
+    "qdrant_scrolled": 137830,
+    "qdrant_unique_ids": 137830,
+    "exact_matching_ids": 137830,
+    "missing_ids": 0,
+    "orphan_ids": 0,
+    "duplicate_point_ids": 0,
+    "payload_mismatches": 0,
+    "missing_payload_keys": 0,
+    "vector_size": 1536,
+    "embedding_dims": 1536,
+    "sample_bad_dims": 0,
+    "sample_nonfinite": 0,
+    "embedded_zero_chunks": [],
+    "embedded_count_mismatches": [],
+    "embedded_count_mismatch_total": 0,
+    "status_counts": {
+      "needs_ocr": 7,
+      "embedded": 786,
+      "discovered": 11
+    },
+    "fully_consistent": true
+  },
+  "retrieval": {
+    "tests": 24,
+    "api_success": 24,
+    "likely_relevant_top_hit": 16
+  },
+  "answers": {
+    "tests": 20,
+    "api_success": 20,
+    "firm_grounded": 10,
+    "insufficient_tests": 5,
+    "insufficient_weak_grounding_risk": 0,
+    "general_tests": 5,
+    "general_mislabeled_firm_risk": 5
+  },
+  "api_frontend": {
+    "tests": 13,
+    "passed": 9,
+    "failed": 3,
+    "skipped": 1
+  },
+  "risks": {
+    "critical": [],
+    "high": [
+      "5/5 general questions labeled as firm-document grounded"
+    ],
+    "medium": [
+      "No retrieval score threshold \u2014 off-topic questions still get top-k chunks and may be treated as grounded",
+      "General-knowledge fallback only runs when hits list is empty (rare with full index)"
+    ],
+    "future": [
+      "Hybrid/rerank retrieval; Indic OCR for needs_ocr docs; non-PDF parsers; alias map for 209 dups"
+    ]
+  }
+}

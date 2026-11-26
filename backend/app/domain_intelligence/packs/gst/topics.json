@@ -1,0 +1,253 @@
+{
+  "topics": [
+    {
+      "id": "itc",
+      "name": "Input Tax Credit (ITC)",
+      "description": "CGST Act s.16 themes, Rule 36 documentary requirements, Rule 37 / 180-day payment, s.17(5) blocked credits, GSTR-2A/2B controls.",
+      "aliases": [
+        "itc",
+        "input tax credit",
+        "section 16",
+        "s.16",
+        "gstr-2b",
+        "gstr 2b",
+        "rule 36",
+        "rule 37",
+        "180 day",
+        "blocked credit"
+      ],
+      "keywords": [
+        "debit note",
+        "tax invoice",
+        "supplier reporting",
+        "reversal",
+        "re-availment",
+        "gstr-2a"
+      ],
+      "related_topics": ["tax_invoice", "gstr3b"],
+      "legal_references": [
+        {
+          "reference_type": "Section",
+          "identifier": "CGST Act s.16",
+          "verification_status": "needs_review",
+          "notes": "Eligibility/conditions; verify FY-specific text including s.16(4)."
+        },
+        {
+          "reference_type": "Section",
+          "identifier": "CGST Act s.17(5)",
+          "verification_status": "needs_review",
+          "notes": "Blocked credits — high-level examples only."
+        },
+        {
+          "reference_type": "Rule",
+          "identifier": "CGST Rules r.36",
+          "verification_status": "needs_review",
+          "notes": "Documentary themes for ITC — never call this Section 36."
+        },
+        {
+          "reference_type": "Rule",
+          "identifier": "CGST Rules r.37",
+          "verification_status": "needs_review",
+          "notes": "Non-payment of consideration / 180-day themes."
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "CGST Act Section 16 Input Tax Credit",
+          "Rule 36 Rule 37 180 days",
+          "Section 17(5) blocked credit",
+          "GSTR-2B supplier reporting"
+        ],
+        "preferred_doc_types": ["statute", "rules"],
+        "excluded_doc_types": ["sample"],
+        "path_boost_substrings": ["GST", "CGST", "Audit_Tax", "tax"],
+        "path_ban_substrings": ["Guidance Note on Audit of Banks", "Audit of Banks"],
+        "force_firm_retrieve": true,
+        "guidance": "Prefer GST statute/rules paths; hard-avoid bank Guidance Note for ITC."
+      },
+      "answer_template": "Direct answer; statutory themes (s.16 / Rules 36–37 / s.17(5)); practical verification checklist; firm evidence only if retrieved; limitations and FY assumptions. Never cite bank GN for ITC.",
+      "checklist_ids": ["itc_eligibility_review"],
+      "evaluation_ids": [
+        "gst_eval_itc_en_01",
+        "gst_eval_itc_hinglish_02",
+        "gst_eval_itc_rule36_03",
+        "gst_eval_itc_rule37_04",
+        "gst_eval_itc_2b_05",
+        "gst_eval_itc_blocked_06"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "tax_invoice",
+      "name": "GST tax invoice requirements",
+      "description": "Tax invoice particulars under Rule 46 themes — mandatory vs commercial fields.",
+      "aliases": ["gst invoice", "tax invoice", "rule 46", "invoice mandatory fields"],
+      "keywords": ["GSTIN", "HSN", "place of supply", "taxable value"],
+      "related_topics": ["itc", "e_invoicing"],
+      "legal_references": [
+        {
+          "reference_type": "Rule",
+          "identifier": "CGST Rules r.46",
+          "verification_status": "needs_review",
+          "notes": "Confirm current mandatory particulars from official text."
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": ["GST tax invoice Rule 46 mandatory particulars"],
+        "preferred_doc_types": ["rules", "statute", "sample"],
+        "force_firm_retrieve": false,
+        "guidance": "Samples illustrate; do not treat sample T&Cs as statute."
+      },
+      "answer_template": "List Rule 46 themes as verify-current; separate commercial extras; cite firm sample only as illustration.",
+      "checklist_ids": ["gst_tax_invoice_verification"],
+      "evaluation_ids": ["gst_eval_invoice_07", "gst_eval_invoice_hinglish_08"],
+      "calculation_handlers": []
+    },
+    {
+      "id": "gstr1",
+      "name": "GSTR-1",
+      "description": "Outward supplies return — reporting and reconciliation themes.",
+      "aliases": ["gstr-1", "gstr1", "outward supply return"],
+      "keywords": ["B2B", "B2C", "invoice reporting"],
+      "related_topics": ["gstr3b", "tax_invoice"],
+      "legal_references": [
+        {
+          "reference_type": "Form",
+          "identifier": "GSTR-1",
+          "verification_status": "unverified",
+          "notes": "Confirm current tables and due dates from GSTN/CBIC for the period."
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": ["GSTR-1 outward supplies return"],
+        "preferred_doc_types": ["rules", "guidance_note", "other"],
+        "path_boost_substrings": ["GST", "GSTR"]
+      },
+      "answer_template": "Explain purpose at high level; list review checks; disclose that due dates must be verified for the period.",
+      "checklist_ids": ["gstr1_review"],
+      "evaluation_ids": ["gst_eval_gstr1_09"],
+      "calculation_handlers": []
+    },
+    {
+      "id": "gstr3b",
+      "name": "GSTR-3B",
+      "description": "Summary return / self-assessment payment themes.",
+      "aliases": ["gstr-3b", "gstr3b", "summary return"],
+      "keywords": ["tax payment", "ITC claim", "liability"],
+      "related_topics": ["gstr1", "itc"],
+      "legal_references": [
+        {
+          "reference_type": "Form",
+          "identifier": "GSTR-3B",
+          "verification_status": "unverified",
+          "notes": "Verify current filing/payment process for the tax period."
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": ["GSTR-3B summary return ITC liability"],
+        "preferred_doc_types": ["rules", "guidance_note", "other"],
+        "path_boost_substrings": ["GST", "GSTR"]
+      },
+      "answer_template": "High-level purpose; reconciliation to GSTR-1/books; verify due dates; no invented numbers.",
+      "checklist_ids": ["gstr3b_review"],
+      "evaluation_ids": ["gst_eval_gstr3b_10"],
+      "calculation_handlers": ["gst_percent"]
+    },
+    {
+      "id": "gstr9",
+      "name": "GSTR-9",
+      "description": "Annual return themes for GST registrants (confirm applicability).",
+      "aliases": ["gstr-9", "gstr9", "annual return gst"],
+      "keywords": ["annual return", "reconciliation"],
+      "related_topics": ["gstr9c", "gstr1", "gstr3b"],
+      "legal_references": [
+        {
+          "reference_type": "Form",
+          "identifier": "GSTR-9",
+          "verification_status": "unverified",
+          "notes": "Confirm who must file and current due dates for the FY."
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": ["GSTR-9 annual return"],
+        "preferred_doc_types": ["rules", "guidance_note", "other"]
+      },
+      "answer_template": "Describe purpose; applicability needs verification; do not invent thresholds/due dates.",
+      "checklist_ids": ["gstr1_review"],
+      "evaluation_ids": ["gst_eval_gstr9_11"],
+      "calculation_handlers": []
+    },
+    {
+      "id": "gstr9c",
+      "name": "GSTR-9C",
+      "description": "Reconciliation statement / certification themes — confirm current applicability thresholds from authoritative sources.",
+      "aliases": ["gstr-9c", "gstr9c", "gst audit reconciliation"],
+      "keywords": ["reconciliation statement", "certification"],
+      "related_topics": ["gstr9"],
+      "legal_references": [
+        {
+          "reference_type": "Form",
+          "identifier": "GSTR-9C",
+          "verification_status": "unverified",
+          "notes": "Turnover thresholds change; do not hardcode; verify for FY."
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": ["GSTR-9C reconciliation statement"],
+        "preferred_doc_types": ["rules", "guidance_note", "other"]
+      },
+      "answer_template": "Explain concept; state threshold/applicability must be verified for FY; not a substitute for CA certification judgement.",
+      "checklist_ids": ["gstr3b_review"],
+      "evaluation_ids": ["gst_eval_gstr9c_12"],
+      "calculation_handlers": []
+    },
+    {
+      "id": "e_invoicing",
+      "name": "E-invoicing",
+      "description": "E-invoice / IRN themes under GST — applicability and process at high level.",
+      "aliases": ["e-invoice", "einvoice", "irn", "e invoicing"],
+      "keywords": ["IRN", "QR code", "invoice registration portal"],
+      "related_topics": ["tax_invoice", "e_way_bills"],
+      "legal_references": [
+        {
+          "reference_type": "Notification",
+          "identifier": "e-invoice applicability notifications",
+          "verification_status": "unverified",
+          "notes": "Turnover thresholds and exemptions change — verify current notifications."
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": ["GST e-invoice IRN"],
+        "preferred_doc_types": ["rules", "guidance_note", "other"]
+      },
+      "answer_template": "High-level process; applicability needs verified notification check; do not invent thresholds.",
+      "checklist_ids": ["gst_tax_invoice_verification"],
+      "evaluation_ids": ["gst_eval_einvoice_13"],
+      "calculation_handlers": []
+    },
+    {
+      "id": "e_way_bills",
+      "name": "E-way bills",
+      "description": "E-way bill generation / validity themes for movement of goods.",
+      "aliases": ["e-way bill", "eway bill", "e way bill"],
+      "keywords": ["movement of goods", "Part A", "Part B", "validity"],
+      "related_topics": ["e_invoicing", "tax_invoice"],
+      "legal_references": [
+        {
+          "reference_type": "Rule",
+          "identifier": "E-way bill rules (CGST Rules Chapter)",
+          "verification_status": "unverified",
+          "notes": "Confirm current value thresholds and validity rules from official text."
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": ["e-way bill GST movement of goods"],
+        "preferred_doc_types": ["rules", "guidance_note", "other"]
+      },
+      "answer_template": "Explain purpose; thresholds/validity require verification; practical compliance checks.",
+      "checklist_ids": ["gst_tax_invoice_verification"],
+      "evaluation_ids": ["gst_eval_eway_14", "gst_eval_ambiguous_15"],
+      "calculation_handlers": []
+    }
+  ]
+}

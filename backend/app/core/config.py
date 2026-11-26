@@ -10,6 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 class Settings(BaseSettings):
     DATA_ROOT: Path = Path(r"D:\data")
 
+    # DB / collection names keep historical invoice_rag* values for live data.
     DATABASE_URL: str = (
         "postgresql+psycopg://rag:rag@localhost:5432/invoice_rag"
     )
@@ -56,6 +57,19 @@ class Settings(BaseSettings):
     QUERY_TRANSLATE_ENABLED: bool = True
     HYBRID_FTS_ENABLED: bool = True
     RETRIEVAL_DEBUG_ENABLED: bool = False
+
+    # D6 retrieval optimization (in-place; no new Qdrant collection / re-embed)
+    HYBRID_RRF_ENABLED: bool = True
+    HYBRID_RRF_K: int = 60
+    QUERY_REWRITE_ENABLED: bool = True
+    QUERY_REWRITE_MAX_TERMS: int = 4
+    RETRIEVAL_CANDIDATE_MULTIPLIER: int = 10
+    RETRIEVAL_MIN_CANDIDATES: int = 30
+    RETRIEVAL_MAX_CANDIDATES: int = 64
+    RETRIEVAL_LEXICAL_RERANK_ENABLED: bool = True
+    RETRIEVAL_CONTEXT_DIVERSITY_ENABLED: bool = True
+    RETRIEVAL_MAX_CHUNKS_PER_DOC: int = 3
+    RETRIEVAL_FALLBACK_DENSE_ONLY: bool = True
     FIRM_MANDATORY_PHRASE_ENABLED: bool = True
     DOC_TYPE_RANKING_ENABLED: bool = True
     CLAIM_CITATIONS_ENABLED: bool = True
@@ -64,6 +78,25 @@ class Settings(BaseSettings):
     TOPIC_CHECKLISTS_ENABLED: bool = True
     # Round 3: post-generation structure / grounding validation
     ANSWER_QUALITY_VALIDATION_ENABLED: bool = True
+
+    # D3 domain/topic resolver (heuristic scores — not calibrated probabilities)
+    DOMAIN_RESOLVER_WEIGHT_ALIAS: float = 40.0
+    DOMAIN_RESOLVER_WEIGHT_REFERENCE: float = 35.0
+    DOMAIN_RESOLVER_WEIGHT_KEYWORD: float = 12.0
+    DOMAIN_RESOLVER_WEIGHT_SEARCH_TERM: float = 8.0
+    DOMAIN_RESOLVER_WEIGHT_DOMAIN: float = 5.0
+    DOMAIN_RESOLVER_MULTI_SIGNAL_BONUS: float = 10.0
+    DOMAIN_RESOLVER_FOLLOWUP_BOOST: float = 18.0
+    DOMAIN_RESOLVER_TOPIC_MIN_SCORE: float = 35.0
+    DOMAIN_RESOLVER_DOMAIN_MIN_SCORE: float = 20.0
+    DOMAIN_RESOLVER_AMBIGUITY_MARGIN: float = 12.0
+    DOMAIN_RESOLVER_CONFIDENCE_SCALE: float = 100.0
+
+    # D4 domain intelligence in chat pipeline (resolver + soft retrieval/prompt hints)
+    DOMAIN_INTELLIGENCE_ENABLED: bool = True
+    DOMAIN_PACK_CHECKLISTS_ENABLED: bool = True
+    DOMAIN_ANSWER_TEMPLATES_ENABLED: bool = True
+    DOMAIN_RETRIEVAL_HINTS_ENABLED: bool = True
 
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",

@@ -1,0 +1,77 @@
+{
+  "checklists": [
+    {
+      "id": "audit_evidence_checklist",
+      "name": "Audit evidence checklist",
+      "description": "Evidence sufficiency/appropriateness checks.",
+      "items": [
+        {
+          "id": "ae_source",
+          "text": "Identify evidence source (external vs internal)."
+        },
+        {
+          "id": "ae_procedure",
+          "text": "Match procedure to assertion and risk."
+        },
+        {
+          "id": "ae_mgmt",
+          "text": "Treat management confirmation as insufficient alone."
+        },
+        {
+          "id": "ae_doc",
+          "text": "Document results and exceptions."
+        }
+      ]
+    },
+    {
+      "id": "audit_assertion_checklist",
+      "name": "Audit assertion checklist",
+      "description": "Assertion coverage checks.",
+      "items": [
+        {
+          "id": "aa_exist",
+          "text": "Cover existence/occurrence as relevant."
+        },
+        {
+          "id": "aa_complete",
+          "text": "Cover completeness."
+        },
+        {
+          "id": "aa_valuation",
+          "text": "Cover valuation/accuracy/allocation."
+        },
+        {
+          "id": "aa_cutoff",
+          "text": "Cover cut-off and presentation/disclosure where relevant."
+        }
+      ]
+    },
+    {
+      "id": "bank_reconciliation_review",
+      "name": "Bank reconciliation review",
+      "description": "BRS / suspense / inter-branch practical checks.",
+      "items": [
+        {
+          "id": "br_prepare",
+          "text": "Obtain/prepare BRS and agree balances."
+        },
+        {
+          "id": "br_age",
+          "text": "Age long-outstanding/stale items and test subsequent clearance."
+        },
+        {
+          "id": "br_suspense",
+          "text": "Investigate suspense and unusual JEs."
+        },
+        {
+          "id": "br_inter",
+          "text": "Review inter-branch/inter-office differences."
+        },
+        {
+          "id": "br_ifc",
+          "text": "Assess maker-checker / controls over reconciliations."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "latency_ms": {
+    "avg": 3.49,
+    "median": 3.23,
+    "p95": 6.31,
+    "n": 137
+  },
+  "live_answer_token_rows": 0,
+  "note": "Token/cost rows only populated when --live-answers is used."
+}

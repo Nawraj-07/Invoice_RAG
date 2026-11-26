@@ -1,0 +1,156 @@
+[
+  {
+    "case_id": "d2_ac_eval_pnl_hinglish_08",
+    "category": "resolver",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "domain_match": 1.0,
+      "topic_match": 1.0
+    },
+    "details": {
+      "predicted_domain": "accounting",
+      "predicted_topic": "pnl_concepts",
+      "predicted_status": "resolved",
+      "confidence": 1.0,
+      "reason": "Selected accounting/pnl_concepts with heuristic score 118.0.",
+      "detected_language": "hinglish"
+    },
+    "errors": [],
+    "latency_ms": 4.68,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_ml_01",
+    "category": "resolver",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "domain_match": 1.0,
+      "topic_match": 1.0
+    },
+    "details": {
+      "predicted_domain": "gst",
+      "predicted_topic": "itc",
+      "predicted_status": "resolved",
+      "confidence": 0.4,
+      "reason": "Selected gst/itc with heuristic score 40.0.",
+      "detected_language": "hinglish"
+    },
+    "errors": [],
+    "latency_ms": 4.25,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_ml_02",
+    "category": "resolver",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "domain_match": 1.0,
+      "topic_match": 1.0
+    },
+    "details": {
+      "predicted_domain": "income_tax",
+      "predicted_topic": "tax_audit",
+      "predicted_status": "resolved",
+      "confidence": 0.49,
+      "reason": "Selected income_tax/tax_audit with heuristic score 49.0.",
+      "detected_language": "hinglish"
+    },
+    "errors": [],
+    "latency_ms": 6.12,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_ml_03",
+    "category": "resolver",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "domain_match": 1.0,
+      "topic_match": 1.0
+    },
+    "details": {
+      "predicted_domain": "company_law",
+      "predicted_topic": "first_auditor",
+      "predicted_status": "resolved",
+      "confidence": 0.69,
+      "reason": "Selected company_law/first_auditor with heuristic score 69.0.",
+      "detected_language": "hinglish"
+    },
+    "errors": [],
+    "latency_ms": 6.37,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_ml_04",
+    "category": "resolver",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "domain_match": 1.0,
+      "topic_match": 1.0
+    },
+    "details": {
+      "predicted_domain": "audit",
+      "predicted_topic": "brs",
+      "predicted_status": "resolved",
+      "confidence": 1.0,
+      "reason": "Selected audit/brs with heuristic score 123.0.",
+      "detected_language": "hinglish"
+    },
+    "errors": [],
+    "latency_ms": 6.33,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_ml_05",
+    "category": "resolver",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "domain_match": 1.0,
+      "topic_match": 1.0
+    },
+    "details": {
+      "predicted_domain": "accounting",
+      "predicted_topic": "depreciation",
+      "predicted_status": "resolved",
+      "confidence": 0.445,
+      "reason": "Selected accounting/depreciation with heuristic score 44.5.",
+      "detected_language": "hinglish"
+    },
+    "errors": [],
+    "latency_ms": 6.32,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_ml_06",
+    "category": "resolver",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "domain_match": 1.0,
+      "topic_match": 1.0
+    },
+    "details": {
+      "predicted_domain": "income_tax",
+      "predicted_topic": "tax_audit",
+      "predicted_status": "resolved",
+      "confidence": 1.0,
+      "reason": "Selected income_tax/tax_audit with heuristic score 185.0.",
+      "detected_language": "hinglish"
+    },
+    "errors": [],
+    "latency_ms": 5.64,
+    "tokens": {}
+  }
+]

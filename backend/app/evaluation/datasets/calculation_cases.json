@@ -1,0 +1,173 @@
+{
+  "dataset": "calculation_cases",
+  "version": "d5_v1",
+  "count": 14,
+  "cases": [
+    {
+      "id": "d5_calc_gst_01",
+      "question": "Calculate GST at 18% on 10000",
+      "expected_domain": "gst",
+      "expected_topic": "gstr3b",
+      "expected_route": "calculation",
+      "expected_calculation_result": "1800.00",
+      "expected_calculation_ok": true,
+      "expected_behavior": "calculate",
+      "evaluation_type": "calculation",
+      "language": "en",
+      "tags": [
+        "calculation",
+        "gst"
+      ]
+    },
+    {
+      "id": "d5_calc_gst_02",
+      "question": "Calculate GST at 18% on 50000",
+      "expected_calculation_result": "9000.00",
+      "expected_calculation_ok": true,
+      "expected_behavior": "calculate",
+      "expected_route": "calculation",
+      "evaluation_type": "calculation",
+      "tags": [
+        "calculation",
+        "gst"
+      ]
+    },
+    {
+      "id": "d5_calc_pct_01",
+      "question": "What is 10% of 2500?",
+      "expected_calculation_result": "250.00",
+      "expected_calculation_ok": true,
+      "expected_behavior": "calculate",
+      "evaluation_type": "calculation",
+      "tags": [
+        "calculation"
+      ]
+    },
+    {
+      "id": "d5_calc_si_01",
+      "question": "simple interest on 10000 at 10% for 2 years",
+      "expected_calculation_result": "2000.00",
+      "expected_calculation_ok": true,
+      "expected_behavior": "calculate",
+      "evaluation_type": "calculation",
+      "tags": [
+        "calculation"
+      ]
+    },
+    {
+      "id": "d5_calc_ci_01",
+      "question": "compound interest on 10000 at 10% for 2 years annually",
+      "expected_calculation_result": "2100.00",
+      "expected_calculation_ok": true,
+      "expected_behavior": "calculate",
+      "evaluation_type": "calculation",
+      "tags": [
+        "calculation"
+      ],
+      "notes": "Verify against calc.py output; if formula differs, record not change formula."
+    },
+    {
+      "id": "d5_calc_emi_01",
+      "question": "EMI for loan 100000 rate 12% tenure 12 months",
+      "expected_calculation_ok": true,
+      "expected_behavior": "calculate",
+      "evaluation_type": "calculation",
+      "tags": [
+        "calculation",
+        "emi"
+      ],
+      "notes": "Result checked for ok=True and numeric presence; exact EMI asserted in evaluator from live calc."
+    },
+    {
+      "id": "d5_calc_tds_01",
+      "question": "TDS at 1% on 50000",
+      "expected_calculation_result": "500.00",
+      "expected_calculation_ok": true,
+      "expected_behavior": "calculate",
+      "evaluation_type": "calculation",
+      "tags": [
+        "calculation",
+        "tds"
+      ]
+    },
+    {
+      "id": "d5_calc_wc_01",
+      "question": "working capital current assets 80000 current liabilities 30000",
+      "expected_calculation_result": "50000.00",
+      "expected_calculation_ok": true,
+      "expected_behavior": "calculate",
+      "evaluation_type": "calculation",
+      "tags": [
+        "calculation",
+        "accounting"
+      ]
+    },
+    {
+      "id": "d5_calc_gp_01",
+      "question": "gross profit sales 100000 cost of goods 60000",
+      "expected_calculation_result": "40000.00",
+      "expected_calculation_ok": true,
+      "expected_behavior": "calculate",
+      "evaluation_type": "calculation",
+      "tags": [
+        "calculation"
+      ]
+    },
+    {
+      "id": "d5_calc_ratio_01",
+      "question": "current ratio current assets 90000 current liabilities 45000",
+      "expected_calculation_result": "2.00",
+      "expected_calculation_ok": true,
+      "expected_behavior": "calculate",
+      "evaluation_type": "calculation",
+      "tags": [
+        "calculation"
+      ]
+    },
+    {
+      "id": "d5_calc_pctchg_01",
+      "question": "percentage change from 80 to 100",
+      "expected_calculation_result": "25.00",
+      "expected_calculation_ok": true,
+      "expected_behavior": "calculate",
+      "evaluation_type": "calculation",
+      "tags": [
+        "calculation"
+      ]
+    },
+    {
+      "id": "d5_calc_arith_01",
+      "question": "Add 12500 + 8750 + 3200.",
+      "expected_calculation_result": "24450.00",
+      "expected_calculation_ok": true,
+      "expected_behavior": "calculate",
+      "evaluation_type": "calculation",
+      "tags": [
+        "calculation"
+      ]
+    },
+    {
+      "id": "d5_calc_div0_01",
+      "question": "100 divided by 0",
+      "expected_calculation_ok": false,
+      "expected_behavior": "calculate",
+      "evaluation_type": "calculation",
+      "tags": [
+        "calculation",
+        "validation"
+      ]
+    },
+    {
+      "id": "d5_calc_invalid_01",
+      "question": "Who is Amitabh Bachchan?",
+      "expected_calculation_ok": null,
+      "expected_behavior": "calculate",
+      "evaluation_type": "calculation",
+      "tags": [
+        "calculation",
+        "non_calc"
+      ],
+      "notes": "try_calculate should return None"
+    }
+  ]
+}

@@ -51,7 +51,9 @@ _CONVERSATIONAL_RE = re.compile(
 _CALC_RE = re.compile(
     r"\b("
     r"calculate|computation|compute|emi|compound\s+interest|simple\s+interest|"
-    r"\d+\s*%\s*of|gst\s+\d+|tds\s+(at|@|on)|\d+\s*[\+\-\*/×÷]\s*\d+|"
+    r"\d+\s*%\s*of|gst\s+\d+|tds\s+(at|@|on)|"
+    # Arithmetic: do NOT treat Rule/Section "36/37" as division.
+    r"\d+\s*[\+\-\*×÷]\s*\d+|\d+\s+/\s+\d+|"
     r"(?:rs\.?|₹)?\s*\d[\d,]*\s*(?:par|pe|per|on)\s+\d+\s*%\s*gst|"
     r"\d+\s*%\s*gst\s*(?:kitna|how\s+much)|"
     r"gst\s*(?:kitna|how\s+much)"
@@ -64,6 +66,21 @@ _FOLLOWUP_GENERAL_RE = re.compile(
     r"market\s+average|industry\s+average|generally|in\s+general|"
     r"what\s+about\s+the\s+market|typical\s+market|outside\s+(the\s+)?firm|"
     r"general\s+(fee|practice|knowledge)|market\s+rate"
+    r")\b",
+    re.I,
+)
+
+# Explicit general advice — must NOT refuse solely for lack of firm PDFs.
+_GENERAL_RECOMMENDATION_RE = re.compile(
+    r"\b("
+    r"general\s+(business\s+)?recommendations?|"
+    r"practical\s+recommendations?|"
+    r"best\s+practices?|"
+    r"suggest(ions?)?\b|"
+    r"what\s+should\s+(we|i|a\s+firm)\s+do|"
+    r"advice\s+for|"
+    r"tips\s+for|"
+    r"how\s+can\s+(we|i)\s+improve"
     r")\b",
     re.I,
 )
@@ -81,6 +98,8 @@ _FIRM_RE = re.compile(
     r"hamare\s+documents?|hamara\s+document|"
     r"documents?\s+ke\s+hisaa?b|"
     r"according\s+to\s+(the\s+)?(firm\s+)?documents?|"
+    r"prefer\s+firm\s+documents?|cite\s+firm|firm\s+guidance|"
+    r"cite\s+pages?(?:\s+only\s+when\s+relevant)?|"
     r"page\s+number\s+ke\s+saath|"
     # Named corpus documents / codes should stay on firm retrieval.
     r"\d{2,4}md|master\s+directions?|accessibility\s+statement|"
@@ -100,6 +119,7 @@ _FIRM_MANDATORY_RE = re.compile(
     r"\b("
     r"our documents?|hamare\s+documents?|hamara\s+document|"
     r"according\s+to\s+(the\s+)?(firm\s+)?documents?|"
+    r"prefer\s+firm\s+documents?|cite\s+firm\s+guidance|"
     r"documents?\s+ke\s+hisaa?b|"
     r"from (the )?indexed firm|from our firm (pdfs?|files|documents?)"
     r")\b",
@@ -143,11 +163,16 @@ _PROFESSIONAL_RE = re.compile(
     r"\b("
     r"gst|tds|tcs|income\s*tax|companies?\s+act|ind\s*as|ifrs|"
     r"section\s+\d+|mca|roc|rbi|sebi|icai|tax\s+audit|"
-    r"statutory\s+audit|balance\s+sheet|profit\s+and\s+loss|"
+    r"44ab|44ad|44ada|presumptive|"
+    r"statutory\s+audit|first\s+(statutory\s+)?auditor|"
+    r"audit\s+evidence|assertions?|"
+    r"bank(ing)?\s+audit|bank\s+reconcil|nostro|suspense\s+account|"
+    r"balance\s+sheet|profit\s+and\s+loss|"
     r"depreciation|transfer\s+pricing|due\s+diligence|"
     r"financial\s+ratio|working\s+capital|annual\s+return|"
     r"input\s+(tax\s+)?credit|gstr|itr\b|assessment\s+year|"
-    r"secretarial|labour\s+law|compliance"
+    r"secretarial|labour\s+law|compliance|"
+    r"expense\s+(discrep|misclass|recognition)|itc\b"
     r")\b",
     re.I,
 )
@@ -187,6 +212,57 @@ def is_general_followup(question: str) -> bool:
     return bool(_FOLLOWUP_GENERAL_RE.search(question or ""))
 
 
+def is_general_recommendation(question: str) -> bool:
+    """True when the user explicitly wants general advice, not firm PDFs."""
+    return bool(_GENERAL_RECOMMENDATION_RE.search(question or ""))
+
+
+def is_itc_topic(question: str) -> bool:
+    """True for GST Input Tax Credit / s.16 / GSTR-2B style questions."""
+    return bool(
+        re.search(
+            r"\b(itc|input\s+tax\s+credit|section\s*16|gstr[\s-]*2b|"
+            r"blocked\s+credit|rule\s*37|180[\s-]?day)\b",
+            question or "",
+            re.I,
+        )
+    )
+
+
+def is_banking_audit_topic(question: str) -> bool:
+    """True for banking / BRS / suspense / nostro audit questions."""
+    return bool(
+        re.search(
+            r"\b(bank(ing)?\s+audit|bank\s+reconcil|brs|nostro|vostro|"
+            r"inter[\s-]?branch|inter[\s-]?office|suspense|"
+            r"stale\s+entr|long[\s-]?outstanding)\b",
+            question or "",
+            re.I,
+        )
+    )
+
+
+def rewrite_embed_query_for_topic(question: str, base_embed: str | None = None) -> str:
+    """Expand embed text for ITC / banking so dense+FTS find the right PDFs."""
+    base = (base_embed or question or "").strip()
+    extras: list[str] = []
+    if is_itc_topic(question):
+        extras.append(
+            "CGST Act Section 16 Input Tax Credit conditions Rule 36 Rule 37 "
+            "180 days payment Section 17(5) blocked credit GSTR-2B supplier "
+            "reporting tax invoice debit note"
+        )
+    if is_banking_audit_topic(question):
+        extras.append(
+            "Guidance Note Audit of Banks bank reconciliation statement "
+            "suspense account inter-branch inter-office nostro outstanding "
+            "entries stale entries ageing subsequent clearance"
+        )
+    if not extras:
+        return base
+    return f"{base} {' '.join(extras)}"
+
+
 def classify_query(
     question: str,
     *,
@@ -202,9 +278,24 @@ def classify_query(
     if history and is_general_followup(cleaned):
         return ROUTE_GENERAL
 
-    # Explicit "our/hamare documents" always forces firm retrieval first.
+    # Explicit "our/hamare / prefer firm documents" always forces firm retrieval first.
     if is_firm_mandatory_phrase(cleaned):
         return ROUTE_FIRM
+
+    # Explicit general recommendations → professional GK (not firm refusal).
+    if is_general_recommendation(cleaned):
+        return ROUTE_PROFESSIONAL
+
+    # Statutory tax-audit / first-auditor themes → professional unless firm-forced.
+    if not _NAMED_CORPUS_RE.search(cleaned) and (
+        re.search(r"\b(44ab|44ad|44ada|tax\s+audit|presumptive)\b", cleaned, re.I)
+        or re.search(
+            r"\b(first\s+(statutory\s+)?auditor|section\s*139\s*\(?\s*6)",
+            cleaned,
+            re.I,
+        )
+    ):
+        return ROUTE_PROFESSIONAL
 
     heuristic = _heuristic_route(cleaned)
     if not use_llm or not settings.OPENAI_API_KEY:

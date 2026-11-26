@@ -1,0 +1,34 @@
+{
+  "generated_at_utc": "2026-11-23T12:41:28.051265+00:00",
+  "unregistered_total": 239,
+  "pdf": 209,
+  "non_pdf": 30,
+  "by_extension": {
+    ".pdf": 209,
+    ".json": 30
+  },
+  "by_top_directory": {
+    "raw": 239
+  },
+  "by_size_category": {
+    "under_50mb": 239
+  },
+  "reason_counts": {
+    "duplicate_content_hash_skipped_by_ingest": 209,
+    "non_pdf_excluded_by_ingest_filter": 30
+  },
+  "path_normalization_hits": 0,
+  "unknown_count": 0,
+  "oversized_count": 0,
+  "duplicate_hash_count": 209,
+  "non_pdf_count": 30,
+  "hashed_files": 239,
+  "discovery": {
+    "DISCOVER_MAX_LIMIT": 2000,
+    "allowlisted_files": 1043,
+    "api_would_truncate": false,
+    "ingest_full_corpus_uses_limit_None": true,
+    "safe_for_complete_inventory_via_limit_None": true,
+    "safe_via_default_API_discover": true
+  }
+}

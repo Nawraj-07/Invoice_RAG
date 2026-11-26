@@ -1,0 +1,74 @@
+{
+  "checklists": [
+    {
+      "id": "tax_audit_applicability",
+      "name": "Tax audit applicability review",
+      "description": "s.44AB applicability checks with FY disclosure.",
+      "applicability_notes": "Thresholds are configuration placeholders for process — verify statute for FY.",
+      "items": [
+        {
+          "id": "ta_fy",
+          "text": "Record FY/AY assumption explicitly."
+        },
+        {
+          "id": "ta_biz_vs_prof",
+          "text": "Distinguish business turnover vs profession gross receipts."
+        },
+        {
+          "id": "ta_presumptive",
+          "text": "Check interaction with 44AD/44ADA conditions (verify)."
+        },
+        {
+          "id": "ta_vs_cos",
+          "text": "Distinguish Income-tax tax audit from Companies Act statutory audit."
+        },
+        {
+          "id": "ta_no_carry",
+          "text": "Do not invent automatic prior-year audit carry-forward without statutory basis."
+        }
+      ]
+    },
+    {
+      "id": "tds_compliance_review",
+      "name": "TDS compliance review",
+      "description": "Practical TDS process checks.",
+      "items": [
+        {
+          "id": "tds_nature",
+          "text": "Identify nature of payment and likely TDS section (verify)."
+        },
+        {
+          "id": "tds_deduct",
+          "text": "Check deduction timing vs payment/credit."
+        },
+        {
+          "id": "tds_deposit",
+          "text": "Check deposit and return filing process (verify due dates)."
+        },
+        {
+          "id": "tds_cert",
+          "text": "Check certificate / statement issuance themes."
+        }
+      ]
+    },
+    {
+      "id": "advance_tax_review",
+      "name": "Advance tax review",
+      "description": "Estimate and instalment process checks.",
+      "items": [
+        {
+          "id": "at_estimate",
+          "text": "Document estimated tax liability working."
+        },
+        {
+          "id": "at_schedule",
+          "text": "Map instalments to verified schedule for FY."
+        },
+        {
+          "id": "at_credit",
+          "text": "Consider TDS/TCS credits in estimate (facts)."
+        }
+      ]
+    }
+  ]
+}

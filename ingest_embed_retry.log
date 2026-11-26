@@ -1,0 +1,25 @@
+START {
+  "documents": 804,
+  "chunks": 137830,
+  "by_status": {
+    "needs_ocr": 7,
+    "embedded": 782,
+    "chunked": 4,
+    "discovered": 11
+  },
+  "qdrant_points": 138751
+}
+Embedding 4 chunked documents...
+  FAIL embed id=496: timed out
+{'ok': 3, 'failed': 1}
+END {
+  "documents": 804,
+  "chunks": 137830,
+  "by_status": {
+    "needs_ocr": 7,
+    "embedded": 785,
+    "chunked": 1,
+    "discovered": 11
+  },
+  "qdrant_points": 140202
+}

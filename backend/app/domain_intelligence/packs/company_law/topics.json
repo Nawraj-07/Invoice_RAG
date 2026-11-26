@@ -1,0 +1,299 @@
+{
+  "topics": [
+    {
+      "id": "first_auditor",
+      "name": "First statutory auditor",
+      "description": "s.139(6) first auditor appointment workflow themes.",
+      "aliases": [
+        "first auditor",
+        "first statutory auditor",
+        "section 139",
+        "139(6)",
+        "adt-1"
+      ],
+      "keywords": [
+        "board appointment",
+        "EGM",
+        "AGM"
+      ],
+      "related_topics": [
+        "s139_6",
+        "board_meetings"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Section",
+          "identifier": "Companies Act s.139(6)",
+          "verification_status": "needs_review",
+          "notes": "Confirm current text; ADT-1 not automatic for every first-auditor case."
+        },
+        {
+          "reference_type": "Section",
+          "identifier": "Companies Act s.141",
+          "verification_status": "needs_review"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "first auditor section 139(6) Companies Act"
+        ],
+        "preferred_doc_types": [
+          "statute",
+          "rules",
+          "guidance_note"
+        ]
+      },
+      "answer_template": "Board 30 days; inform members on failure; members EGM within 90 days of failure; office till first AGM; verify ADT-1/rules.",
+      "checklist_ids": [
+        "first_auditor_appointment_review"
+      ],
+      "evaluation_ids": [
+        "cl_eval_first_auditor_01",
+        "cl_eval_first_auditor_hi_02"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "s139_6",
+      "name": "Section 139(6) theme",
+      "description": "Focused s.139(6) workflow (overlaps first auditor).",
+      "aliases": [
+        "139(6)",
+        "section 139(6)"
+      ],
+      "keywords": [
+        "first auditor"
+      ],
+      "related_topics": [
+        "first_auditor"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Section",
+          "identifier": "Companies Act s.139(6)",
+          "verification_status": "needs_review"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "section 139(6)"
+        ],
+        "preferred_doc_types": [
+          "statute"
+        ]
+      },
+      "answer_template": "Same workflow themes as first auditor; verify current Act.",
+      "checklist_ids": [
+        "first_auditor_appointment_review"
+      ],
+      "evaluation_ids": [
+        "cl_eval_139_03"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "board_meetings",
+      "name": "Board meetings",
+      "description": "Board meeting process themes — verify current secretarial standards/Act.",
+      "aliases": [
+        "board meeting",
+        "board meetings"
+      ],
+      "keywords": [
+        "quorum",
+        "minutes",
+        "notice"
+      ],
+      "related_topics": [
+        "board_powers"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Act",
+          "identifier": "Companies Act board meeting provisions",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "board meeting Companies Act"
+        ],
+        "preferred_doc_types": [
+          "statute",
+          "guidance_note"
+        ]
+      },
+      "answer_template": "High-level process; verify notice/quorum/minutes rules currently in force.",
+      "checklist_ids": [
+        "board_meeting_compliance_review"
+      ],
+      "evaluation_ids": [
+        "cl_eval_board_04"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "board_powers",
+      "name": "Board powers",
+      "description": "Board powers / reserved matters overview.",
+      "aliases": [
+        "board powers",
+        "powers of board"
+      ],
+      "keywords": [
+        "delegation",
+        "shareholders"
+      ],
+      "related_topics": [
+        "board_meetings",
+        "related_party"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Section",
+          "identifier": "Companies Act board powers provisions",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "powers of board Companies Act"
+        ],
+        "preferred_doc_types": [
+          "statute"
+        ]
+      },
+      "answer_template": "Overview; specific transactions may need shareholder approval — verify.",
+      "checklist_ids": [
+        "board_meeting_compliance_review"
+      ],
+      "evaluation_ids": [
+        "cl_eval_powers_05"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "related_party",
+      "name": "Related-party transactions",
+      "description": "RPT approval/disclosure themes — verify current sections/rules.",
+      "aliases": [
+        "rpt",
+        "related party",
+        "related-party transactions"
+      ],
+      "keywords": [
+        "arm's length",
+        "approval"
+      ],
+      "related_topics": [
+        "board_powers",
+        "financial_statements_cl"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Section",
+          "identifier": "Companies Act RPT provisions",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "related party transactions Companies Act"
+        ],
+        "preferred_doc_types": [
+          "statute",
+          "guidance_note"
+        ]
+      },
+      "answer_template": "Identify related parties; approval/disclosure path needs verification for facts.",
+      "checklist_ids": [
+        "board_meeting_compliance_review"
+      ],
+      "evaluation_ids": [
+        "cl_eval_rpt_06"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "financial_statements_cl",
+      "name": "Financial statements (Company Law)",
+      "description": "FS presentation/approval themes under company law.",
+      "aliases": [
+        "financial statements companies act",
+        "balance sheet companies act"
+      ],
+      "keywords": [
+        "AGM",
+        "adoption"
+      ],
+      "related_topics": [
+        "roc_compliance"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Act",
+          "identifier": "Companies Act FS provisions",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "financial statements Companies Act"
+        ],
+        "preferred_doc_types": [
+          "statute"
+        ]
+      },
+      "answer_template": "High-level approval/filing themes; accounting standards may also apply — label sources.",
+      "checklist_ids": [
+        "board_meeting_compliance_review"
+      ],
+      "evaluation_ids": [
+        "cl_eval_fs_07"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "roc_compliance",
+      "name": "ROC compliance",
+      "description": "Registrar of Companies filing themes overview.",
+      "aliases": [
+        "roc",
+        "roc filing",
+        "mca compliance"
+      ],
+      "keywords": [
+        "AOC",
+        "MGT",
+        "forms"
+      ],
+      "related_topics": [
+        "financial_statements_cl"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Other",
+          "identifier": "MCA/ROC filings",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "ROC MCA compliance filings"
+        ],
+        "preferred_doc_types": [
+          "guidance_note",
+          "other"
+        ]
+      },
+      "answer_template": "Overview; specific forms/due dates must be verified for the company type and FY.",
+      "checklist_ids": [
+        "board_meeting_compliance_review"
+      ],
+      "evaluation_ids": [
+        "cl_eval_roc_08"
+      ],
+      "calculation_handlers": []
+    }
+  ]
+}

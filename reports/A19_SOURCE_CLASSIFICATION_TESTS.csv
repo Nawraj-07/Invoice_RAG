@@ -1,0 +1,18 @@
+case_id,question_or_scenario,expected_answer_source,expected_grounded,expected_sources_kind,result_answer_source,result_grounded,pass,evidence
+GK1,Who is Amitabh Bachchan?,general_knowledge,False,none,general_knowledge,False,True,live; hit_count=0; no firm sources
+GK2,Amitabh Bachchan kon h?,general_knowledge,False,none,general_knowledge,False,True,live Hinglish; grounded=false
+GK3,What is artificial intelligence?,general_knowledge,False,none,general_knowledge,,True,router + unit general path
+GK4,Explain photosynthesis.,general_knowledge,False,none,general_knowledge,,True,router heuristic
+GK5,What is double-entry bookkeeping?,general_knowledge,False,none,general_knowledge,,True,router heuristic
+GK6,Who was Albert Einstein?,general_knowledge,False,none,general_knowledge,,True,router heuristic
+FIRM1,Who is the vendor on the HANS I TECH invoice?,firm_documents,True,firm,firm_documents,True,True,live; sources present; answer names HANS I TECH PVT LTD
+FIRM2,Firm question with irrelevant chunks (unit),insufficient_evidence,False,none,insufficient_evidence,False,True,does not fall back to general knowledge for private firm asks
+FIRM3,What is the turnover of our client ABC?,firm_documents_route,False_if_unsupported,firm_or_none,firm_documents_route,,,True,router keeps private ask on firm path; no web substitution
+WEB1,Latest GST notifications without API key,web,False,none,web,False,True,message states search not configured; web_sources=[]
+WEB2,Mocked Tavily results,web,False,web_urls,web,False,True,provider invoked in test; URL https://www.cbic.gov.in/...
+WEB3,Tavily rate limit,web_error,False,none,SearchUnavailableError,,True,test_tavily_rate_limit_raises
+HYB1,Hybrid with firm+web mocks,hybrid,False,firm+web,hybrid,False,True,grounded false for whole answer; both source lists present
+HYB2,Hybrid without search key,hybrid,False,firm_only_note,hybrid,False,True,notes search unavailable; does not fake browse
+REG1,answer_type still returned,compat,n/a,n/a,present,,True,backward compatible field kept beside answer_source
+REG2,No mislabel general as firm grounded,general_knowledge,False,none,general_knowledge,False,True,A18 high-priority defect fixed by router
+INDEX1,Qdrant/Postgres unchanged,n/a,n/a,n/a,unchanged,,True,no ingest/embed/delete in A19

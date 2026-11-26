@@ -1,0 +1,691 @@
+[
+  {
+    "qid": "Q1",
+    "question": "Client books show an expense discrepancy / possible misclassification. What accounting treatment, supporting documents and audit evidence should we examine? Prefer firm documents and cite pages only when relevant.",
+    "latency_ms": 23195.7,
+    "route": "firm_documents",
+    "answer_source": "general_knowledge",
+    "grounded": false,
+    "warnings": [
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "bad_citation:source: audit_tax_0004.pdf:p29",
+      "dropped_invalid_cited_bullet",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "bad_citation:source: guidance note_audit of banks_2026.pdf:p705",
+      "dropped_invalid_cited_bullet",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "firm_evidence_absent_after_retrieval",
+      "Professional explanation from model knowledge — not live-verified statutory research unless web sources are attached.",
+      "firm_status_then_general_knowledge"
+    ],
+    "sources": [],
+    "answer": "**Firm documents:** No claim-supporting firm-document passage was found in the indexed corpus for this question. I will not invent document names or page numbers.\n\n**General Knowledge** (not firm-grounded; needs CA / current-law verification):\n\n1) **Direct answer**: For an expense discrepancy or possible misclassification, you should examine the nature of the expense, supporting documents, and gather appropriate audit evidence to determine the correct accounting treatment.\n\n2) **Explanation/reasoning**: Misclassification can arise from incorrect GL coding, incomplete documentation, or unsupported expenses. It's essential to identify the nature of the discrepancy to ensure accurate financial reporting and compliance with accounting standards.\n\n3) **Relevant provisions**: While specific accounting standards (like Ind AS) may apply, the focus here is on ensuring that expenses are recorded accurately in accordance with the principles of completeness and accuracy.\n\n4) **Practical verification checklist**:\n   - **Nature of Service**: Review contracts, purchase orders (POs), and invoices to confirm the nature of the expense.\n   - **Documentation**: Ensure that all supporting documents are complete and match the recorded expense.\n   - **Service Delivery Evidence**: Check for evidence that the service or goods were received (e.g., delivery notes, service completion reports).\n   - **Approvals**: Verify that the expenses have been approved by the appropriate authority.\n   - **Payment Records**: Cross-check payment records against the invoices to ensure they align.\n\n5) **Firm-document evidence**: If applicable, refer to internal policies or guidelines on expense classification and documentation requirements. Specific pages may be cited if they provide clarity on the firm's accounting treatment policies.\n\n6) **Limitations / missing evidence**: If any supporting documents are missing or incomplete, it may hinder the ability to accurately classify the expense. Additionally, management representations alone are not sufficient; independent audit evidence is necessary to substantiate the expense classification.\n\nBy following this structured approach, you can effectively address the expense discrepancy and ensure proper accounting treatment.",
+    "debug": {
+      "query_language": "en",
+      "embed_query": "Client books show an expense discrepancy / possible misclassification. What accounting treatment, supporting documents and audit evidence should we examine? Prefer firm documents and cite pages only when relevant.",
+      "retrieval": {
+        "query": "Client books show an expense discrepancy / possible misclassification. What accounting treatment, supporting documents and audit evidence should we examine? Prefer firm documents and cite pages only when relevant.",
+        "embed_query": "Client books show an expense discrepancy / possible misclassification. What accounting treatment, supporting documents and audit evidence should we examine? Prefer firm documents and cite pages only when relevant.",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 40,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 27003,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 603,
+            "score": 1.1564064000000003
+          },
+          {
+            "chunk_id": 27619,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 705,
+            "score": 1.11778533
+          },
+          {
+            "chunk_id": 28329,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 829,
+            "score": 1.11713877
+          },
+          {
+            "chunk_id": 139585,
+            "document_id": 566,
+            "relative_path": "raw/rbi_downloads/Notifications/Master_Directions/314MD105FDB4D92954DC8A332FDDD468727E2.PDF",
+            "page_number": 44,
+            "score": 1.1057177999999999
+          },
+          {
+            "chunk_id": 10447,
+            "document_id": 5,
+            "relative_path": "Audit_Tax/Audit_Tax_0004.pdf",
+            "page_number": 29,
+            "score": 1.09081014
+          }
+        ]
+      },
+      "route": "firm_documents"
+    }
+  },
+  {
+    "qid": "Q2",
+    "question": "Explain audit evidence and how procedures map to assertions (existence, completeness, accuracy, valuation, rights and obligations, cut-off).",
+    "latency_ms": 7401.6,
+    "route": "professional",
+    "answer_source": "general_knowledge",
+    "grounded": false,
+    "warnings": [
+      "Professional explanation from model knowledge — not live-verified statutory research unless web sources are attached."
+    ],
+    "sources": [],
+    "answer": "**General Knowledge** (not from firm documents; needs CA verification for current law):\n\n1) **Direct Answer**: Audit evidence refers to the information collected by auditors to support their opinions on financial statements. Procedures are designed to gather evidence that addresses specific assertions made by management regarding the financial statements.\n\n2) **Explanation/Reasoning**: Assertions are claims made by management about various aspects of the financial statements. Auditors perform procedures to gather evidence that either supports or contradicts these assertions. The main assertions include:\n\n- **Existence**: Ensures that assets, liabilities, and equity interests exist at a given date.\n- **Completeness**: Confirms that all transactions and accounts that should be included in the financial statements are indeed included.\n- **Accuracy**: Verifies that amounts and other data relating to recorded transactions have been recorded appropriately.\n- **Valuation/Allocation**: Assesses whether assets, liabilities, and equity are valued correctly and allocated to the appropriate periods.\n- **Rights and Obligations**: Confirms that the entity holds rights to its assets and that liabilities are the obligations of the entity.\n- **Cut-off**: Ensures that transactions are recorded in the correct accounting period.\n\n3) **Relevant Provisions**: While there are no specific statutory provisions that define audit evidence, the International Standards on Auditing (ISA) and the Standards on Auditing (SA) in India provide guidance on the nature and extent of audit evidence required.\n\n4) **Practical Verification Checklist**:\n   - **Existence**: Confirm balances through third-party confirmations (e.g., bank statements, receivables).\n   - **Completeness**: Review subsequent transactions and compare with prior year balances.\n   - **Accuracy**: Recalculate amounts and verify against source documents (invoices, contracts).\n   - **Valuation**: Assess the appropriateness of valuation methods used (e.g., fair value assessments).\n   - **Rights and Obligations**: Inspect legal documents (titles, contracts) to confirm ownership and obligations.\n   - **Cut-off**: Review transactions around year-end to ensure proper period recording.\n\n5) **Firm-document Evidence**: This would typically include working papers, confirmations, and other documentation that supports the audit findings. Specific firm policies may dictate the nature of evidence collected.\n\n6) **Limitations / Missing Evidence**: The effectiveness of audit evidence can be limited by factors such as the inherent limitations of internal controls, the risk of fraud, and the auditor's ability to obtain sufficient appropriate evidence. Additionally, the quality of evidence may vary based on the source and nature of the information collected.",
+    "debug": {
+      "query_language": "en",
+      "embed_query": "Explain audit evidence and how procedures map to assertions (existence, completeness, accuracy, valuation, rights and obligations, cut-off).",
+      "retrieval": {
+        "query": "Client books show an expense discrepancy / possible misclassification. What accounting treatment, supporting documents and audit evidence should we examine? Prefer firm documents and cite pages only when relevant.",
+        "embed_query": "Client books show an expense discrepancy / possible misclassification. What accounting treatment, supporting documents and audit evidence should we examine? Prefer firm documents and cite pages only when relevant.",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 40,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 27003,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 603,
+            "score": 1.1564064000000003
+          },
+          {
+            "chunk_id": 27619,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 705,
+            "score": 1.11778533
+          },
+          {
+            "chunk_id": 28329,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 829,
+            "score": 1.11713877
+          },
+          {
+            "chunk_id": 139585,
+            "document_id": 566,
+            "relative_path": "raw/rbi_downloads/Notifications/Master_Directions/314MD105FDB4D92954DC8A332FDDD468727E2.PDF",
+            "page_number": 44,
+            "score": 1.1057177999999999
+          },
+          {
+            "chunk_id": 10447,
+            "document_id": 5,
+            "relative_path": "Audit_Tax/Audit_Tax_0004.pdf",
+            "page_number": 29,
+            "score": 1.09081014
+          }
+        ]
+      },
+      "route": "professional"
+    }
+  },
+  {
+    "qid": "Q3",
+    "question": "What are the conditions for claiming Input Tax Credit (ITC) under GST, including Section 16, Rule 36/37, Section 17(5), time limits, GSTR-2B reconciliation and the 180-day payment condition?",
+    "latency_ms": 23301.5,
+    "route": "professional",
+    "answer_source": "general_knowledge",
+    "grounded": false,
+    "warnings": [
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "firm_evidence_absent_after_retrieval",
+      "Professional explanation from model knowledge — not live-verified statutory research unless web sources are attached.",
+      "firm_status_then_general_knowledge"
+    ],
+    "sources": [],
+    "answer": "**Firm documents:** No claim-supporting firm-document passage was found in the indexed corpus for this question. I will not invent document names or page numbers.\n\n**General Knowledge** (not firm-grounded; needs CA / current-law verification):\n\nSure! Here’s a structured overview of the conditions for claiming Input Tax Credit (ITC) under GST, focusing on the relevant provisions and themes you mentioned:\n\n### 1) Direct Answer\nTo claim ITC under GST, you must meet specific conditions outlined in Section 16, Rule 36, Rule 37, and Section 17(5) of the CGST Act, along with adhering to time limits and reconciliation requirements.\n\n### 2) Explanation/Reasoning\nClaiming ITC is essential for businesses to reduce their tax liability. However, it comes with strict compliance requirements to ensure that the credit claimed is legitimate and corresponds to actual transactions.\n\n### 3) Relevant Provisions\n#### a) Section 16 (CGST Act)\n- **Conditions for ITC**:\n  1. **Possession of a valid tax invoice or debit note**: You must have a valid document evidencing the purchase.\n  2. **Receipt of goods/services**: You must have received the goods or services for which ITC is claimed.\n  3. **Tax paid to Government**: The tax charged in the invoice must have been paid to the government.\n  4. **Return furnished**: You must have filed the relevant GST returns.\n\n#### b) Section 16(4) (CGST Act)\n- **Time Limit**: ITC can only be claimed for the financial year in which the invoice was issued or the following financial year’s September return. This means you need to claim ITC within this time frame.\n\n#### c) Rule 36 (CGST Rules)\n- **Documentary Requirements**: This rule specifies the documents required to claim ITC, including valid invoices and debit notes. It also outlines the conditions under which ITC can be claimed based on the supplier's compliance.\n\n#### d) Rule 37 (CGST Rules)\n- **180-Day Payment Condition**: If the consideration for the supply is not paid within 180 days from the date of invoice, the ITC claimed must be reversed. If payment is made later, you can re-claim the ITC.\n\n#### e) Section 17(5) (CGST Act)\n- **Blocked Credits**: Certain credits are blocked under this section, including:\n  - ITC on motor vehicles (with exceptions),\n  - ITC on goods/services used for personal consumption,\n  - ITC on certain exempt supplies, etc.\n\n#### f) GSTR-2A/2B Reconciliation\n- GSTR-2A and GSTR-2B serve as reconciliation tools. They reflect the ITC available based on the supplier's filings. However, discrepancies do not automatically disqualify ITC claims; each case must be evaluated based on the underlying facts.\n\n### 4) Practical Verification Checklist\n- Ensure you have valid tax invoices/debit notes.\n- Confirm receipt of goods/services.\n- Verify that the tax has been paid to the government.\n- Check that you have filed the necessary GST returns.\n- Ensure that you claim ITC within the stipulated time limits.\n- Review GSTR-2A/2B for discrepancies and assess their impact on your ITC claim.\n\n### 5) Firm-document Evidence\nCurrently, I do not have access to specific firm documents or notifications to verify the latest amendments or notifications. It is advisable to consult a Chartered Accountant for the most current legal text and compliance requirements.\n\n### 6) Limitations / Missing Evidence\nThe above information is based on general knowledge and may require verification against the latest amendments or notifications for the applicable financial year. Always consult a professional for specific cases or complex scenarios.\n\nFeel free to ask if you need further clarification on any specific point!",
+    "debug": {
+      "query_language": "en",
+      "embed_query": "What are the conditions for claiming Input Tax Credit (ITC) under GST, including Section 16, Rule 36/37, Section 17(5), time limits, GSTR-2B reconciliation and the 180-day payment condition? CGST Act Section 16 Input Tax Credit conditions Rule 36 Rule 37 180 days payment Section 17(5) blocked credit GSTR-2B supplier reporting tax invoice debit note",
+      "retrieval": {
+        "query": "What are the conditions for claiming Input Tax Credit (ITC) under GST, including Section 16, Rule 36/37, Section 17(5), time limits, GSTR-2B reconciliation and the 180-day payment condition?",
+        "embed_query": "What are the conditions for claiming Input Tax Credit (ITC) under GST, including Section 16, Rule 36/37, Section 17(5), time limits, GSTR-2B reconciliation and the 180-day payment condition? CGST Act Section 16 Input Tax Credit conditions Rule 36 Rule 37 180 days payment Section 17(5) blocked credit GSTR-2B supplier reporting tax invoice debit note",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 40,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 12671,
+            "document_id": 45,
+            "relative_path": "Audit_Tax/Audit_Tax_0011.pdf",
+            "page_number": 1,
+            "score": 0.79
+          },
+          {
+            "chunk_id": 11885,
+            "document_id": 7,
+            "relative_path": "Audit_Tax/Audit_Tax_0009.pdf",
+            "page_number": 1,
+            "score": 0.79
+          },
+          {
+            "chunk_id": 10670,
+            "document_id": 6,
+            "relative_path": "Audit_Tax/Audit_Tax_0007.pdf",
+            "page_number": 1,
+            "score": 0.79
+          },
+          {
+            "chunk_id": 13850,
+            "document_id": 9,
+            "relative_path": "Audit_Tax/Audit_Tax_0012.pdf",
+            "page_number": 112,
+            "score": 2.5108986000000004
+          }
+        ]
+      },
+      "route": "professional"
+    }
+  },
+  {
+    "qid": "Q4",
+    "question": "When is Income-tax tax audit applicable, and how does Section 44AD presumptive taxation interact with Section 44AB for FY 2024-25 / AY 2025-26?",
+    "latency_ms": 7937.1,
+    "route": "professional",
+    "answer_source": "general_knowledge",
+    "grounded": false,
+    "warnings": [
+      "unverified_section:income_tax_act_1961:2",
+      "unverified_section:income_tax_act_1961:6",
+      "Professional explanation from model knowledge — not live-verified statutory research unless web sources are attached."
+    ],
+    "sources": [],
+    "answer": "**General Knowledge** (not from firm documents; needs CA verification for current law):\n\n1) **Direct answer**: For FY 2024-25 / AY 2025-26, a tax audit under Section 44AB is applicable if the turnover from business exceeds ₹1 crore or if the gross receipts from a profession exceed ₹50 lakh. Section 44AD allows for presumptive taxation for eligible businesses, which can affect the applicability of tax audit provisions.\n\n2) **Explanation/reasoning**:\n   - **Business turnover vs. professional gross receipts**: Business turnover refers to the total sales or revenue generated from business activities, while professional gross receipts pertain to income earned by professionals (like doctors, lawyers, etc.) from their services.\n   - **Tax audit applicability**: If a business's turnover exceeds ₹1 crore, a tax audit is mandatory. For professionals, if gross receipts exceed ₹50 lakh, a tax audit is also required.\n   - **Section 44AD**: This section allows small businesses with a turnover of up to ₹2 crore to declare income at a prescribed rate (usually 8% or 6% for digital transactions) without maintaining detailed books of accounts. If a taxpayer opts for this scheme, they may not be subject to a tax audit unless their turnover exceeds ₹1 crore.\n\n3) **Relevant provisions**:\n   - **Section 44AB**: Tax audit provisions.\n   - **Section 44AD**: Presumptive taxation for small businesses.\n   - **Thresholds**: \n     - General business threshold: ₹1 crore (confirm for FY 2024-25).\n     - Enhanced threshold: ₹10 crore if cash receipts and payments do not exceed 5% of respective totals (confirm exact wording for FY 2024-25).\n     - Profession gross receipts threshold: ₹50 lakh (confirm for FY 2024-25).\n\n4) **Practical verification checklist**:\n   - Confirm the turnover/gross receipts figures for FY 2024-25.\n   - Check if cash receipts and payments conditions are met for the enhanced threshold.\n   - Verify if the taxpayer is opting for Section 44AD and if they meet the eligibility criteria.\n\n5) **Firm-document evidence**: Not applicable as I cannot retrieve specific firm documents.\n\n6) **Limitations / missing evidence**: The exact figures and conditions for FY 2024-25 need to be verified against the latest notifications and amendments. The interaction between Section 44AD and Section 44AB can vary based on specific circumstances, so individual cases may require further analysis.\n\nIn summary, for FY 2024-25 / AY 2025-26, a tax audit is triggered based on turnover or gross receipts thresholds, and Section 44AD provides an option for presumptive taxation that can influence audit requirements. Always verify the latest statutory provisions for accuracy.",
+    "debug": {
+      "query_language": "en",
+      "embed_query": "When is Income-tax tax audit applicable, and how does Section 44AD presumptive taxation interact with Section 44AB for FY 2024-25 / AY 2025-26?",
+      "retrieval": {
+        "query": "What are the conditions for claiming Input Tax Credit (ITC) under GST, including Section 16, Rule 36/37, Section 17(5), time limits, GSTR-2B reconciliation and the 180-day payment condition?",
+        "embed_query": "What are the conditions for claiming Input Tax Credit (ITC) under GST, including Section 16, Rule 36/37, Section 17(5), time limits, GSTR-2B reconciliation and the 180-day payment condition? CGST Act Section 16 Input Tax Credit conditions Rule 36 Rule 37 180 days payment Section 17(5) blocked credit GSTR-2B supplier reporting tax invoice debit note",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 40,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 12671,
+            "document_id": 45,
+            "relative_path": "Audit_Tax/Audit_Tax_0011.pdf",
+            "page_number": 1,
+            "score": 0.79
+          },
+          {
+            "chunk_id": 11885,
+            "document_id": 7,
+            "relative_path": "Audit_Tax/Audit_Tax_0009.pdf",
+            "page_number": 1,
+            "score": 0.79
+          },
+          {
+            "chunk_id": 10670,
+            "document_id": 6,
+            "relative_path": "Audit_Tax/Audit_Tax_0007.pdf",
+            "page_number": 1,
+            "score": 0.79
+          },
+          {
+            "chunk_id": 13850,
+            "document_id": 9,
+            "relative_path": "Audit_Tax/Audit_Tax_0012.pdf",
+            "page_number": 112,
+            "score": 2.5108986000000004
+          }
+        ]
+      },
+      "route": "professional"
+    }
+  },
+  {
+    "qid": "Q5",
+    "question": "How is the first statutory auditor of a company appointed under Section 139(6)? Include Board vs members route, consent/eligibility and filing.",
+    "latency_ms": 6654.9,
+    "route": "professional",
+    "answer_source": "general_knowledge",
+    "grounded": false,
+    "warnings": [
+      "unverified_section:companies_act_2013:3",
+      "unverified_section:companies_act_2013:5",
+      "Professional explanation from model knowledge — not live-verified statutory research unless web sources are attached."
+    ],
+    "sources": [],
+    "answer": "**General Knowledge** (not from firm documents; needs CA verification for current law):\n\n1) **Direct Answer**  \nThe first statutory auditor of a company is appointed by the Board of Directors within 30 days of registration. If the Board fails to do so, the members must appoint the auditor at an extraordinary general meeting (EGM) within 90 days of the Board's failure. The first auditor holds office until the conclusion of the first annual general meeting (AGM).\n\n2) **Explanation/Reasoning**  \n- **Board Appointment**: The Board has the primary responsibility to appoint the first auditor. This is a crucial step as it ensures that the company has an auditor in place to oversee financial reporting from the outset.\n- **Members' Appointment**: If the Board does not appoint the auditor within the stipulated time, they must inform the members, who then have the authority to appoint the auditor during an EGM. This ensures that the company remains compliant with statutory requirements.\n- **Tenure**: The first auditor's tenure lasts until the conclusion of the first AGM, providing a clear timeline for the auditor's responsibilities.\n\n3) **Relevant Provisions**  \n- **Section 139(6)** of the Companies Act, 2013 outlines the appointment process for the first auditor.\n- **Section 141** details the eligibility and disqualification criteria for auditors, ensuring that only qualified individuals or firms can be appointed.\n\n4) **Practical Verification Checklist**  \n- Confirm the current text of Section 139(6) and Section 141 of the Companies Act, 2013.\n- Verify the eligibility and disqualification criteria as per Section 141.\n- Check if the written consent and eligibility certificate from the auditor are obtained.\n- Determine if any filing obligations (like Form ADT-1) apply based on the current Companies (Audit and Auditors) Rules.\n\n5) **Firm-document Evidence**  \n- Evidence of the Board's resolution for the appointment (if applicable).\n- Written consent and eligibility certificate from the appointed auditor.\n- Minutes of the EGM if the members appoint the auditor.\n\n6) **Limitations / Missing Evidence**  \n- The specific requirements for filing Form ADT-1 for the first auditor appointment should be verified from the current Companies (Audit and Auditors) Rules, as it may not be mandatory for the first appointment.\n- The response assumes no prior appointments or special circumstances affecting the appointment process.",
+    "debug": {
+      "query_language": "en",
+      "embed_query": "How is the first statutory auditor of a company appointed under Section 139(6)? Include Board vs members route, consent/eligibility and filing.",
+      "retrieval": {
+        "query": "What are the conditions for claiming Input Tax Credit (ITC) under GST, including Section 16, Rule 36/37, Section 17(5), time limits, GSTR-2B reconciliation and the 180-day payment condition?",
+        "embed_query": "What are the conditions for claiming Input Tax Credit (ITC) under GST, including Section 16, Rule 36/37, Section 17(5), time limits, GSTR-2B reconciliation and the 180-day payment condition? CGST Act Section 16 Input Tax Credit conditions Rule 36 Rule 37 180 days payment Section 17(5) blocked credit GSTR-2B supplier reporting tax invoice debit note",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 40,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 12671,
+            "document_id": 45,
+            "relative_path": "Audit_Tax/Audit_Tax_0011.pdf",
+            "page_number": 1,
+            "score": 0.79
+          },
+          {
+            "chunk_id": 11885,
+            "document_id": 7,
+            "relative_path": "Audit_Tax/Audit_Tax_0009.pdf",
+            "page_number": 1,
+            "score": 0.79
+          },
+          {
+            "chunk_id": 10670,
+            "document_id": 6,
+            "relative_path": "Audit_Tax/Audit_Tax_0007.pdf",
+            "page_number": 1,
+            "score": 0.79
+          },
+          {
+            "chunk_id": 13850,
+            "document_id": 9,
+            "relative_path": "Audit_Tax/Audit_Tax_0012.pdf",
+            "page_number": 112,
+            "score": 2.5108986000000004
+          }
+        ]
+      },
+      "route": "professional"
+    }
+  },
+  {
+    "qid": "Q6",
+    "question": "For a banking / branch audit, what procedures apply to bank reconciliation, inter-branch entries, suspense accounts, nostro accounts and outstanding entries? Cite firm guidance pages when available.",
+    "latency_ms": 18221.8,
+    "route": "firm_documents",
+    "answer_source": "mixed",
+    "grounded": false,
+    "warnings": [
+      "Professional explanation from model knowledge — not live-verified statutory research unless web sources are attached.",
+      "firm_status_then_general_knowledge"
+    ],
+    "sources": [
+      {
+        "document_id": 27,
+        "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "page_number": 286,
+        "chunk_id": 25196,
+        "score": 6.115826100000001
+      },
+      {
+        "document_id": 27,
+        "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "page_number": 783,
+        "chunk_id": 28055,
+        "score": 6.404546000000001
+      },
+      {
+        "document_id": 27,
+        "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+        "page_number": 162,
+        "chunk_id": 24441,
+        "score": 6.073548400000001
+      }
+    ],
+    "answer": "**Firm documents** (claim-supporting citations):\n\n1) For a banking/branch audit, specific procedures apply to bank reconciliation, inter-branch entries, suspense accounts, nostro accounts, and outstanding entries as outlined in the Guidance Note on Audit of Banks.\n\n2) Explanation/Reasoning:\n   - **Bank Reconciliation**: \n     - Inspect bank reconciliation statements for accuracy.\n     - Verify long-outstanding entries and ensure they are cleared.\n   - **Inter-Branch Entries**: \n     - Obtain relevant information from branch audit reports.\n     - Segregate credit entries outstanding for more than five years and transfer them to a 'Blocked Account' (Guidance Note, p.286).\n   - **Suspense Accounts**: \n     - Review entries in suspense accounts for appropriateness and ensure timely clearance.\n   - **Nostro Accounts**: \n     - Prepare reconciliation statements for each foreign office or correspondent (Guidance Note, p.783).\n     - Verify outstanding debits and recommend provisions where necessary (Guidance Note, p.162).\n   - **Outstanding Entries**: \n     - Check for long-outstanding entries and ensure they are cleared.\n     - Set off credits against debits only with head office permission for long outstanding entries (Guidance Note, p.162).\n\n3) Relevant Provisions:\n   - Guidance Note on Audit of Banks (Revised 2026) provides detailed procedures for each of these areas.\n\n4) Practical Verification Checklist:\n   - Review bank reconciliation statements.\n   - Inspect inter-branch audit reports.\n   - Verify suspense account entries.\n   - Check nostro account reconciliation statements.\n   - Confirm clearance of outstanding entries.\n\n5) Firm-document evidence:\n   - Inter-branch accounts and provisioning: (raw/Rag/Guidance Note_Audit of Banks_2026.pdf, p.286)\n   - Nostro accounts reconciliation: (raw/Rag/Guidance Note_Audit of Banks_2026.pdf, p.783)\n   - Outstanding entries and provisions: (raw/Rag/Guidance Note_Audit of Banks_2026.pdf, p.162)\n\n6) Limitations / Missing Evidence:\n   - No specific details on the exact procedures for suspense accounts beyond clearance checks were provided in the context.\n\n**General Knowledge** (not firm-grounded; needs CA / current-law verification):\n\nFor a banking/branch audit, here are the specific auditor procedures related to bank reconciliation, inter-branch entries, suspense accounts, nostro accounts, and outstanding entries:\n\n1. **Bank Reconciliation Statement (BRS)**:\n   - Inspect the BRS prepared by the bank and ensure it is reconciled with the bank statement.\n   - Verify the timing differences and ensure they are appropriately accounted for.\n   - Check for any unusual or significant reconciling items and investigate their nature.\n\n2. **Inter-Branch Entries**:\n   - Review inter-branch transactions for proper authorization and documentation.\n   - Ensure that inter-branch entries are recorded in the respective branch accounts and reconciled regularly.\n   - Inspect the reconciliation of inter-branch accounts to ensure that all entries are accounted for and discrepancies are resolved.\n\n3. **Suspense Accounts**:\n   - Examine the entries in the suspense account to determine their nature and reason for being held in suspense.\n   - Verify that there is a clear plan for clearing suspense items and that they are not held indefinitely.\n   - Check for any stale entries and ensure they are investigated and resolved.\n\n4. **Nostro Accounts**:\n   - Review the transactions in the nostro accounts to ensure they are accurately recorded and reconciled with the bank statements.\n   - Inspect the documentation supporting the transactions in the nostro accounts.\n   - Ensure that any discrepancies are promptly addressed and resolved.\n\n5. **Outstanding Entries**:\n   - Analyze outstanding entries in the bank reconciliation to determine their age and reason for being outstanding.\n   - Verify that appropriate follow-up actions are taken for long-outstanding entries.\n   - Ensure that there is a process in place for clearing outstanding items in a timely manner.\n\n### Firm Guidance Reference\nFor specific guidance, refer to the **Guidance Note on Audit of Banks**. Unfortunately, I cannot provide exact page numbers or relative paths as I do not have access to firm documents. You may need to consult the latest version of the Guidance Note for detailed procedures.\n\n### Limitations\nThe effectiveness of these procedures may depend on the specific context of the bank being audited, including its size, complexity, and internal controls. Always consider the latest regulatory updates and firm policies when conducting the audit.",
+    "debug": {
+      "query_language": "en",
+      "embed_query": "For a banking / branch audit, what procedures apply to bank reconciliation, inter-branch entries, suspense accounts, nostro accounts and outstanding entries? Cite firm guidance pages when available. Guidance Note Audit of Banks bank reconciliation statement suspense account inter-branch inter-office nostro outstanding entries stale entries ageing subsequent clearance",
+      "retrieval": {
+        "query": "For a banking / branch audit, what procedures apply to bank reconciliation, inter-branch entries, suspense accounts, nostro accounts and outstanding entries? Cite firm guidance pages when available.",
+        "embed_query": "For a banking / branch audit, what procedures apply to bank reconciliation, inter-branch entries, suspense accounts, nostro accounts and outstanding entries? Cite firm guidance pages when available. Guidance Note Audit of Banks bank reconciliation statement suspense account inter-branch inter-office nostro outstanding entries stale entries ageing subsequent clearance",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 40,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 28055,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 783,
+            "score": 6.404546000000001
+          },
+          {
+            "chunk_id": 12671,
+            "document_id": 45,
+            "relative_path": "Audit_Tax/Audit_Tax_0011.pdf",
+            "page_number": 1,
+            "score": 0.5900000000000001
+          },
+          {
+            "chunk_id": 11885,
+            "document_id": 7,
+            "relative_path": "Audit_Tax/Audit_Tax_0009.pdf",
+            "page_number": 1,
+            "score": 0.5900000000000001
+          },
+          {
+            "chunk_id": 10670,
+            "document_id": 6,
+            "relative_path": "Audit_Tax/Audit_Tax_0007.pdf",
+            "page_number": 1,
+            "score": 0.5900000000000001
+          },
+          {
+            "chunk_id": 25196,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 286,
+            "score": 6.115826100000001
+          },
+          {
+            "chunk_id": 24441,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 162,
+            "score": 6.073548400000001
+          },
+          {
+            "chunk_id": 28042,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 782,
+            "score": 6.004237000000001
+          },
+          {
+            "chunk_id": 28064,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 785,
+            "score": 5.952580700000001
+          }
+        ]
+      },
+      "route": "firm_documents"
+    }
+  },
+  {
+    "qid": "Q7",
+    "question": "Explain Section 450 of the CGST Act and its penalty.",
+    "latency_ms": 5954.4,
+    "route": "professional",
+    "answer_source": "general_knowledge",
+    "grounded": false,
+    "warnings": [
+      "blocked_section:cgst_act_2017:450",
+      "Professional explanation from model knowledge — not live-verified statutory research unless web sources are attached."
+    ],
+    "sources": [],
+    "answer": "**General Knowledge** (not from firm documents; needs CA verification for current law):\n\nLegal verification note:\n- Section 450 under Central Goods and Services Tax Act, 2017: local registry does not list this section (registry range is a screening aid only, not a substitute for the official Act text). Do not assume Section 125 (or any other general penalty) applies automatically.\n\nAuthoritative Act text was not fetched here. Before naming any penalty section, identify the alleged contravention, the period, and whether a specific penalty provision applies — do not assume one general penalty covers every case.",
+    "debug": {
+      "query_language": "en",
+      "embed_query": "Explain Section 450 of the CGST Act and its penalty.",
+      "retrieval": {
+        "query": "For a banking / branch audit, what procedures apply to bank reconciliation, inter-branch entries, suspense accounts, nostro accounts and outstanding entries? Cite firm guidance pages when available.",
+        "embed_query": "For a banking / branch audit, what procedures apply to bank reconciliation, inter-branch entries, suspense accounts, nostro accounts and outstanding entries? Cite firm guidance pages when available. Guidance Note Audit of Banks bank reconciliation statement suspense account inter-branch inter-office nostro outstanding entries stale entries ageing subsequent clearance",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 40,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 28055,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 783,
+            "score": 6.404546000000001
+          },
+          {
+            "chunk_id": 12671,
+            "document_id": 45,
+            "relative_path": "Audit_Tax/Audit_Tax_0011.pdf",
+            "page_number": 1,
+            "score": 0.5900000000000001
+          },
+          {
+            "chunk_id": 11885,
+            "document_id": 7,
+            "relative_path": "Audit_Tax/Audit_Tax_0009.pdf",
+            "page_number": 1,
+            "score": 0.5900000000000001
+          },
+          {
+            "chunk_id": 10670,
+            "document_id": 6,
+            "relative_path": "Audit_Tax/Audit_Tax_0007.pdf",
+            "page_number": 1,
+            "score": 0.5900000000000001
+          },
+          {
+            "chunk_id": 25196,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 286,
+            "score": 6.115826100000001
+          },
+          {
+            "chunk_id": 24441,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 162,
+            "score": 6.073548400000001
+          },
+          {
+            "chunk_id": 28042,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 782,
+            "score": 6.004237000000001
+          },
+          {
+            "chunk_id": 28064,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 785,
+            "score": 5.952580700000001
+          }
+        ]
+      },
+      "route": "professional"
+    }
+  },
+  {
+    "qid": "Q8",
+    "question": "Calculate GST at 18% on 50000. State assumptions for intra-state vs inter-state.",
+    "latency_ms": 9.2,
+    "route": "calculation",
+    "answer_source": "calculated",
+    "grounded": false,
+    "warnings": [],
+    "sources": [],
+    "answer": "**Result:** 9000.00\n**Formula:** GST = base × rate / 100; Total = base + GST\n**Inputs:** base=50000, rate_percent=18\n**Steps:**\n- Base = 50000\n- Rate = 18%\n- GST = 50000 × 18 / 100 = 9000.00\n- Invoice total (base + GST) = 59000.00\n- If intra-state at 18%: CGST 4500.00 + SGST 4500.00; if inter-state: IGST 9000.00\nAssumption: Rate applied as a flat percentage on the given base.\nAssumption: Intra-state → CGST+SGST split of the GST amount; inter-state → IGST equal to the GST amount (place of supply not verified).",
+    "debug": null
+  },
+  {
+    "qid": "Q9",
+    "question": "Give general business recommendations to improve working capital and cash flow for a mid-size trading firm.",
+    "latency_ms": 8036.5,
+    "route": "professional",
+    "answer_source": "general_knowledge",
+    "grounded": false,
+    "warnings": [
+      "Professional explanation from model knowledge — not live-verified statutory research unless web sources are attached."
+    ],
+    "sources": [],
+    "answer": "**General Knowledge** (not from firm documents; needs CA verification for current law):\n\nHere are some general recommendations to improve working capital and cash flow for a mid-size trading firm:\n\n1. **Inventory Management**:\n   - Optimize inventory levels to reduce holding costs. Implement just-in-time (JIT) inventory systems to minimize excess stock.\n   - Regularly review inventory turnover ratios to identify slow-moving items and take necessary actions, such as discounts or promotions.\n\n2. **Accounts Receivable Management**:\n   - Tighten credit policies and conduct credit checks on new customers to minimize bad debts.\n   - Implement efficient invoicing processes and follow up promptly on overdue accounts. Consider offering discounts for early payments to encourage quicker collections.\n\n3. **Accounts Payable Management**:\n   - Negotiate better payment terms with suppliers to extend payment periods without harming relationships. This can help retain cash longer.\n   - Take advantage of early payment discounts offered by suppliers when cash flow allows.\n\n4. **Cash Flow Forecasting**:\n   - Prepare regular cash flow forecasts to anticipate cash needs and identify potential shortfalls. This helps in planning for financing needs in advance.\n   - Monitor cash flow trends and adjust operations accordingly to avoid cash crunches.\n\n5. **Cost Control**:\n   - Review operational expenses regularly and identify areas for cost reduction. This could include renegotiating contracts or finding more cost-effective suppliers.\n   - Implement a budget and stick to it, ensuring that all departments are aware of their spending limits.\n\n6. **Sales Strategy**:\n   - Diversify the customer base to reduce dependency on a few clients. This can help stabilize cash flow.\n   - Explore new markets or product lines to increase sales and revenue.\n\n7. **Financing Options**:\n   - Consider short-term financing options, such as working capital loans or lines of credit, to manage cash flow gaps.\n   - Evaluate the use of factoring or invoice discounting to improve cash flow from receivables.\n\n8. **Technology Utilization**:\n   - Invest in accounting and inventory management software to streamline processes and improve accuracy in financial reporting.\n   - Use data analytics to gain insights into sales trends and customer behavior, aiding in better decision-making.\n\n9. **Regular Review and Adjustment**:\n   - Conduct regular reviews of financial performance and working capital metrics. Adjust strategies based on performance and market conditions.\n\n10. **Employee Training**:\n    - Train employees on the importance of cash flow management and encourage them to contribute ideas for improving efficiency and reducing costs.\n\nThese strategies can help enhance the working capital position and improve cash flow, ultimately leading to better financial health for the trading firm.",
+    "debug": {
+      "query_language": "en",
+      "embed_query": "Give general business recommendations to improve working capital and cash flow for a mid-size trading firm.",
+      "retrieval": {
+        "query": "For a banking / branch audit, what procedures apply to bank reconciliation, inter-branch entries, suspense accounts, nostro accounts and outstanding entries? Cite firm guidance pages when available.",
+        "embed_query": "For a banking / branch audit, what procedures apply to bank reconciliation, inter-branch entries, suspense accounts, nostro accounts and outstanding entries? Cite firm guidance pages when available. Guidance Note Audit of Banks bank reconciliation statement suspense account inter-branch inter-office nostro outstanding entries stale entries ageing subsequent clearance",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 40,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 28055,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 783,
+            "score": 6.404546000000001
+          },
+          {
+            "chunk_id": 12671,
+            "document_id": 45,
+            "relative_path": "Audit_Tax/Audit_Tax_0011.pdf",
+            "page_number": 1,
+            "score": 0.5900000000000001
+          },
+          {
+            "chunk_id": 11885,
+            "document_id": 7,
+            "relative_path": "Audit_Tax/Audit_Tax_0009.pdf",
+            "page_number": 1,
+            "score": 0.5900000000000001
+          },
+          {
+            "chunk_id": 10670,
+            "document_id": 6,
+            "relative_path": "Audit_Tax/Audit_Tax_0007.pdf",
+            "page_number": 1,
+            "score": 0.5900000000000001
+          },
+          {
+            "chunk_id": 25196,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 286,
+            "score": 6.115826100000001
+          },
+          {
+            "chunk_id": 24441,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 162,
+            "score": 6.073548400000001
+          },
+          {
+            "chunk_id": 28042,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 782,
+            "score": 6.004237000000001
+          },
+          {
+            "chunk_id": 28064,
+            "document_id": 27,
+            "relative_path": "raw/Rag/Guidance Note_Audit of Banks_2026.pdf",
+            "page_number": 785,
+            "score": 5.952580700000001
+          }
+        ]
+      },
+      "route": "professional"
+    }
+  },
+  {
+    "qid": "Q10",
+    "question": "GST ITC claim karne se pehle kaunse red flags check karna chahiye? Invoice, goods receipt, GSTR-2B, supplier reporting, payment, blocked credit aur time limit samjhao — suspicion vs proven non-compliance clearly batao.",
+    "latency_ms": 35576.9,
+    "route": "professional",
+    "answer_source": "mixed",
+    "grounded": false,
+    "warnings": [
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "uncited_bullet_kept",
+      "Professional explanation from model knowledge — not live-verified statutory research unless web sources are attached.",
+      "firm_status_then_general_knowledge"
+    ],
+    "sources": [
+      {
+        "document_id": 9,
+        "relative_path": "Audit_Tax/Audit_Tax_0012.pdf",
+        "page_number": 112,
+        "chunk_id": 13850,
+        "score": 2.4916226000000004
+      }
+    ],
+    "answer": "**Firm documents** (claim-supporting citations):\n\nGST ITC claim karne se pehle kuch important red flags check karne chahiye. Yeh red flags aapko suspicious transactions ya non-compliance identify karne mein madad karte hain.\n\n### 1. Invoice Validity\n- **Check for valid tax invoice**: Invoice ko CGST Act ke provisions ke according valid hona chahiye.\n- **Suspicion**: Agar invoice incomplete hai ya GSTIN nahi hai, toh yeh suspicious ho sakta hai.\n\n### 2. Goods Receipt\n- **Receipt of goods/services**: Ensure ki aapne jo goods/services claim kiye hain, wo aapko actual mein mile hain.\n- **Suspicion**: Agar goods receipt nahi hai ya goods ka physical verification nahi hua, toh yeh red flag hai.\n\n### 3. GSTR-2B Reconciliation\n- **GSTR-2B check**: Aapko apne GSTR-2B se match karna chahiye ki supplier ne GST return file kiya hai ya nahi.\n- **Suspicion**: Agar supplier ka GSTR-2B mein naam nahi hai ya mismatch hai, toh yeh suspicious hai.\n\n### 4. Supplier Reporting\n- **Supplier compliance**: Supplier ka GSTIN valid hona chahiye aur unka status active hona chahiye.\n- **Suspicion**: Agar supplier suspended ya cancelled hai, toh ITC claim karna risky hai (\n\n**Source:** Audit_Tax/Audit_Tax_0012.pdf; Audit_Tax/Audit_Tax_0012.pdf\n\n**General Knowledge** (not firm-grounded; needs CA / current-law verification):\n\nGST ITC claim karne se pehle kuch important red flags check karna zaroori hai. Yeh red flags aapko suspicious transactions ya non-compliance se bachne mein madad karte hain. Chaliye, in themes ko detail mein samjhte hain:\n\n### 1) Valid Tax Invoice / Debit Note\n- **Check**: Aapke paas valid tax invoice ya debit note hona chahiye. Invoice par GST number, date, amount, aur supplier ki details sahi honi chahiye.\n- **Suspicion vs Proven Non-Compliance**: Agar invoice incomplete hai ya fake lag raha hai, toh yeh suspicion hai. Agar supplier ka GST number valid nahi hai ya GST return file nahi kiya gaya hai, toh yeh proven non-compliance ho sakta hai.\n\n### 2) Receipt of Goods/Services\n- **Check**: Aapko yeh confirm karna hoga ki aapne goods ya services receive ki hain. Delivery challan ya goods receipt note ka hona zaroori hai.\n- **Suspicion vs Proven Non-Compliance**: Agar aapko goods receive nahi hue hain lekin invoice hai, toh yeh suspicion hai. Agar supplier ne goods dispatch nahi kiye hain ya aapke paas koi proof nahi hai, toh yeh proven non-compliance ho sakta hai.\n\n### 3) Tax Paid to Government\n- **Check**: Supplier ko GST ka tax government ko pay karna chahiye. Aap GSTR-2B se verify kar sakte hain ki supplier ne tax pay kiya hai ya nahi.\n- **Suspicion vs Proven Non-Compliance**: Agar GSTR-2B mein tax amount mismatch hai, toh yeh suspicion hai. Agar supplier ne tax pay nahi kiya hai, toh yeh proven non-compliance hai.\n\n### 4) Return Furnished\n- **Check**: Supplier ko apne GST returns timely file karne chahiye. Aap GSTR-1 aur GSTR-3B check kar sakte hain.\n- **Suspicion vs Proven Non-Compliance**: Agar supplier ne return file nahi kiya hai, toh yeh suspicion hai. Agar supplier ne deliberately false information di hai, toh yeh proven non-compliance hai.\n\n### 5) Time Limit (s.16(4))\n- **Check**: ITC claim karne ki time limit hoti hai. Generally, aapko September month ke return tak claim karna hota hai jo financial year ke end ke baad hota hai.\n- **Suspicion vs Proven Non-Compliance**: Agar aap time limit ke andar claim nahi kar rahe hain, toh yeh suspicion hai. Agar aapne claim kiya hai lekin time limit cross ho gayi hai, toh yeh proven non-compliance hai.\n\n### 6) Documentary Requirements (Rule 36)\n- **Check**: Rule 36 ke according, aapko specific documents ki zaroorat hoti hai jaise valid invoices, payment proof, etc.\n- **Suspicion vs Proven Non-Compliance**: Agar documents incomplete hain, toh yeh suspicion hai. Agar aapke paas required documents nahi hain, toh yeh proven non-compliance hai.\n\n### 7) Payment to Supplier (Rule 37)\n- **Check**: Agar aapne supplier ko payment nahi kiya hai within 180 days, toh aapko ITC reverse karna padega.\n- **Suspicion vs Proven Non-Compliance**: Agar payment pending hai, toh yeh suspicion hai. Agar aapne payment nahi kiya hai aur ITC claim kiya hai, toh yeh proven non-compliance hai.\n\n### 8) Blocked Credits (s.17(5))\n- **Check**: Kuch specific items par ITC claim nahi kiya ja sakta, jaise personal expenses, motor vehicles (certain conditions mein), etc.\n- **Suspicion vs Proven Non-Compliance**: Agar aap blocked credits claim kar rahe hain, toh yeh suspicion hai. Agar aapne knowingly blocked credits claim kiye hain, toh yeh proven non-compliance hai.\n\n### 9) GSTR-2A/2B Reconciliation\n- **Check**: GSTR-2A aur 2B aapko supplier ki reporting ke against aapke ITC claims ko reconcile karne mein madad karte hain.\n- **Suspicion vs Proven Non-Compliance**: Agar GSTR-2B mein mismatch hai, toh yeh suspicion hai. Agar supplier ne galat information di hai aur aapne us par claim kiya hai, toh yeh proven non-compliance hai.\n\n### Conclusion\nIn red flags ko dhyan mein rakhkar aap apne GST ITC claims ko verify kar sakte hain. Agar aapko kisi bhi point par doubt hai, toh professional advice lena zaroori hai.",
+    "debug": {
+      "query_language": "hinglish",
+      "embed_query": "What red flags should be checked before claiming GST ITC? Explain the importance of invoice, goods receipt, GSTR-2B, supplier reporting, payment, blocked credit, and time limits — clearly differentiate between suspicion and proven non-compliance. CGST Act Section 16 Input Tax Credit conditions Rule 36 Rule 37 180 days payment Section 17(5) blocked credit GSTR-2B supplier reporting tax invoice debit note",
+      "retrieval": {
+        "query": "GST ITC claim karne se pehle kaunse red flags check karna chahiye? Invoice, goods receipt, GSTR-2B, supplier reporting, payment, blocked credit aur time limit samjhao — suspicion vs proven non-compliance clearly batao.",
+        "embed_query": "What red flags should be checked before claiming GST ITC? Explain the importance of invoice, goods receipt, GSTR-2B, supplier reporting, payment, blocked credit, and time limits — clearly differentiate between suspicion and proven non-compliance. CGST Act Section 16 Input Tax Credit conditions Rule 36 Rule 37 180 days payment Section 17(5) blocked credit GSTR-2B supplier reporting tax invoice debit note",
+        "hybrid_fts_enabled": true,
+        "fts_hit_count": 16,
+        "dense_hit_count": 50,
+        "score_min": 0.45,
+        "hits": [
+          {
+            "chunk_id": 13850,
+            "document_id": 9,
+            "relative_path": "Audit_Tax/Audit_Tax_0012.pdf",
+            "page_number": 112,
+            "score": 2.4916226000000004
+          },
+          {
+            "chunk_id": 13904,
+            "document_id": 19,
+            "relative_path": "raw/Rag/Beyond the Balancesheet_March 2026.pdf",
+            "page_number": 6,
+            "score": 2.2811659000000004
+          }
+        ]
+      },
+      "route": "professional"
+    }
+  }
+]

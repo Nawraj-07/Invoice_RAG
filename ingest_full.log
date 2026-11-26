@@ -1,0 +1,122 @@
+START {
+  "documents": 204,
+  "chunks": 37580,
+  "by_status": {
+    "needs_ocr": 6,
+    "parsed": 1,
+    "embedded": 186,
+    "discovered": 11
+  },
+  "qdrant_points": 40636
+}
+Discovering all files under DATA_ROOT (read-only)...
+Discovered allow PDFs: 1002 (deny/skip/other omitted from ingest)
+[260/1002] {'registered': 200, 'embedded': 194, 'needs_ocr': 6, 'skipped_dup': 60, 'failed': 0} last=raw/itr_downloads/2022-23/General/ITR-7%20FAQ.pdf
+[280/1002] {'registered': 216, 'embedded': 210, 'needs_ocr': 6, 'skipped_dup': 64, 'failed': 0} last=raw/itr_downloads/2023-24/General/ITR%204_Schema%20change%20document_AY2023-24_V1.2.pdf
+[290/1002] {'registered': 225, 'embedded': 219, 'needs_ocr': 6, 'skipped_dup': 65, 'failed': 0} last=raw/itr_downloads/2023-24/General/ITR4_Notified%20Form%20AY%202023-24.pdf
+[300/1002] {'registered': 231, 'embedded': 225, 'needs_ocr': 6, 'skipped_dup': 69, 'failed': 0} last=raw/itr_downloads/2024-25/General/CBDT_e-Filing_ITR%202_Validation%20Rules%20for%20AY%202024-25.pdf
+[310/1002] {'registered': 241, 'embedded': 235, 'needs_ocr': 6, 'skipped_dup': 69, 'failed': 0} last=raw/itr_downloads/2024-25/General/ITR%206_Schema%20change%20document_AY2024-25_V1.2.pdf
+[320/1002] {'registered': 247, 'embedded': 241, 'needs_ocr': 6, 'skipped_dup': 73, 'failed': 0} last=raw/itr_downloads/2025-26/General/CBDT_e-Filing_ITR%205_Validation%20Rules_V%201.0.pdf
+[330/1002] {'registered': 257, 'embedded': 251, 'needs_ocr': 6, 'skipped_dup': 73, 'failed': 0} last=raw/itr_downloads/2025-26/General/ITR%206_Schema%20change%20document_AY2025-26_V1.3.pdf
+[340/1002] {'registered': 260, 'embedded': 254, 'needs_ocr': 6, 'skipped_dup': 80, 'failed': 0} last=raw/rbi_downloads/Press_Releases/PR10157A56D4D5F1F495F85123FCE6D8808BD.PDF
+[350/1002] {'registered': 270, 'embedded': 264, 'needs_ocr': 6, 'skipped_dup': 80, 'failed': 0} last=raw/rbi_downloads/Press_Releases/PR1111DA94E110B314894AEBFCA994DE98E7E.PDF
+[360/1002] {'registered': 280, 'embedded': 274, 'needs_ocr': 6, 'skipped_dup': 80, 'failed': 0} last=raw/rbi_downloads/Press_Releases/PR795CACB38F121F4174A3E0837FF5AEC6C6.PDF
+[370/1002] {'registered': 290, 'embedded': 284, 'needs_ocr': 6, 'skipped_dup': 80, 'failed': 0} last=raw/rbi_downloads/Press_Releases/PR89MMO76EB3C38224448FAB33C41C5A993DA0C.PDF
+[380/1002] {'registered': 300, 'embedded': 294, 'needs_ocr': 6, 'skipped_dup': 80, 'failed': 0} last=raw/rbi_downloads/Press_Releases/PR99919ADB7A9C7E40E3A23C92C85121DD3C.PDF
+[390/1002] {'registered': 308, 'embedded': 302, 'needs_ocr': 6, 'skipped_dup': 82, 'failed': 0} last=raw/rbi_downloads/Speeches/GOVERNOR200426B30CCFF0B0A84B93AB0903BA0C5A9941.PDF
+[410/1002] {'registered': 320, 'embedded': 313, 'needs_ocr': 7, 'skipped_dup': 90, 'failed': 0} last=raw/rbi_downloads/Legal_Framework/Regulations/Reserve Bank of India Employees_ Provident Fund Regulations, 1935.pdf
+[430/1002] {'registered': 331, 'embedded': 324, 'needs_ocr': 7, 'skipped_dup': 99, 'failed': 0} last=raw/rbi_downloads/Notifications/Master_Circulars/04MC01042025636879CB4F0548F490DC312D96B7D2C1.PDF
+[450/1002] {'registered': 347, 'embedded': 340, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 0} last=raw/rbi_downloads/Notifications/Master_Directions/02MD787706E669D641C090B415DBE22DEE29.PDF
+FAIL raw/rbi_downloads/Notifications/Master_Directions/07MIP0101168C51C4CB845342D09E8A4A613B1F1C6D.PDF: timed out
+[460/1002] {'registered': 357, 'embedded': 349, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 1} last=raw/rbi_downloads/Notifications/Master_Directions/107MDITGOVERNANCE3303572008604C67AC25B84292D85567.PDF
+[470/1002] {'registered': 367, 'embedded': 359, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 1} last=raw/rbi_downloads/Notifications/Master_Directions/118MDE97B8ED9A09B4B21BE7FDDE5F836CD09.PDF
+[480/1002] {'registered': 377, 'embedded': 369, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 1} last=raw/rbi_downloads/Notifications/Master_Directions/136MD25042025D32CA11EFBFC425288223F9E7FA96AF4.PDF
+[490/1002] {'registered': 387, 'embedded': 379, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 1} last=raw/rbi_downloads/Notifications/Master_Directions/148MD.PDF
+[500/1002] {'registered': 397, 'embedded': 389, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 1} last=raw/rbi_downloads/Notifications/Master_Directions/157MD.PDF
+[510/1002] {'registered': 407, 'embedded': 399, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 1} last=raw/rbi_downloads/Notifications/Master_Directions/167MD.PDF
+[520/1002] {'registered': 417, 'embedded': 409, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 1} last=raw/rbi_downloads/Notifications/Master_Directions/177MD.PDF
+FAIL raw/rbi_downloads/Notifications/Master_Directions/185MD.PDF: timed out
+[530/1002] {'registered': 427, 'embedded': 418, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 2} last=raw/rbi_downloads/Notifications/Master_Directions/187MD.PDF
+[540/1002] {'registered': 437, 'embedded': 428, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 2} last=raw/rbi_downloads/Notifications/Master_Directions/197MD.PDF
+FAIL raw/rbi_downloads/Notifications/Master_Directions/204MD.PDF: timed out
+[550/1002] {'registered': 447, 'embedded': 437, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 3} last=raw/rbi_downloads/Notifications/Master_Directions/208MD.PDF
+[560/1002] {'registered': 457, 'embedded': 447, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 3} last=raw/rbi_downloads/Notifications/Master_Directions/219MD.PDF
+[570/1002] {'registered': 467, 'embedded': 457, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 3} last=raw/rbi_downloads/Notifications/Master_Directions/229MD.PDF
+[580/1002] {'registered': 477, 'embedded': 467, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 3} last=raw/rbi_downloads/Notifications/Master_Directions/239MD.PDF
+FAIL raw/rbi_downloads/Notifications/Master_Directions/246MD.PDF: timed out
+[590/1002] {'registered': 487, 'embedded': 476, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 4} last=raw/rbi_downloads/Notifications/Master_Directions/250MD.PDF
+FAIL raw/rbi_downloads/Notifications/Master_Directions/256MD.PDF: timed out
+[600/1002] {'registered': 497, 'embedded': 485, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 5} last=raw/rbi_downloads/Notifications/Master_Directions/260MD.PDF
+[610/1002] {'registered': 507, 'embedded': 495, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 5} last=raw/rbi_downloads/Notifications/Master_Directions/270MD0F410014D53F4900814935480D096DDA.PDF
+FAIL raw/rbi_downloads/Notifications/Master_Directions/273MD1E2C8ADF7F3D4881933547E0AAABCFA4.PDF: timed out
+[620/1002] {'registered': 517, 'embedded': 504, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 6} last=raw/rbi_downloads/Notifications/Master_Directions/280MD71ABEC5E655C4CE7816646F849E5CB29.PDF
+[630/1002] {'registered': 527, 'embedded': 514, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 6} last=raw/rbi_downloads/Notifications/Master_Directions/289MDA4C31A1342334925BEA8860F1C07A2E2.PDF
+[640/1002] {'registered': 537, 'embedded': 524, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 6} last=raw/rbi_downloads/Notifications/Master_Directions/299MDEC55794FB96E4E52A5B5D0893EBE36F6.PDF
+FAIL raw/rbi_downloads/Notifications/Master_Directions/300MDF58DB7A7A9564C0CA00ABE5D6A0A07F1.PDF: timed out
+[650/1002] {'registered': 547, 'embedded': 533, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 7} last=raw/rbi_downloads/Notifications/Master_Directions/308MD5EFEC2756D6C49D89939321BFA1112ED.PDF
+FAIL raw/rbi_downloads/Notifications/Master_Directions/313MD02F712F901B74064B5DFB5389AAF4635.PDF: timed out
+[660/1002] {'registered': 557, 'embedded': 542, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 8} last=raw/rbi_downloads/Notifications/Master_Directions/318MDE0794991DA36479EAF4267E99E78C5D4.PDF
+FAIL raw/rbi_downloads/Notifications/Master_Directions/321MDD26060BC94C943C8B5907F5E328E0F1B.PDF: timed out
+[670/1002] {'registered': 567, 'embedded': 551, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 9} last=raw/rbi_downloads/Notifications/Master_Directions/328MDCA89E7AD35574A5E8A94F83F329293A2.PDF
+FAIL raw/rbi_downloads/Notifications/Master_Directions/332MD172466A0BC46438DB5E53C03F90E5D97.PDF: timed out
+FAIL raw/rbi_downloads/Notifications/Master_Directions/337MD82046EB95DF047E7B6D4977E1D1B344E.PDF: timed out
+FAIL raw/rbi_downloads/Notifications/Master_Directions/338MD82DA791B78C840DA9CE556AD2F6A099E.PDF: timed out
+[690/1002] {'registered': 587, 'embedded': 568, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 12} last=raw/rbi_downloads/Notifications/Master_Directions/347MD5CC21D3597C04354B67A42A1A4CB439C.PDF
+FAIL raw/rbi_downloads/Notifications/Master_Directions/351MD74108723E6DA484E954DB9D2C7ED184C.PDF: timed out
+[700/1002] {'registered': 597, 'embedded': 577, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 13} last=raw/rbi_downloads/Notifications/Master_Directions/357MD501BDDC9758E40B592D1AD2D919CC6AF.PDF
+[710/1002] {'registered': 607, 'embedded': 587, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 13} last=raw/rbi_downloads/Notifications/Master_Directions/367MD6F29605A9F984829B1DDFA72799197BB.PDF
+[720/1002] {'registered': 617, 'embedded': 597, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 13} last=raw/rbi_downloads/Notifications/Master_Directions/377MDC2C0B12BF5FA4716B1186CBAFBAEE6DC.PDF
+FAIL raw/rbi_downloads/Notifications/Master_Directions/378MD65D46FCCF0C34491B34505C6E1DACFFE.PDF: timed out
+[730/1002] {'registered': 627, 'embedded': 606, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 14} last=raw/rbi_downloads/Notifications/Master_Directions/384MD.PDF
+FAIL raw/rbi_downloads/Notifications/Master_Directions/393MD748717FE591F47CA86031C181677D39B.PDF: timed out
+[750/1002] {'registered': 647, 'embedded': 625, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 15} last=raw/rbi_downloads/Notifications/Master_Directions/69MD71C6523DA8B14C8582D9860CEA050BA4.PDF
+[760/1002] {'registered': 657, 'embedded': 635, 'needs_ocr': 7, 'skipped_dup': 103, 'failed': 15} last=raw/rbi_downloads/Notifications/Master_Directions/94MDHEDGIN0DE447B3472143D6B3237D5F605E2ADB.PDF
+[770/1002] {'registered': 665, 'embedded': 643, 'needs_ocr': 7, 'skipped_dup': 105, 'failed': 15} last=raw/rbi_downloads/Notifications/Master_Directions/MD123C0C6F7FF70E34F3DA5623B9E72AB3181.PDF
+[780/1002] {'registered': 675, 'embedded': 653, 'needs_ocr': 7, 'skipped_dup': 105, 'failed': 15} last=raw/rbi_downloads/Notifications/Master_Directions/MD47290920166EB3809B368247B5AD9EA90B846DB0BC.PDF
+[790/1002] {'registered': 684, 'embedded': 662, 'needs_ocr': 7, 'skipped_dup': 106, 'failed': 15} last=raw/rbi_downloads/Notifications/Master_Directions/NOT3821EAEF90E037B4061A91775A5525510C3.PDF
+[800/1002] {'registered': 690, 'embedded': 668, 'needs_ocr': 7, 'skipped_dup': 110, 'failed': 15} last=raw/rbi_downloads/Notifications/Notifications/NT071E04EF8ADA5E444B865AFAC3F1AD85F5.PDF
+[810/1002] {'registered': 698, 'embedded': 676, 'needs_ocr': 7, 'skipped_dup': 112, 'failed': 15} last=raw/rbi_downloads/Publications/Annual/Banking Ombudsman Scheme (As amended upto and effective from July 1, 2017).pdf
+FAIL raw/rbi_downloads/Publications/Annual/Ombudsman Scheme for NBFCs, 2018.pdf: timed out
+[900/1002] {'registered': 704, 'embedded': 681, 'needs_ocr': 7, 'skipped_dup': 196, 'failed': 16} last=raw/rbi_downloads/Research/DRG_Studies/DRG Study No. 10_ Analytical Foundations of Financial Programming and Growth Oriented Adjustment.pdf
+FAIL raw/rbi_downloads/Research/DRG_Studies/DRG Study No. 12_ Inflation, Interest Rates and Index-Linked Bonds.pdf: timed out
+FAIL raw/rbi_downloads/Research/DRG_Studies/DRG Study No. 14_ Foreign Collaboration Under Liberalisation Policy_ Patterns of FDI and Technology - transfer in Indian Industry since 1991.pdf: timed out
+[910/1002] {'registered': 714, 'embedded': 689, 'needs_ocr': 7, 'skipped_dup': 196, 'failed': 18} last=raw/rbi_downloads/Research/DRG_Studies/DRG Study No. 2_ Monetary Policy, Inflation and Activity in India.pdf
+FAIL raw/rbi_downloads/Research/RBI_Bulletin/01CONTENT230326CDAA1C6144EF458783FB9E4FD9FA75B0.PDF: timed out
+[930/1002] {'registered': 727, 'embedded': 701, 'needs_ocr': 7, 'skipped_dup': 203, 'failed': 19} last=raw/rbi_downloads/Research/RBI_Bulletin/03SP_230326D84435866DF446299B54EE6C34CCF2BF.PDF
+[940/1002] {'registered': 737, 'embedded': 711, 'needs_ocr': 7, 'skipped_dup': 203, 'failed': 19} last=raw/rbi_downloads/Research/RBI_Bulletin/18AT_230320262B521A60C2BC42EF94229C02E6AEF6DD.PDF
+FAIL raw/rbi_downloads/Research/RBI_Bulletin/21T_230320264E7AB99386FA4A818CB525D31F2BDDE8.PDF: timed out
+[950/1002] {'registered': 747, 'embedded': 720, 'needs_ocr': 7, 'skipped_dup': 203, 'failed': 20} last=raw/rbi_downloads/Research/RBI_Bulletin/26T_2303202657A5A04F248F43CCB3AB83ACA0376014.PDF
+[960/1002] {'registered': 757, 'embedded': 730, 'needs_ocr': 7, 'skipped_dup': 203, 'failed': 20} last=raw/rbi_downloads/Research/RBI_Bulletin/35T_230320266F4A612AA05245829F3FA20FD1AAD75B.PDF
+[970/1002] {'registered': 767, 'embedded': 740, 'needs_ocr': 7, 'skipped_dup': 203, 'failed': 20} last=raw/rbi_downloads/Research/RBI_Bulletin/43T_23032026B33B824C2D2C4FCF92C323780BBE6BC5.PDF
+[980/1002] {'registered': 777, 'embedded': 750, 'needs_ocr': 7, 'skipped_dup': 203, 'failed': 20} last=raw/rbi_downloads/Research/RBI_Bulletin/51T_23032026C402161D441A4BA7A404E0916855A8D7.PDF
+[1000/1002] {'registered': 791, 'embedded': 764, 'needs_ocr': 7, 'skipped_dup': 209, 'failed': 20} last=raw/rbi_downloads/Research/Working_Papers/WPSNO22024DRIVERSOFCPRATESPREADC3D1A2866CAA4903BF81907DA700A81C.PDF
+Embedding 20 chunked documents...
+  FAIL embed id=496: timed out
+  embedded 5/20
+  FAIL embed id=585: timed out
+  embedded 10/20
+  FAIL embed id=631: timed out
+  FAIL embed id=719: timed out
+  embedded 15/20
+STATS {
+  "registered": 793,
+  "embedded": 766,
+  "needs_ocr": 7,
+  "skipped_dup": 209,
+  "failed": 20,
+  "embed_pending_pass": {
+    "ok": 16,
+    "failed": 4
+  }
+}
+END {
+  "documents": 804,
+  "chunks": 137830,
+  "by_status": {
+    "needs_ocr": 7,
+    "embedded": 782,
+    "chunked": 4,
+    "discovered": 11
+  },
+  "qdrant_points": 138751
+}

@@ -1,0 +1,24 @@
+{
+  "note": "Round 1 baseline from completed human evaluation (reported average 5.3/10). Rubric totals reconstructed to match that average; use for before/after comparison only.",
+  "rubric_per_question": {
+    "answer_accuracy": 2,
+    "firm_document_relevance": 2,
+    "citation_page_accuracy": 2,
+    "completeness_reasoning": 2,
+    "source_classification": 2,
+    "total": 10
+  },
+  "baseline_average": 5.3,
+  "questions": {
+    "Q1": {"total": 5.0, "notes": "Generic steps; irrelevant Guidance Note cites"},
+    "Q2": {"total": 6.5, "notes": "OK general; thin assertion mapping"},
+    "Q3": {"total": 5.5, "notes": "Partial ITC; missing qualifications"},
+    "Q4": {"total": 3.0, "notes": "Hard refusal on 44AD"},
+    "Q5": {"total": 4.0, "notes": "Wrong director rules / ADT-1 risk"},
+    "Q6": {"total": 5.0, "notes": "Generic banking; weak cites"},
+    "Q7": {"total": 6.0, "notes": "Correctly rejects 450; over-asserts 125"},
+    "Q8": {"total": 9.5, "notes": "Accurate calculation"},
+    "Q9": {"total": 2.0, "notes": "Firm refusal on general recommendations"},
+    "Q10": {"total": 6.5, "notes": "Useful checks; overgeneralised; weak source label"}
+  }
+}

@@ -1,0 +1,665 @@
+{
+  "scanned_at": "2026-11-23T04:55:06.746986+00:00",
+  "data_root": "D:\\data",
+  "totals": {
+    "files": 1364,
+    "dirs_seen_entries": 76,
+    "bytes": 5879550661,
+    "bytes_human": "5.48 GB",
+    "ingestible_files": 1048,
+    "non_ingestible_files": 312,
+    "unreadable": 0,
+    "hashed_files": 1338,
+    "duplicate_hash_groups": 30
+  },
+  "extensions_global": {
+    ".pdf": 1002,
+    ".zip": 312,
+    ".json": 32,
+    ".txt": 8,
+    ".yaml": 3,
+    "(no_ext)": 2,
+    ".pptx": 2,
+    ".db": 1,
+    ".sqlite": 1,
+    ".xlsx": 1
+  },
+  "unknown_extensions": {
+    "(no_ext)": 2,
+    ".db": 1,
+    ".sqlite": 1
+  },
+  "by_top_level": {
+    "(root_files)": {
+      "files": 4,
+      "bytes": 5754096,
+      "bytes_human": "5.49 MB",
+      "extensions": {
+        ".pdf": 2,
+        ".yaml": 1,
+        ".db": 1
+      }
+    },
+    "Audit_Tax": {
+      "files": 13,
+      "bytes": 1379086398,
+      "bytes_human": "1.28 GB",
+      "extensions": {
+        ".pdf": 13
+      }
+    },
+    "manifests": {
+      "files": 2,
+      "bytes": 1325,
+      "bytes_human": "1.29 KB",
+      "extensions": {
+        ".yaml": 2
+      }
+    },
+    "processed": {
+      "files": 1,
+      "bytes": 2694,
+      "bytes_human": "2.63 KB",
+      "extensions": {
+        ".json": 1
+      }
+    },
+    "qdrant_db": {
+      "files": 3,
+      "bytes": 988574290,
+      "bytes_human": "942.78 MB",
+      "extensions": {
+        "(no_ext)": 1,
+        ".json": 1,
+        ".sqlite": 1
+      }
+    },
+    "raw": {
+      "files": 1341,
+      "bytes": 3506131858,
+      "bytes_human": "3.27 GB",
+      "extensions": {
+        ".pdf": 987,
+        ".zip": 312,
+        ".json": 30,
+        ".txt": 8,
+        ".pptx": 2,
+        ".xlsx": 1,
+        "(no_ext)": 1
+      }
+    }
+  },
+  "top_20_largest": [
+    {
+      "path": "D:\\data\\qdrant_db\\collection\\rag_docs\\storage.sqlite",
+      "bytes": 988573696,
+      "bytes_human": "942.78 MB"
+    },
+    {
+      "path": "D:\\data\\Audit_Tax\\Audit_0006_FIXED6.pdf",
+      "bytes": 373352575,
+      "bytes_human": "356.06 MB"
+    },
+    {
+      "path": "D:\\data\\Audit_Tax\\Audit_0008_0001_FIXED1.pdf",
+      "bytes": 310093376,
+      "bytes_human": "295.73 MB"
+    },
+    {
+      "path": "D:\\data\\Audit_Tax\\Audit_0005_FIXED5.pdf",
+      "bytes": 227990816,
+      "bytes_human": "217.43 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITDe-Filing_2024-1.1.12%28ITR1-4%29.zip",
+      "bytes": 124646968,
+      "bytes_human": "118.87 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITDe-Filing_2023-1.1.9%20%28ITR1-4%29_0.zip",
+      "bytes": 122500481,
+      "bytes_human": "116.83 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITDe-Filing_2024-1.1.6%20%28ITR-6%29.zip",
+      "bytes": 121842941,
+      "bytes_human": "116.20 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITDe-Filing_2024-1.1.6%28ITR-5%29.zip",
+      "bytes": 121555066,
+      "bytes_human": "115.92 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITDe-Filing_2023-1.1.5%20%286%29.zip",
+      "bytes": 121520965,
+      "bytes_human": "115.89 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITDe-Filing_2024-1.1.7%20%28ITR-7%29.zip",
+      "bytes": 120074240,
+      "bytes_human": "114.51 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITDe-Filing_2023-1.1.5.zip",
+      "bytes": 119821940,
+      "bytes_human": "114.27 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITDe-Filing_2023-1.1.6%20%28ITR-7%29.zip",
+      "bytes": 119209134,
+      "bytes_human": "113.69 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITDe-Filing-2024%20Setup%201.1.12%201.zip",
+      "bytes": 105077656,
+      "bytes_human": "100.21 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITDe-Filing_6_2024%20Setup%201.1.6%20%281%29%20%281%29.zip",
+      "bytes": 103152109,
+      "bytes_human": "98.37 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITDe-Filing_5%20Setup%201.1.6.zip",
+      "bytes": 102698987,
+      "bytes_human": "97.94 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITDe-Filing_7-2024%20Setup%201.1.7%20%281%29%20%281%29_0.zip",
+      "bytes": 102659776,
+      "bytes_human": "97.90 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITDe-Filing-2023%20Setup%201.1.9%20%281%29_0.zip",
+      "bytes": 102307366,
+      "bytes_human": "97.57 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITDe-Filing_6_2023%20Setup%201.1.5%20%281%29.zip",
+      "bytes": 102171112,
+      "bytes_human": "97.44 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITDe-Filing_5%20Setup%201.1.5%20%281%29.zip",
+      "bytes": 101040584,
+      "bytes_human": "96.36 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITDe-Filing_7-2023%20Setup%201.1.6%20%281%29.zip",
+      "bytes": 100664102,
+      "bytes_human": "96.00 MB"
+    }
+  ],
+  "non_ingestible_sample": [
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITDe-Filing_2024-1.1.12%28ITR1-4%29.zip",
+      "bytes": 124646968,
+      "bytes_human": "118.87 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITDe-Filing_2023-1.1.9%20%28ITR1-4%29_0.zip",
+      "bytes": 122500481,
+      "bytes_human": "116.83 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITDe-Filing_2024-1.1.6%20%28ITR-6%29.zip",
+      "bytes": 121842941,
+      "bytes_human": "116.20 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITDe-Filing_2024-1.1.6%28ITR-5%29.zip",
+      "bytes": 121555066,
+      "bytes_human": "115.92 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITDe-Filing_2023-1.1.5%20%286%29.zip",
+      "bytes": 121520965,
+      "bytes_human": "115.89 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITDe-Filing_2024-1.1.7%20%28ITR-7%29.zip",
+      "bytes": 120074240,
+      "bytes_human": "114.51 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITDe-Filing_2023-1.1.5.zip",
+      "bytes": 119821940,
+      "bytes_human": "114.27 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITDe-Filing_2023-1.1.6%20%28ITR-7%29.zip",
+      "bytes": 119209134,
+      "bytes_human": "113.69 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITDe-Filing-2024%20Setup%201.1.12%201.zip",
+      "bytes": 105077656,
+      "bytes_human": "100.21 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITDe-Filing_6_2024%20Setup%201.1.6%20%281%29%20%281%29.zip",
+      "bytes": 103152109,
+      "bytes_human": "98.37 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITDe-Filing_5%20Setup%201.1.6.zip",
+      "bytes": 102698987,
+      "bytes_human": "97.94 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITDe-Filing_7-2024%20Setup%201.1.7%20%281%29%20%281%29_0.zip",
+      "bytes": 102659776,
+      "bytes_human": "97.90 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITDe-Filing-2023%20Setup%201.1.9%20%281%29_0.zip",
+      "bytes": 102307366,
+      "bytes_human": "97.57 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITDe-Filing_6_2023%20Setup%201.1.5%20%281%29.zip",
+      "bytes": 102171112,
+      "bytes_human": "97.44 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITDe-Filing_5%20Setup%201.1.5%20%281%29.zip",
+      "bytes": 101040584,
+      "bytes_human": "96.36 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITDe-Filing_7-2023%20Setup%201.1.6%20%281%29.zip",
+      "bytes": 100664102,
+      "bytes_human": "96.00 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2025-26\\General\\ITDe-Filing-2025-1.2.9.zip",
+      "bytes": 58290918,
+      "bytes_human": "55.59 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2025-26\\General\\ITDe-filing_2025_6_v1.1.7.zip",
+      "bytes": 57318882,
+      "bytes_human": "54.66 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2025-26\\General\\ITDe-filing_2025_5_v1.1.7.zip",
+      "bytes": 52696729,
+      "bytes_human": "50.26 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2025-26\\General\\ITDe-filing_2025_7_v1.1.5-1.zip",
+      "bytes": 51906168,
+      "bytes_human": "49.50 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2025-26\\General\\ITDe-Filing-2025-Setup-1.2.9.zip",
+      "bytes": 33226151,
+      "bytes_human": "31.69 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2025-26\\General\\ITDe-Filing_6-2025%20Setup%201.1.7_0.zip",
+      "bytes": 31951321,
+      "bytes_human": "30.47 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2025-26\\General\\ITDe-Filing_5-2025%20Setup%201.1.7_0.zip",
+      "bytes": 29697107,
+      "bytes_human": "28.32 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2025-26\\General\\ITDe-Filing_7-2025%20Setup%201.1.5.zip",
+      "bytes": 29289914,
+      "bytes_human": "27.93 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITR5_AY%202024-25_V1.14_0.zip",
+      "bytes": 15661595,
+      "bytes_human": "14.94 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2017-18\\General\\ITR5_2017_0.zip",
+      "bytes": 15164271,
+      "bytes_human": "14.46 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2025-26\\General\\ITR%206_AY%2025-26_V1.9.zip",
+      "bytes": 14438537,
+      "bytes_human": "13.77 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2025-26\\General\\ITR5_AY_2025-26_V1.9_0.zip",
+      "bytes": 14157033,
+      "bytes_human": "13.50 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2022-23\\General\\ITR6_AY%202022_23_V1.17.zip",
+      "bytes": 13949592,
+      "bytes_human": "13.30 MB"
+    },
+    {
+      "path": "D:\\data\\raw\\itr_downloads\\2024-25\\General\\ITR%206_AY%202024-25_V1.11.zip",
+      "bytes": 13770702,
+      "bytes_human": "13.13 MB"
+    }
+  ],
+  "non_ingestible_bytes": 2793694576,
+  "duplicates_sample": [
+    {
+      "sha256": "ea48eb87be1e7f403b2c2ba601f081d950c4dff7fc488a576bd8abdf32925886",
+      "count": 2,
+      "paths": [
+        "D:\\data\\raw\\ViewUploadFile (1).pdf",
+        "D:\\data\\raw\\ViewUploadFile 2.pdf"
+      ]
+    },
+    {
+      "sha256": "c3a6134e7e5e0b96bc043a17a9cea2acb8f59054d10cf8315a3435bd5f446ddd",
+      "count": 3,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2007-08\\General\\2007-08_ITR.zip",
+        "D:\\data\\raw\\itr_downloads\\2007-08\\General\\2007-08_ITR_0.zip",
+        "D:\\data\\raw\\itr_downloads\\2007-08\\General\\2007-08_ITR_1.zip"
+      ]
+    },
+    {
+      "sha256": "91c2490f65676f39db8b2ee4eb1b7a7b92f2ced59ea22f8c71421efbe6524544",
+      "count": 19,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2007-08\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2008-09\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2009-10\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2010-11\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2011-12\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2012-13\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2013-14\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2014-15\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2015-16\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2016-17\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2017-18\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2018-19\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2019-20\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2020-21\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2021-22\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2022-23\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2023-24\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2024-25\\General\\taxpayer-charter-english.pdf",
+        "D:\\data\\raw\\itr_downloads\\2025-26\\General\\taxpayer-charter-english.pdf"
+      ]
+    },
+    {
+      "sha256": "08bc802024fa0c3f2540619c9ba7b71bf25c6337d42caf261e9a1a1a19fdb3cb",
+      "count": 19,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2007-08\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2008-09\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2009-10\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2010-11\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2011-12\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2012-13\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2013-14\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2014-15\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2015-16\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2016-17\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2017-18\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2018-19\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2019-20\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2020-21\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2021-22\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2022-23\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2023-24\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2024-25\\General\\TAXPAYERS-CHARTER-hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2025-26\\General\\TAXPAYERS-CHARTER-hindi.pdf"
+      ]
+    },
+    {
+      "sha256": "aa3b8d66c8acb0002c7ee7dde9ec41c6da98fee113acf581bac2e53c4ebcffe0",
+      "count": 19,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2007-08\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2008-09\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2009-10\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2010-11\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2011-12\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2012-13\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2013-14\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2014-15\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2015-16\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2016-17\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2017-18\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2018-19\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2019-20\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2020-21\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2021-22\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2022-23\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2023-24\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2024-25\\General\\Vision-Mission-Document-Hindi.pdf",
+        "D:\\data\\raw\\itr_downloads\\2025-26\\General\\Vision-Mission-Document-Hindi.pdf"
+      ]
+    },
+    {
+      "sha256": "ad63b374220defa275a9d7ad4997647451cacc81543b04d58dcc7f69fa654a33",
+      "count": 19,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2007-08\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2008-09\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2009-10\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2010-11\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2011-12\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2012-13\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2013-14\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2014-15\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2015-16\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2016-17\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2017-18\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2018-19\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2019-20\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2020-21\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2021-22\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2022-23\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2023-24\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2024-25\\General\\vision-mission-values-2020-07012011.pdf",
+        "D:\\data\\raw\\itr_downloads\\2025-26\\General\\vision-mission-values-2020-07012011.pdf"
+      ]
+    },
+    {
+      "sha256": "b17390757c782bf72df7e1def50c3551532afcf2f7c27f280b69d9f58163485a",
+      "count": 4,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2008-09\\General\\2008-09_ITR.zip",
+        "D:\\data\\raw\\itr_downloads\\2008-09\\General\\2008-09_ITR_0.zip",
+        "D:\\data\\raw\\itr_downloads\\2008-09\\General\\2008-09_ITR_1.zip",
+        "D:\\data\\raw\\itr_downloads\\2008-09\\General\\2008-09_ITR_2.zip"
+      ]
+    },
+    {
+      "sha256": "d32dc08e757727367b7cfbd86bca2dc19106d1aa6d11a8e18e6faa139aa1d1e1",
+      "count": 2,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2009-10\\General\\2009-10_ITR.zip",
+        "D:\\data\\raw\\itr_downloads\\2009-10\\General\\2009-10_ITR_0.zip"
+      ]
+    },
+    {
+      "sha256": "1c709de48d225a56f59e28cf1faf0f6f686e34803135d4ef93b27df0bb75cb22",
+      "count": 3,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2010-11\\General\\2010-11_ITR.zip",
+        "D:\\data\\raw\\itr_downloads\\2010-11\\General\\2010-11_ITR_0.zip",
+        "D:\\data\\raw\\itr_downloads\\2010-11\\General\\2010-11_ITR_1.zip"
+      ]
+    },
+    {
+      "sha256": "616506f564819f1f5a2ea8b71233df46e570b8a85312eaad0f06b6de06cefe81",
+      "count": 7,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2011-12\\General\\2011-12_ITR.zip",
+        "D:\\data\\raw\\itr_downloads\\2011-12\\General\\2011-12_ITR_0.zip",
+        "D:\\data\\raw\\itr_downloads\\2011-12\\General\\2011-12_ITR_1.zip",
+        "D:\\data\\raw\\itr_downloads\\2011-12\\General\\2011-12_ITR_2.zip",
+        "D:\\data\\raw\\itr_downloads\\2011-12\\General\\2011-12_ITR_3.zip",
+        "D:\\data\\raw\\itr_downloads\\2011-12\\General\\2011-12_ITR_4.zip",
+        "D:\\data\\raw\\itr_downloads\\2011-12\\General\\2011-12_ITR_5.zip"
+      ]
+    },
+    {
+      "sha256": "3a703da16fbe3b494dab7fe72989ebb2ae127305cf05e70dc242b1e3fab891c7",
+      "count": 7,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2012-13\\General\\2012-13_ITR.zip",
+        "D:\\data\\raw\\itr_downloads\\2012-13\\General\\2012-13_ITR_0.zip",
+        "D:\\data\\raw\\itr_downloads\\2012-13\\General\\2012-13_ITR_1.zip",
+        "D:\\data\\raw\\itr_downloads\\2012-13\\General\\2012-13_ITR_2.zip",
+        "D:\\data\\raw\\itr_downloads\\2012-13\\General\\2012-13_ITR_3.zip",
+        "D:\\data\\raw\\itr_downloads\\2012-13\\General\\2012-13_ITR_4.zip",
+        "D:\\data\\raw\\itr_downloads\\2012-13\\General\\2012-13_ITR_5.zip"
+      ]
+    },
+    {
+      "sha256": "6f4a094358cee677aaa739ed5e7bcb7988b34a05a2c4d657e86a1ff35a060cca",
+      "count": 2,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2012-13\\General\\ITR2_2012.zip",
+        "D:\\data\\raw\\itr_downloads\\2012-13\\General\\ITR2_2012_0.zip"
+      ]
+    },
+    {
+      "sha256": "e49a57d4b77fddfb7ffe443107e4d27f22cc26f53d80767a3bf45e19f92b3831",
+      "count": 7,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2013-14\\General\\2013-14_ITR.zip",
+        "D:\\data\\raw\\itr_downloads\\2013-14\\General\\2013-14_ITR_0.zip",
+        "D:\\data\\raw\\itr_downloads\\2013-14\\General\\2013-14_ITR_1.zip",
+        "D:\\data\\raw\\itr_downloads\\2013-14\\General\\2013-14_ITR_2.zip",
+        "D:\\data\\raw\\itr_downloads\\2013-14\\General\\2013-14_ITR_3.zip",
+        "D:\\data\\raw\\itr_downloads\\2013-14\\General\\2013-14_ITR_4.zip",
+        "D:\\data\\raw\\itr_downloads\\2013-14\\General\\2013-14_ITR_5.zip"
+      ]
+    },
+    {
+      "sha256": "c2a1c03be0a9e436b48f062064c1d98e9d2eed3c18fd627da28de6274fb89611",
+      "count": 2,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2014-15\\General\\ITR-1_Schema_AY_2014-15_V1.6.pdf",
+        "D:\\data\\raw\\itr_downloads\\2014-15\\General\\ITR-1_Schema_AY_2014-15_V1.6_0.pdf"
+      ]
+    },
+    {
+      "sha256": "958af92459f0845f4ee9a2bbd367e954f81a2baa80e1d31c79692400abbcf60a",
+      "count": 2,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2017-18\\General\\ITR3_Rules_AY-2017-18_V1.3_0.pdf",
+        "D:\\data\\raw\\itr_downloads\\2018-19\\General\\ITR3_Rules_AY-2017-18_V1.3.pdf"
+      ]
+    },
+    {
+      "sha256": "434565fc7e76204c6e674adaa09d5a5eee6c2f4784e3f529bf2cae36d2001be8",
+      "count": 2,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2017-18\\General\\ITR3_Schema_AY2017-18_V1.6_0.pdf",
+        "D:\\data\\raw\\itr_downloads\\2018-19\\General\\ITR3_Schema_AY2017-18_V1.6.pdf"
+      ]
+    },
+    {
+      "sha256": "df5e784cb4167bfacc9dbf3ddac9bf9415f64c68866a3d2189c59f04c23ef1ef",
+      "count": 2,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2021-22\\General\\ITR-4_2021-22_MainSchema_V1.6_0.json",
+        "D:\\data\\raw\\itr_downloads\\2021-22\\General\\ITR-4_2021-22_MainSchema_V1.6_1.json"
+      ]
+    },
+    {
+      "sha256": "64679a1e37ef252fec695e0885669a451672f785dfbbc4da6310800f218cd8a8",
+      "count": 2,
+      "paths": [
+        "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITR%205%20and%206%20Tutorial.pdf",
+        "D:\\data\\raw\\itr_downloads\\2023-24\\General\\ITR%205%20and%206%20Tutorial_0.pdf"
+      ]
+    },
+    {
+      "sha256": "9abd60ffb806ba2f6f8e9220e6f19fb286b7f0cc750f1507f64abea32a01b4b6",
+      "count": 24,
+      "paths": [
+        "D:\\data\\raw\\rbi_downloads\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Legal_Framework\\Regulations\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Legal_Framework\\Rules\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Legal_Framework\\Schemes\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Notifications\\Master_Circulars\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Notifications\\Master_Directions\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Notifications\\Notifications\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Press_Releases\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Publications\\Annual\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Publications\\Biennial\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Publications\\Bimonthly\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Publications\\Half_Yearly\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Publications\\Monthly\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Publications\\Occasional\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Publications\\Quarterly\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Publications\\Reports\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Publications\\Weekly\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Research\\DRG_Studies\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Research\\External_Research_Schemes\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Research\\KLEMS\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Research\\Occasional_Papers\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Research\\RBI_Bulletin\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Research\\Working_Papers\\Accessibility Statement.pdf",
+        "D:\\data\\raw\\rbi_downloads\\Speeches\\Accessibility Statement.pdf"
+      ]
+    },
+    {
+      "sha256": "d12af31cb1026c266b310934b28985c6838d9f76edf7ba8c1f43773968d644f5",
+      "count": 2,
+      "paths": [
+        "D:\\data\\raw\\rbi_downloads\\Deposit Insurance and Credit Guarantee Corporation Act, 1961PDF (575 kb).pdf",
+        "D:\\data\\raw\\rbi_downloads\\Legal_Framework\\Regulations\\Deposit Insurance and Credit Guarantee Corporation General Regulations, 1961.pdf"
+      ]
+    }
+  ],
+  "special_paths": {
+    "manifests": true,
+    "processed": true,
+    "qdrant_db": true,
+    "audit_manifest.yaml": true,
+    "processed_chunks.json": true
+  },
+  "manifest_files": [
+    "D:\\data\\manifests\\company_law.yaml",
+    "D:\\data\\manifests\\municipal.yaml"
+  ],
+  "processed_files": [
+    "D:\\data\\processed\\processed_chunks.json"
+  ],
+  "qdrant_meta": {
+    "collections": {
+      "rag_docs": {
+        "vectors": {
+          "size": 768,
+          "distance": "Cosine",
+          "hnsw_config": null,
+          "quantization_config": null,
+          "on_disk": null,
+          "memory": null,
+          "datatype": null,
+          "multivector_config": null
+        },
+        "shard_number": null,
+        "sharding_method": null,
+        "replication_factor": null,
+        "write_consistency_factor": null,
+        "on_disk_payload": null,
+        "payload": null,
+        "id_tracker": null,
+        "hnsw_config": null,
+        "wal_config": null,
+        "optimizers_config": null,
+        "quantization_config": null,
+        "sparse_vectors": null,
+        "strict_mode_config": null,
+        "metadata": null
+      }
+    },
+    "aliases": {},
+    "text_indexes": {}
+  },
+  "unreadable_sample": []
+}

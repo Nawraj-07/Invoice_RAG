@@ -1,0 +1,298 @@
+{
+  "topics": [
+    {
+      "id": "tax_audit",
+      "name": "Tax audit",
+      "description": "s.44AB applicability themes; distinguish presumptive schemes.",
+      "aliases": [
+        "tax audit",
+        "44ab",
+        "section 44ab"
+      ],
+      "keywords": [
+        "turnover",
+        "gross receipts",
+        "presumptive"
+      ],
+      "related_topics": [
+        "s44ad",
+        "s44ada"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Section",
+          "identifier": "IT Act s.44AB",
+          "verification_status": "needs_review",
+          "notes": "Thresholds are FY-specific — do not hardcode as current without verification."
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "tax audit section 44AB"
+        ],
+        "preferred_doc_types": [
+          "statute",
+          "guidance_note"
+        ],
+        "force_firm_retrieve": false
+      },
+      "answer_template": "Ask/state FY-AY; distinguish business vs profession; disclose threshold verification need; distinguish Companies Act statutory audit.",
+      "checklist_ids": [
+        "tax_audit_applicability"
+      ],
+      "evaluation_ids": [
+        "it_eval_tax_audit_01",
+        "it_eval_tax_audit_hinglish_02"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "s44ad",
+      "name": "Section 44AD",
+      "description": "Presumptive taxation for eligible businesses — conditions need FY verification.",
+      "aliases": [
+        "44ad",
+        "section 44ad",
+        "presumptive business"
+      ],
+      "keywords": [
+        "presumptive",
+        "business"
+      ],
+      "related_topics": [
+        "tax_audit",
+        "s44ada"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Section",
+          "identifier": "IT Act s.44AD",
+          "verification_status": "needs_review"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "section 44AD presumptive"
+        ],
+        "preferred_doc_types": [
+          "statute",
+          "guidance_note"
+        ]
+      },
+      "answer_template": "High-level scheme; verify eligibility/conditions for FY; no blanket audit claims.",
+      "checklist_ids": [
+        "tax_audit_applicability"
+      ],
+      "evaluation_ids": [
+        "it_eval_44ad_03"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "s44ada",
+      "name": "Section 44ADA",
+      "description": "Presumptive taxation for eligible professionals — verify current conditions.",
+      "aliases": [
+        "44ada",
+        "section 44ada",
+        "presumptive profession"
+      ],
+      "keywords": [
+        "profession",
+        "presumptive"
+      ],
+      "related_topics": [
+        "tax_audit",
+        "s44ad"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Section",
+          "identifier": "IT Act s.44ADA",
+          "verification_status": "needs_review"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "section 44ADA presumptive profession"
+        ],
+        "preferred_doc_types": [
+          "statute"
+        ]
+      },
+      "answer_template": "High-level; verify profession coverage and limits for FY.",
+      "checklist_ids": [
+        "tax_audit_applicability"
+      ],
+      "evaluation_ids": [
+        "it_eval_44ada_04"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "tds",
+      "name": "TDS",
+      "description": "Tax deducted at source — concept and compliance review themes.",
+      "aliases": [
+        "tds",
+        "tax deducted at source"
+      ],
+      "keywords": [
+        "withholding",
+        "deduction"
+      ],
+      "related_topics": [
+        "advance_tax"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Other",
+          "identifier": "IT Act TDS chapters",
+          "verification_status": "unverified",
+          "notes": "Section-specific rates change — do not invent rates."
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "TDS tax deducted at source"
+        ],
+        "preferred_doc_types": [
+          "statute",
+          "guidance_note"
+        ]
+      },
+      "answer_template": "Explain concept; section/rate must be verified; practical compliance checks.",
+      "checklist_ids": [
+        "tds_compliance_review"
+      ],
+      "evaluation_ids": [
+        "it_eval_tds_05"
+      ],
+      "calculation_handlers": [
+        "tds_flat"
+      ]
+    },
+    {
+      "id": "advance_tax",
+      "name": "Advance tax",
+      "description": "Advance tax instalment themes — verify current schedule.",
+      "aliases": [
+        "advance tax",
+        "advance-tax"
+      ],
+      "keywords": [
+        "instalment",
+        "estimate"
+      ],
+      "related_topics": [
+        "tds"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Section",
+          "identifier": "IT Act advance tax provisions",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "advance tax instalments"
+        ],
+        "preferred_doc_types": [
+          "statute",
+          "guidance_note"
+        ]
+      },
+      "answer_template": "High-level purpose; due dates/percentages require verification for FY.",
+      "checklist_ids": [
+        "advance_tax_review"
+      ],
+      "evaluation_ids": [
+        "it_eval_advance_06"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "deductions",
+      "name": "Income-tax deductions",
+      "description": "Chapter VIA / deduction themes at overview level.",
+      "aliases": [
+        "deductions",
+        "80c",
+        "chapter via"
+      ],
+      "keywords": [
+        "deduction",
+        "exemption vs deduction"
+      ],
+      "related_topics": [
+        "itr_concepts"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Other",
+          "identifier": "Chapter VIA (illustrative)",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "income tax deductions Chapter VIA"
+        ],
+        "preferred_doc_types": [
+          "statute"
+        ]
+      },
+      "answer_template": "Overview only; specific section limits need verification for FY.",
+      "checklist_ids": [
+        "tds_compliance_review"
+      ],
+      "evaluation_ids": [
+        "it_eval_deductions_07"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "itr_concepts",
+      "name": "Tax return concepts",
+      "description": "ITR filing concepts — forms and applicability need verification.",
+      "aliases": [
+        "itr",
+        "income tax return",
+        "tax return"
+      ],
+      "keywords": [
+        "filing",
+        "AY",
+        "FY"
+      ],
+      "related_topics": [
+        "tax_audit"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Form",
+          "identifier": "ITR forms",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "income tax return ITR"
+        ],
+        "preferred_doc_types": [
+          "guidance_note",
+          "other"
+        ]
+      },
+      "answer_template": "Explain concepts; form choice depends on facts — verify for AY.",
+      "checklist_ids": [
+        "tax_audit_applicability"
+      ],
+      "evaluation_ids": [
+        "it_eval_itr_08"
+      ],
+      "calculation_handlers": []
+    }
+  ]
+}

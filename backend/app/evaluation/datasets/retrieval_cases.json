@@ -1,0 +1,70 @@
+{
+  "dataset": "retrieval_cases",
+  "version": "d5_v1",
+  "count": 4,
+  "cases": [
+    {
+      "id": "d5_ret_a01",
+      "question": "Who is the vendor / seller on the Hans Sumitron invoice?",
+      "expected_path_substr": [
+        "hans_sumitron"
+      ],
+      "expected_answer_points": [
+        "HANS"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "a20",
+        "firm"
+      ],
+      "notes": "Weak path-substr label from A20 — not graded relevance judgments."
+    },
+    {
+      "id": "d5_ret_a02",
+      "question": "What is the buyer / bill-to party on the Hans Sumitron sample invoice?",
+      "expected_path_substr": [
+        "hans_sumitron"
+      ],
+      "expected_answer_points": [
+        "SUMITRON"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "a20"
+      ]
+    },
+    {
+      "id": "d5_ret_a03",
+      "question": "What is the taxable / subtotal amount on the Hans Sumitron invoice?",
+      "expected_path_substr": [
+        "hans_sumitron"
+      ],
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": true,
+      "tags": [
+        "retrieval",
+        "a20"
+      ]
+    },
+    {
+      "id": "d5_ret_unlabelled_01",
+      "question": "Explain ITC eligibility under section 16 with firm document support if available.",
+      "expected_behavior": "retrieve_firm",
+      "evaluation_type": "retrieval",
+      "labelled_retrieval": false,
+      "tags": [
+        "retrieval",
+        "unlabelled",
+        "gst"
+      ],
+      "notes": "Unlabelled — metrics skipped for ranking; recorded for observability only."
+    }
+  ]
+}

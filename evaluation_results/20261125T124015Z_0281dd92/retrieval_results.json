@@ -1,0 +1,50 @@
+[
+  {
+    "case_id": "d5_ret_a01",
+    "category": "retrieval",
+    "passed": null,
+    "skipped": true,
+    "skip_reason": "retrieval_disabled",
+    "scores": {},
+    "details": {},
+    "errors": [],
+    "latency_ms": null,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_ret_a02",
+    "category": "retrieval",
+    "passed": null,
+    "skipped": true,
+    "skip_reason": "retrieval_disabled",
+    "scores": {},
+    "details": {},
+    "errors": [],
+    "latency_ms": null,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_ret_a03",
+    "category": "retrieval",
+    "passed": null,
+    "skipped": true,
+    "skip_reason": "retrieval_disabled",
+    "scores": {},
+    "details": {},
+    "errors": [],
+    "latency_ms": null,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_ret_unlabelled_01",
+    "category": "retrieval",
+    "passed": null,
+    "skipped": true,
+    "skip_reason": "retrieval_disabled",
+    "scores": {},
+    "details": {},
+    "errors": [],
+    "latency_ms": null,
+    "tokens": {}
+  }
+]

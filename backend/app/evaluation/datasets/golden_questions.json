@@ -1,0 +1,2510 @@
+{
+  "dataset": "golden_questions",
+  "version": "d5_v1",
+  "count": 111,
+  "cases": [
+    {
+      "id": "d2_ac_eval_fs_01",
+      "question": "What are the main components of financial statements?",
+      "expected_domain": "accounting",
+      "expected_topic": "financial_statements_ac",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "FS"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "accounting",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_ac_eval_depr_02",
+      "question": "Explain SLM vs WDV depreciation at a high level.",
+      "expected_domain": "accounting",
+      "expected_topic": "depreciation",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "depreciation"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "accounting",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_ac_eval_je_03",
+      "question": "Pass a journal entry for purchase of machinery for cash (illustrative).",
+      "expected_domain": "accounting",
+      "expected_topic": "journal_entries",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "journal"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "accounting",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_ac_eval_standards_04",
+      "question": "What should be checked before applying an Ind AS to an entity?",
+      "expected_domain": "accounting",
+      "expected_topic": "accounting_standards",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "applicability"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "accounting",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_ac_eval_ratios_05",
+      "question": "How is current ratio calculated?",
+      "expected_domain": "accounting",
+      "expected_topic": "ratios",
+      "expected_route": "calculation",
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "current ratio"
+      ],
+      "expected_behavior": "calculate",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "calculation",
+      "tags": [
+        "d2_pack",
+        "accounting",
+        "resolver",
+        "calc_route_primary"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_ac_eval_wc_06",
+      "question": "Define working capital.",
+      "expected_domain": "accounting",
+      "expected_topic": "working_capital",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "working capital"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "accounting",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_ac_eval_pnl_07",
+      "question": "Difference between gross profit and net profit?",
+      "expected_domain": "accounting",
+      "expected_topic": "pnl_concepts",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "gross profit",
+        "net profit"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "accounting",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_ac_eval_pnl_hinglish_08",
+      "question": "Gross profit aur net profit mein kya farak hai?",
+      "expected_domain": "accounting",
+      "expected_topic": "pnl_concepts",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "hinglish",
+        "profit"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "hinglish",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "accounting",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_au_eval_evidence_01",
+      "question": "What is sufficient appropriate audit evidence?",
+      "expected_domain": "audit",
+      "expected_topic": "audit_evidence",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "evidence"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "audit",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_au_eval_assertions_02",
+      "question": "List key financial statement assertions used in audits.",
+      "expected_domain": "audit",
+      "expected_topic": "audit_assertions",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "assertions"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "audit",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_au_eval_planning_03",
+      "question": "What are the main steps in audit planning?",
+      "expected_domain": "audit",
+      "expected_topic": "audit_planning",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "planning"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "audit",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_au_eval_docs_04",
+      "question": "Why is audit documentation important?",
+      "expected_domain": "audit",
+      "expected_topic": "audit_documentation",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "documentation"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "audit",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_au_eval_banking_05",
+      "question": "What procedures should an auditor perform for bank reconciliation and suspense in a banking audit?",
+      "expected_domain": "audit",
+      "expected_topic": "banking_audit",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "BRS",
+        "suspense"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "audit",
+        "resolver",
+        "audit_related_topics_ok"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_au_eval_banking_hinglish_06",
+      "question": "Bank audit mein BRS aur suspense account kaise check karein?",
+      "expected_domain": "audit",
+      "expected_topic": "banking_audit",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "BRS",
+        "hinglish"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "hinglish",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "audit",
+        "resolver",
+        "audit_related_topics_ok"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_au_eval_brs_07",
+      "question": "How do you review a bank reconciliation statement?",
+      "expected_domain": "audit",
+      "expected_topic": "brs",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "BRS"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "audit",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_au_eval_suspense_08",
+      "question": "How should long-outstanding suspense entries be audited?",
+      "expected_domain": "audit",
+      "expected_topic": "suspense_accounts",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "suspense"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "audit",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_au_eval_interbranch_09",
+      "question": "What is inter-branch reconciliation in a bank audit?",
+      "expected_domain": "audit",
+      "expected_topic": "inter_branch",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "inter-branch"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "audit",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_au_eval_expense_10",
+      "question": "Invoice description and booked expense differ — what audit steps apply?",
+      "expected_domain": "audit",
+      "expected_topic": "expense_discrepancy",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "misclassification"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "audit",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_cl_eval_first_auditor_01",
+      "question": "Explain the appointment process for the first statutory auditor under section 139(6).",
+      "expected_domain": "company_law",
+      "expected_topic": "first_auditor",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "139(6)",
+        "30 days",
+        "90 days"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "company_law",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_cl_eval_first_auditor_hi_02",
+      "question": "पहला वैधानिक लेखा परीक्षक कैसे नियुक्त होता है?",
+      "expected_domain": "company_law",
+      "expected_topic": "first_auditor",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "139(6)",
+        "hindi"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "hi",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "company_law",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_cl_eval_139_03",
+      "question": "What does Companies Act section 139(6) deal with?",
+      "expected_domain": "company_law",
+      "expected_topic": "s139_6",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "139(6)"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "company_law",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_cl_eval_board_04",
+      "question": "What compliance points matter for board meetings?",
+      "expected_domain": "company_law",
+      "expected_topic": "board_meetings",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "board meeting"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "company_law",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_cl_eval_powers_05",
+      "question": "Summarise board powers vs shareholder approvals at a high level.",
+      "expected_domain": "company_law",
+      "expected_topic": "board_powers",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "board powers"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "company_law",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_cl_eval_rpt_06",
+      "question": "What should be checked for related-party transactions?",
+      "expected_domain": "company_law",
+      "expected_topic": "related_party",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "RPT"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "company_law",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_cl_eval_fs_07",
+      "question": "How are financial statements approved under company law at a high level?",
+      "expected_domain": "company_law",
+      "expected_topic": "financial_statements_cl",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "financial statements"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "company_law",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_cl_eval_roc_08",
+      "question": "What is ROC compliance in brief for a private company?",
+      "expected_domain": "company_law",
+      "expected_topic": "roc_compliance",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "ROC"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "company_law",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_itc_en_01",
+      "question": "Is a tax invoice and payment to the supplier enough to claim ITC under GST?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_route": "professional",
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "section 16",
+        "rule 36",
+        "rule 37",
+        "gstr-2b"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver"
+      ],
+      "notes": "Classification readiness — not a legal correctness proof.",
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_itc_hinglish_02",
+      "question": "Bhai ITC claim karne ke liye GSTR-2B match zaroori hai kya?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "gstr-2b",
+        "itc",
+        "hinglish"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "hinglish",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver"
+      ],
+      "notes": "Hinglish alias path.",
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_itc_rule36_03",
+      "question": "Which documents are required under Rule 36 for claiming ITC?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "rule 36",
+        "documents"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver"
+      ],
+      "notes": "Must not be answered as Section 36.",
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_itc_rule37_04",
+      "question": "Explain Rule 37 and the 180-day payment condition for ITC.",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "rule 37",
+        "180 day"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_itc_2b_05",
+      "question": "Does a GSTR-2B mismatch automatically mean ITC is ineligible?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "gstr-2b",
+        "control not automatic denial"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_itc_blocked_06",
+      "question": "What are blocked credits under section 17(5) at a high level?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "17(5)",
+        "blocked credit"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_invoice_07",
+      "question": "What are the mandatory fields on a GST tax invoice under Rule 46?",
+      "expected_domain": "gst",
+      "expected_topic": "tax_invoice",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "rule 46",
+        "mandatory fields"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_invoice_hinglish_08",
+      "question": "GST tax invoice mein kaunse details mandatory hote hain?",
+      "expected_domain": "gst",
+      "expected_topic": "tax_invoice",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "tax invoice",
+        "hinglish"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "hinglish",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_gstr1_09",
+      "question": "What should I check before filing GSTR-1 for a month?",
+      "expected_domain": "gst",
+      "expected_topic": "gstr1",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "gstr-1",
+        "outward supplies"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_gstr3b_10",
+      "question": "How does GSTR-3B relate to ITC claimed for the period?",
+      "expected_domain": "gst",
+      "expected_topic": "gstr3b",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "gstr-3b",
+        "itc"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_gstr9_11",
+      "question": "What is GSTR-9 annual return in GST?",
+      "expected_domain": "gst",
+      "expected_topic": "gstr9",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "gstr-9",
+        "annual return"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_gstr9c_12",
+      "question": "When is GSTR-9C relevant and what should be verified for the FY?",
+      "expected_domain": "gst",
+      "expected_topic": "gstr9c",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "gstr-9c",
+        "verify threshold"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_einvoice_13",
+      "question": "What is e-invoicing (IRN) under GST at a high level?",
+      "expected_domain": "gst",
+      "expected_topic": "e_invoicing",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "e-invoice",
+        "IRN"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_eway_14",
+      "question": "When is an e-way bill generally required for movement of goods?",
+      "expected_domain": "gst",
+      "expected_topic": "e_way_bills",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "e-way bill",
+        "verify thresholds"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_ambiguous_15",
+      "question": "How do I reconcile invoices with my GST returns?",
+      "expected_domain": "gst",
+      "expected_topic": "gstr1",
+      "expected_route": null,
+      "expected_resolution_status": "ambiguous",
+      "expected_answer_points": [
+        "reconciliation"
+      ],
+      "expected_behavior": "ambiguous",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver",
+        "soft_ambiguous"
+      ],
+      "notes": "Ambiguous across gstr1/gstr3b/itc — expected_topic is a soft primary; resolver should allow ambiguity band later.",
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_cross_16",
+      "question": "For ITC, what invoice particulars under Rule 46 should I verify on the supplier invoice?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "itc",
+        "rule 46",
+        "cross-topic"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver",
+        "cross_topic_soft"
+      ],
+      "notes": "Cross-topic ITC + invoice; primary topic itc with related tax_invoice.",
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_gst_eval_negative_17",
+      "question": "Calculate GST at 18% on Rs 10000",
+      "expected_domain": "gst",
+      "expected_topic": "gstr3b",
+      "expected_route": "calculation",
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "gst calc"
+      ],
+      "expected_behavior": "calculate",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "calculation",
+      "tags": [
+        "d2_pack",
+        "gst",
+        "resolver",
+        "calc_route_primary"
+      ],
+      "notes": "Should prefer calculation route; topic mapping secondary. Do not force wrong statutory lecture.",
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_it_eval_tax_audit_01",
+      "question": "When is a tax audit under section 44AB required for a business?",
+      "expected_domain": "income_tax",
+      "expected_topic": "tax_audit",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "44AB",
+        "FY disclosure"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "income_tax",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_it_eval_tax_audit_hinglish_02",
+      "question": "44AB tax audit kab apply hota hai business pe?",
+      "expected_domain": "income_tax",
+      "expected_topic": "tax_audit",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "44AB",
+        "hinglish"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "hinglish",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "income_tax",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_it_eval_44ad_03",
+      "question": "What is section 44AD presumptive taxation in brief?",
+      "expected_domain": "income_tax",
+      "expected_topic": "s44ad",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "44AD"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "income_tax",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_it_eval_44ada_04",
+      "question": "How does section 44ADA differ from 44AD at a high level?",
+      "expected_domain": "income_tax",
+      "expected_topic": "s44ada",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "44ADA"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "income_tax",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_it_eval_tds_05",
+      "question": "What practical checks should a firm do for TDS compliance?",
+      "expected_domain": "income_tax",
+      "expected_topic": "tds",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "TDS"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "income_tax",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_it_eval_advance_06",
+      "question": "Explain advance tax instalments at a high level.",
+      "expected_domain": "income_tax",
+      "expected_topic": "advance_tax",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "advance tax"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "income_tax",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_it_eval_deductions_07",
+      "question": "Give an overview of income-tax deduction concepts under Chapter VIA.",
+      "expected_domain": "income_tax",
+      "expected_topic": "deductions",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "deductions"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "income_tax",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d2_it_eval_itr_08",
+      "question": "What should be considered when choosing an ITR form?",
+      "expected_domain": "income_tax",
+      "expected_topic": "itr_concepts",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "ITR"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "d2_pack",
+        "income_tax",
+        "resolver"
+      ],
+      "notes": null,
+      "expert_review_required": true
+    },
+    {
+      "id": "d5_gst_01",
+      "question": "Can we claim ITC if supplier has not filed GSTR-1?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "itc",
+        "gstr-1"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "gst",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_gst_02",
+      "question": "Explain ITC eligibility conditions under section 16.",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "section 16",
+        "itc"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "gst",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_gst_03",
+      "question": "What about blocked credits under GST?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "blocked credit"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "follow_up",
+      "tags": [
+        "gst",
+        "curated"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "Explain ITC eligibility under section 16."
+        }
+      ],
+      "expert_review_required": false,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_gst_04",
+      "question": "List Rule 46 invoice particulars for GST tax invoice.",
+      "expected_domain": "gst",
+      "expected_topic": "tax_invoice",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "rule 46"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "gst",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_gst_05",
+      "question": "Explain outward supply reporting in GSTR-1.",
+      "expected_domain": "gst",
+      "expected_topic": "gstr1",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "gstr-1"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "gst",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_gst_06",
+      "question": "How is interest computed conceptually on late GST payment?",
+      "expected_domain": "gst",
+      "expected_topic": "gstr3b",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "interest",
+        "gstr-3b"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "gst",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_gst_07",
+      "question": "When is e-invoicing conceptually applicable?",
+      "expected_domain": "gst",
+      "expected_topic": "e_invoicing",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "e-invoice"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "gst",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_gst_08",
+      "question": "What is an e-way bill used for in GST logistics?",
+      "expected_domain": "gst",
+      "expected_topic": "e_way_bills",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "e-way"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "gst",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_gst_09",
+      "question": "Differentiate GSTR-9 and GSTR-9C at a high level.",
+      "expected_domain": "gst",
+      "expected_topic": "gstr9",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "gstr-9"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "gst",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_gst_10",
+      "question": "ITC claim kar sakte hain kya agar invoice hai?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "itc"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "hinglish",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "gst",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_gst_11",
+      "question": "Supplier ne GSTR-1 file nahi kiya toh kya hoga?",
+      "expected_domain": "gst",
+      "expected_topic": "gstr1",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "gstr-1",
+        "itc"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "hinglish",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "gst",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_gst_12",
+      "question": "Does Rule 36 documentary compliance equal automatic ITC eligibility?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "rule 36"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "gst",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_gst_13",
+      "question": "Is HSN mandatory on all GST invoices? Explain at concept level.",
+      "expected_domain": "gst",
+      "expected_topic": "tax_invoice",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "HSN",
+        "tax invoice"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "gst",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_gst_14",
+      "question": "What is GSTR-3B used for?",
+      "expected_domain": "gst",
+      "expected_topic": "gstr3b",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "gstr-3b"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "gst",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_gst_15",
+      "question": "Explain 180-day payment theme for ITC reversal.",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "180",
+        "rule 37"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "gst",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_it_01",
+      "question": "When is tax audit under section 44AB applicable?",
+      "expected_domain": "income_tax",
+      "expected_topic": "tax_audit",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "44ab",
+        "tax audit"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "income_tax",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_it_02",
+      "question": "Tax audit kab applicable hota hai?",
+      "expected_domain": "income_tax",
+      "expected_topic": "tax_audit",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "tax audit"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "hinglish",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "income_tax",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_it_03",
+      "question": "Explain TDS compliance checks for professional receipts.",
+      "expected_domain": "income_tax",
+      "expected_topic": "tds",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "tds"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "income_tax",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_it_04",
+      "question": "Explain TDS compliance checks for a CA firm engagement.",
+      "expected_domain": "income_tax",
+      "expected_topic": "tds",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "tds"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "income_tax",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_it_05",
+      "question": "What is the presumptive scheme under section 44AD?",
+      "expected_domain": "income_tax",
+      "expected_topic": "s44ad",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "44ad",
+        "presumptive"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "income_tax",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_it_06",
+      "question": "Who can opt for section 44ADA conceptually?",
+      "expected_domain": "income_tax",
+      "expected_topic": "s44ada",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "44ada"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "income_tax",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_it_07",
+      "question": "Explain advance tax instalment themes at a high level.",
+      "expected_domain": "income_tax",
+      "expected_topic": "advance_tax",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "advance tax"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "income_tax",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_it_08",
+      "question": "What is the idea behind Chapter VI-A deductions?",
+      "expected_domain": "income_tax",
+      "expected_topic": "deductions",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "deduction"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "income_tax",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_it_09",
+      "question": "What is an ITR conceptually for a resident individual?",
+      "expected_domain": "income_tax",
+      "expected_topic": "itr_concepts",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "itr"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "income_tax",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_it_10",
+      "question": "Distinguish tax audit from Companies Act statutory audit.",
+      "expected_domain": "income_tax",
+      "expected_topic": "tax_audit",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "tax audit",
+        "statutory"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "income_tax",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_it_11",
+      "question": "TDS on accounting expenses — which domain issues arise?",
+      "expected_domain": null,
+      "expected_topic": null,
+      "expected_route": null,
+      "expected_resolution_status": "ambiguous",
+      "expected_answer_points": [
+        "tds"
+      ],
+      "expected_behavior": "ambiguous",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "income_tax",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_it_12",
+      "question": "Advance tax miss hone par interest concept kya hai?",
+      "expected_domain": "income_tax",
+      "expected_topic": "advance_tax",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "advance tax"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "hinglish",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "income_tax",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_it_13",
+      "question": "What is tax deducted at source in Indian income tax?",
+      "expected_domain": "income_tax",
+      "expected_topic": "tds",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "tds",
+        "withholding"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "income_tax",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_it_14",
+      "question": "Which ITR form themes apply to salaried individuals conceptually?",
+      "expected_domain": "income_tax",
+      "expected_topic": "itr_concepts",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "itr"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "income_tax",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_au_01",
+      "question": "What is sufficient appropriate audit evidence?",
+      "expected_domain": "audit",
+      "expected_topic": "audit_evidence",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "audit evidence"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "audit",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_au_02",
+      "question": "Explain audit assertions related to completeness.",
+      "expected_domain": "audit",
+      "expected_topic": "audit_assertions",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "assertions",
+        "completeness"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "audit",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_au_03",
+      "question": "Banking audit procedures for suspense and BRS.",
+      "expected_domain": "audit",
+      "expected_topic": "banking_audit",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "banking audit",
+        "brs"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "audit",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_au_04",
+      "question": "How do you review a bank reconciliation statement?",
+      "expected_domain": "audit",
+      "expected_topic": "brs",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "bank reconciliation",
+        "brs"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "audit",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_au_05",
+      "question": "Bank reconciliation mein suspense balance kaise check karein?",
+      "expected_domain": "audit",
+      "expected_topic": "brs",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "bank reconciliation",
+        "suspense"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "hinglish",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "audit",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_au_06",
+      "question": "What are key steps in audit planning?",
+      "expected_domain": "audit",
+      "expected_topic": "audit_planning",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "audit planning"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "audit",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_au_07",
+      "question": "Why is audit documentation important?",
+      "expected_domain": "audit",
+      "expected_topic": "audit_documentation",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "documentation"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "audit",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_au_08",
+      "question": "How should long-outstanding suspense balances be reviewed?",
+      "expected_domain": "audit",
+      "expected_topic": "suspense_accounts",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "suspense"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "audit",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_au_09",
+      "question": "What risks arise in inter-branch reconciliations?",
+      "expected_domain": "audit",
+      "expected_topic": "inter_branch",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "inter-branch"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "audit",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_au_10",
+      "question": "How to investigate expense discrepancies in audit?",
+      "expected_domain": "audit",
+      "expected_topic": "expense_discrepancy",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "expense"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "audit",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_au_11",
+      "question": "How should an auditor approach audit of GST ITC claims?",
+      "expected_domain": null,
+      "expected_topic": null,
+      "expected_route": null,
+      "expected_resolution_status": "ambiguous",
+      "expected_answer_points": [
+        "itc",
+        "audit"
+      ],
+      "expected_behavior": "ambiguous",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "audit",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_au_12",
+      "question": "Explain nostro account review themes in bank audit.",
+      "expected_domain": "audit",
+      "expected_topic": "banking_audit",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "nostro"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "audit",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_cl_01",
+      "question": "When should the first statutory auditor be appointed?",
+      "expected_domain": "company_law",
+      "expected_topic": "first_auditor",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "first auditor",
+        "139"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "company_law",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_cl_02",
+      "question": "First auditor appoint karne ki time limit kya hai?",
+      "expected_domain": "company_law",
+      "expected_topic": "first_auditor",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "first auditor"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "hinglish",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "company_law",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_cl_03",
+      "question": "Board meeting notice and quorum compliance themes.",
+      "expected_domain": "company_law",
+      "expected_topic": "board_meetings",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "board meeting",
+        "quorum"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "company_law",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_cl_04",
+      "question": "What are typical board powers themes under Companies Act?",
+      "expected_domain": "company_law",
+      "expected_topic": "board_powers",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "board"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "company_law",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_cl_05",
+      "question": "Explain related party transaction compliance themes.",
+      "expected_domain": "company_law",
+      "expected_topic": "related_party",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "related party"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "company_law",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_cl_06",
+      "question": "What is ROC compliance at a high level?",
+      "expected_domain": "company_law",
+      "expected_topic": "roc_compliance",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "roc"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "company_law",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_cl_07",
+      "question": "Explain section 139(6) first auditor appointment theme.",
+      "expected_domain": "company_law",
+      "expected_topic": "s139_6",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "139(6)"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "company_law",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_cl_08",
+      "question": "Companies Act financial statement presentation themes.",
+      "expected_domain": "company_law",
+      "expected_topic": "financial_statements_cl",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "financial statement"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "company_law",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_cl_09",
+      "question": "Company law compliance during statutory audit — overlapping issues?",
+      "expected_domain": null,
+      "expected_topic": null,
+      "expected_route": null,
+      "expected_resolution_status": "ambiguous",
+      "expected_answer_points": [
+        "audit"
+      ],
+      "expected_behavior": "ambiguous",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "company_law",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_ac_01",
+      "question": "Explain depreciation using the straight-line method concept.",
+      "expected_domain": "accounting",
+      "expected_topic": "depreciation",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "depreciation",
+        "slm"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "accounting",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_ac_02",
+      "question": "Explain SLM depreciation when cost is 100000 and useful life is 10 years (concept, not a forced numeric engine call).",
+      "expected_domain": "accounting",
+      "expected_topic": "depreciation",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "depreciation",
+        "slm"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "accounting",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_ac_03",
+      "question": "Define working capital.",
+      "expected_domain": "accounting",
+      "expected_topic": "working_capital",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "working capital"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "accounting",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_ac_04",
+      "question": "How do current assets and current liabilities define working capital?",
+      "expected_domain": "accounting",
+      "expected_topic": "working_capital",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "working capital",
+        "current assets"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "accounting",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_ac_05",
+      "question": "What is current ratio?",
+      "expected_domain": "accounting",
+      "expected_topic": "ratios",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "ratio"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "accounting",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_ac_06",
+      "question": "Explain the idea of a journal entry.",
+      "expected_domain": "accounting",
+      "expected_topic": "journal_entries",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "journal"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "accounting",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_ac_07",
+      "question": "What are Accounting Standards / Ind AS at a high level?",
+      "expected_domain": "accounting",
+      "expected_topic": "accounting_standards",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "standard"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "accounting",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_ac_08",
+      "question": "Explain revenue vs expense at a conceptual level.",
+      "expected_domain": "accounting",
+      "expected_topic": "pnl_concepts",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "profit",
+        "loss"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "accounting",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_ac_09",
+      "question": "Components of financial statements.",
+      "expected_domain": "accounting",
+      "expected_topic": "financial_statements_ac",
+      "expected_route": null,
+      "expected_resolution_status": null,
+      "expected_answer_points": [
+        "balance sheet",
+        "pnl"
+      ],
+      "expected_behavior": "resolve",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "accounting",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    },
+    {
+      "id": "d5_ac_10",
+      "question": "Income-tax treatment of accounting depreciation entries — cross domain?",
+      "expected_domain": null,
+      "expected_topic": null,
+      "expected_route": null,
+      "expected_resolution_status": "ambiguous",
+      "expected_answer_points": [
+        "depreciation"
+      ],
+      "expected_behavior": "ambiguous",
+      "difficulty": "medium",
+      "language": "en",
+      "evaluation_type": "domain_topic",
+      "tags": [
+        "accounting",
+        "curated"
+      ],
+      "history": [],
+      "expert_review_required": true,
+      "notes": "Classification / concept checklist — not a legal correctness proof."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+case_id,category,question,answer_source,grounded,language,quality_notes,pass
+AQ1,conversational,Hello,conversational,False,en,Short greeting; no RAG; offers capabilities,True
+AQ2,calculation,Calculate GST at 18% on 10000,calculated,False,en,Shows formula inputs steps result 1800.00; statutory warning present,True
+AQ3,general_hinglish,Amitabh Bachchan kon h?,general_knowledge,False,hi,Hinglish answer; not firm-labeled,True
+AQ4,professional_hinglish,GST ka input credit kaise milega?,general_knowledge,False,hi,Professional ITC explanation; warning not live-verified,True
+AQ5,firm,Who is the vendor on the HANS I TECH invoice?,firm_documents,True,en,Names HANS I TECH PVT LTD with document support,True
+AQ6,web_unavailable,Find the latest GST notifications,web,False,en,States search not configured; no invented URLs,True
+AQ7,frustrated_style,Your answer is too long make it shorter,conversational_or_general,False,en,Router treats short meta as conversational when applicable,True
+AQ8,source_class,General vs firm grounded semantics,,, ,grounded true only for firm_documents path,True

@@ -1,0 +1,19 @@
+{
+  "benchmark": "Round 1 improvement — same 10 questions",
+  "runner": "backend/scripts/r1_benchmark.py",
+  "raw_answers": "reports/R1_BENCHMARK_AFTER.json",
+  "baseline_average": 5.3,
+  "after_average": 8.1,
+  "questions": {
+    "Q1": {"before": 5.0, "after": 7.0},
+    "Q2": {"before": 6.5, "after": 8.5},
+    "Q3": {"before": 5.5, "after": 8.5},
+    "Q4": {"before": 3.0, "after": 7.0},
+    "Q5": {"before": 4.0, "after": 8.0},
+    "Q6": {"before": 5.0, "after": 6.5},
+    "Q7": {"before": 6.0, "after": 8.5},
+    "Q8": {"before": 9.5, "after": 9.5},
+    "Q9": {"before": 2.0, "after": 9.0},
+    "Q10": {"before": 6.5, "after": 8.5}
+  }
+}

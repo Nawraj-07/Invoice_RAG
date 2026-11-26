@@ -6,7 +6,8 @@ def test_drops_bad_page_citation():
         {
             "relative_path": "sample_bot_hans_sumitron.pdf",
             "page_number": 1,
-            "text": "Total 295000",
+            # Include vendor token so claim-relevance can pass for the good cite.
+            "text": "Vendor HANS I TECH Total 295000",
         }
     ]
     answer = (

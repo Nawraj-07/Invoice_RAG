@@ -1,8 +1,15 @@
-"""Retrieve similar chunks from Compose Qdrant for grounded answers."""
+"""Retrieve similar chunks from Compose Qdrant for grounded answers.
+
+D6: hybrid dense+FTS via RRF, safer query expansion, lexical rerank without
+double-counting, richer diagnostics. No sparse vectors / re-embed / new
+collections.
+"""
 
 from __future__ import annotations
 
 import re
+import time
+from contextvars import ContextVar
 
 from qdrant_client.models import FieldCondition, Filter, MatchValue
 from sqlalchemy import select
@@ -10,11 +17,13 @@ from sqlalchemy import select
 from app.core.config import settings
 from app.db import SessionLocal
 from app.ingest.embed import embed_texts
+from app.ingest.query_rewrite import expand_retrieval_query
 from app.ingest.qdrant_store import get_qdrant_client
 from app.models.document import Document
 
 # Dense search alone drowns invoice questions in ITR "Amount"/"CGST" pages.
 # Fetch a wider pool, inject path-matched firm docs, then rerank.
+# Defaults preserved; overridable via settings (D6).
 _CANDIDATE_MULTIPLIER = 10
 _MIN_CANDIDATES = 30
 _MAX_CANDIDATES = 64
@@ -95,11 +104,24 @@ _STOPWORDS = {
 
 
 _LAST_RETRIEVAL_DEBUG: dict = {}
+_retrieval_debug_var: ContextVar[dict] = ContextVar(
+    "ca_agent_retrieval_debug", default={}
+)
 
 
 def get_last_retrieval_debug() -> dict:
-    """Snapshot from the most recent ``search_chunks`` call."""
+    """Snapshot from the most recent ``search_chunks`` call (request-local)."""
+    ctx = _retrieval_debug_var.get()
+    if ctx:
+        return dict(ctx)
     return dict(_LAST_RETRIEVAL_DEBUG)
+
+
+def _candidate_limit(limit: int) -> int:
+    mult = int(getattr(settings, "RETRIEVAL_CANDIDATE_MULTIPLIER", _CANDIDATE_MULTIPLIER))
+    mn = int(getattr(settings, "RETRIEVAL_MIN_CANDIDATES", _MIN_CANDIDATES))
+    mx = int(getattr(settings, "RETRIEVAL_MAX_CANDIDATES", _MAX_CANDIDATES))
+    return min(mx, max(limit * mult, mn))
 
 
 def search_chunks(
@@ -107,15 +129,25 @@ def search_chunks(
     limit: int = 3,
     *,
     embed_query: str | None = None,
+    preferred_doc_types: list[str] | None = None,
+    excluded_doc_types: list[str] | None = None,
+    path_boost_substrings: list[str] | None = None,
+    path_ban_substrings: list[str] | None = None,
+    domain_search_terms: list[str] | None = None,
+    topic_id: str | None = None,
 ) -> list[dict]:
     """Embed ``query`` (or ``embed_query``) and return top-k chunk hits.
 
-    Uses a wider dense candidate pool, optional Postgres FTS hybrid merge,
-    path/entity inject, then lexical/path reranks.
+    Dense Qdrant + optional Postgres FTS fused with RRF (when enabled), then
+    lexical/path rerank. Domain-pack hints remain soft. No payload schema change.
 
     Never searches the legacy ``rag_docs`` collection.
     """
     global _LAST_RETRIEVAL_DEBUG
+    t0 = time.perf_counter()
+    timings: dict[str, float] = {}
+    strategy = "dense"
+    fallback_reason: str | None = None
 
     cleaned = query.strip()
     if not cleaned:
@@ -127,17 +159,23 @@ def search_chunks(
     if settings.QDRANT_COLLECTION == "rag_docs":
         raise ValueError("Refusing to access the legacy rag_docs collection.")
 
-    retrieval_query = (embed_query or cleaned).strip() or cleaned
+    rewrite = expand_retrieval_query(
+        cleaned,
+        embed_query=embed_query,
+        domain_search_terms=domain_search_terms,
+        topic_id=topic_id,
+    )
+    retrieval_query = rewrite["rewritten"]
 
+    t_embed = time.perf_counter()
     vectors = embed_texts([retrieval_query])
+    timings["embed_ms"] = round((time.perf_counter() - t_embed) * 1000, 2)
     if not vectors:
         raise ValueError("Failed to embed query text.")
 
-    candidate_limit = min(
-        _MAX_CANDIDATES,
-        max(limit * _CANDIDATE_MULTIPLIER, _MIN_CANDIDATES),
-    )
+    candidate_limit = _candidate_limit(limit)
 
+    t_dense = time.perf_counter()
     client = get_qdrant_client()
     results = client.search(
         collection_name=settings.QDRANT_COLLECTION,
@@ -145,41 +183,110 @@ def search_chunks(
         limit=candidate_limit,
         with_payload=True,
     )
+    timings["dense_ms"] = round((time.perf_counter() - t_dense) * 1000, 2)
 
-    hits = [_point_to_hit(point) for point in results]
+    dense_hits = [_point_to_hit(point, source="dense") for point in results]
+    for i, h in enumerate(dense_hits, start=1):
+        h["dense_rank"] = i
+
     fts_hits: list[dict] = []
     if settings.HYBRID_FTS_ENABLED:
+        t_fts = time.perf_counter()
         fts_hits = _postgres_fts_hits(
             retrieval_query,
             original_query=cleaned,
             limit=candidate_limit,
         )
-        hits = _merge_hits(hits, fts_hits)
+        timings["fts_ms"] = round((time.perf_counter() - t_fts) * 1000, 2)
+        for i, h in enumerate(fts_hits, start=1):
+            h["fts_rank"] = i
+            h.setdefault("source", "fts")
+        if fts_hits:
+            strategy = "hybrid_rrf" if settings.HYBRID_RRF_ENABLED else "hybrid_merge"
+            hits = (
+                reciprocal_rank_fusion([dense_hits, fts_hits])
+                if settings.HYBRID_RRF_ENABLED
+                else _merge_hits_best(dense_hits, fts_hits)
+            )
+        else:
+            hits = list(dense_hits)
+            if settings.RETRIEVAL_FALLBACK_DENSE_ONLY:
+                fallback_reason = "fts_empty"
+                strategy = "dense_fallback"
+    else:
+        hits = list(dense_hits)
 
     entity_hits = _entity_document_hits(client, cleaned)
-    # Also match entities against the English retrieval query.
     if retrieval_query != cleaned:
-        entity_hits = _merge_hits(
+        entity_hits = _merge_hits_best(
             entity_hits, _entity_document_hits(client, retrieval_query)
         )
-    hits = _merge_hits(hits, entity_hits)
-    ranked = _rerank_hits(retrieval_query, hits)
-    # Blend original-language tokens into rerank as well.
-    if retrieval_query != cleaned:
-        ranked = _rerank_hits(cleaned, ranked)
+    hits = _merge_hits_best(hits, entity_hits)
+
+    t_rerank = time.perf_counter()
+    if settings.RETRIEVAL_LEXICAL_RERANK_ENABLED:
+        # Single pass using combined query tokens (avoids double-counting bonuses).
+        combined_q = (
+            f"{retrieval_query} {cleaned}"
+            if retrieval_query != cleaned
+            else retrieval_query
+        )
+        ranked = _rerank_hits(
+            combined_q,
+            hits,
+            preferred_doc_types=preferred_doc_types,
+            path_boost_substrings=path_boost_substrings,
+        )
+    else:
+        ranked = hits
+    timings["rerank_ms"] = round((time.perf_counter() - t_rerank) * 1000, 2)
+
+    if settings.RETRIEVAL_CONTEXT_DIVERSITY_ENABLED:
+        ranked = _diversify_by_document(
+            ranked,
+            max_per_doc=int(settings.RETRIEVAL_MAX_CHUNKS_PER_DOC),
+        )
+
     expanded = _expand_sibling_chunks(client, cleaned, ranked, limit=limit)
     diversified = _ensure_named_docs_represented(
         cleaned, expanded, entity_hits, limit=limit
     )
-    final = diversified[: max(limit, min(len(diversified), limit + 3))]
+    diversified = _filter_itc_offtopic_banking(cleaned, diversified)
+    before_filter = list(diversified)
+    diversified = _apply_domain_pack_filters(
+        diversified,
+        excluded_doc_types=excluded_doc_types,
+        path_ban_substrings=path_ban_substrings,
+    )
+    if before_filter and not diversified:
+        diversified = before_filter
+        fallback_reason = (fallback_reason or "") + "|filter_emptied_kept_prior"
 
-    _LAST_RETRIEVAL_DEBUG = {
+    final = diversified[: max(limit, min(len(diversified), limit + 3))]
+    timings["total_ms"] = round((time.perf_counter() - t0) * 1000, 2)
+
+    debug = {
         "query": cleaned,
-        "embed_query": retrieval_query,
+        "embed_query": rewrite.get("embed_query"),
+        "rewritten_query": retrieval_query,
+        "query_expansions": rewrite.get("expansions_used") or [],
+        "rewrite_skipped_reason": rewrite.get("skipped_reason"),
+        "retrieval_strategy": strategy,
+        "fallback_reason": fallback_reason,
         "hybrid_fts_enabled": bool(settings.HYBRID_FTS_ENABLED),
+        "hybrid_rrf_enabled": bool(settings.HYBRID_RRF_ENABLED),
         "fts_hit_count": len(fts_hits),
         "dense_hit_count": len(results),
         "score_min": settings.RETRIEVAL_SCORE_MIN,
+        "timings_ms": timings,
+        "domain_hints": {
+            "preferred_doc_types": list(preferred_doc_types or []),
+            "excluded_doc_types": list(excluded_doc_types or []),
+            "path_boost_substrings": list(path_boost_substrings or []),
+            "path_ban_substrings": list(path_ban_substrings or []),
+            "domain_search_terms": list(domain_search_terms or []),
+            "topic_id": topic_id,
+        },
         "hits": [
             {
                 "chunk_id": h.get("chunk_id"),
@@ -187,18 +294,116 @@ def search_chunks(
                 "relative_path": h.get("relative_path"),
                 "page_number": h.get("page_number"),
                 "score": h.get("score"),
+                "base_score": h.get("base_score"),
+                "dense_rank": h.get("dense_rank"),
+                "fts_rank": h.get("fts_rank"),
+                "source": h.get("source"),
             }
             for h in final
         ],
     }
+    _LAST_RETRIEVAL_DEBUG = debug
+    _retrieval_debug_var.set(debug)
     if settings.RETRIEVAL_DEBUG_ENABLED:
         import logging
 
-        logging.getLogger("invoice_rag.retrieve").info(
-            "retrieval_debug %s",
-            _LAST_RETRIEVAL_DEBUG,
-        )
+        logging.getLogger("ca_agent.retrieve").info("retrieval_debug %s", debug)
     return final
+
+
+def _apply_domain_pack_filters(
+    hits: list[dict],
+    *,
+    excluded_doc_types: list[str] | None = None,
+    path_ban_substrings: list[str] | None = None,
+) -> list[dict]:
+    """Soft post-filters from packs. Never empty the result set completely."""
+    if not hits:
+        return hits
+    excluded = {d.lower() for d in (excluded_doc_types or []) if d}
+    bans = [b.lower() for b in (path_ban_substrings or []) if b]
+    if not excluded and not bans:
+        return hits
+
+    kept: list[dict] = []
+    for hit in hits:
+        path = str(hit.get("relative_path") or "").lower()
+        doc_type = str(hit.get("doc_type") or "").lower()
+        if excluded and doc_type in excluded:
+            continue
+        if bans and any(b in path for b in bans):
+            continue
+        kept.append(hit)
+    # Safety: if filter wiped everything, keep original (avoid blank retrieval).
+    return kept if kept else hits
+
+
+def _filter_itc_offtopic_banking(query: str, hits: list[dict]) -> list[dict]:
+    """Remove Audit-of-Banks pages from ITC retrieval unless ITC-law text."""
+    q = (query or "").lower()
+    itcish = any(
+        t in q
+        for t in (
+            "input tax credit",
+            " itc",
+            "itc ",
+            "section 16",
+            "gstr-2b",
+            "gstr 2b",
+            "blocked credit",
+            "rule 37",
+            "rule 36",
+        )
+    )
+    bankingish = any(
+        t in q
+        for t in (
+            "bank reconcil",
+            "banking audit",
+            "branch audit",
+            "nostro",
+            "suspense",
+            "inter-branch",
+        )
+    )
+    if not itcish or bankingish:
+        return hits
+    kept: list[dict] = []
+    for hit in hits:
+        path = str(hit.get("relative_path") or "").lower()
+        # Hard ban: Guidance Note on Audit of Banks is the wrong primary source
+        # for ITC Q&A even when it embeds GST excerpts (and may say "Section 36"
+        # incorrectly for documentary rules). Prefer Audit_Tax / GST materials.
+        if "audit of banks" in path or "guidance note_audit of banks" in path:
+            continue
+        kept.append(hit)
+    return kept
+
+
+def _fts_query_text(english_query: str, original_query: str) -> str:
+    """Build a shorter lexical query emphasizing identifiers and content tokens."""
+    parts: list[str] = []
+    for raw in (english_query, original_query):
+        if not raw:
+            continue
+        # Prefer legal/technical identifiers first.
+        for m in re.finditer(
+            r"\b(section\s*\d+[a-z0-9()]*|rule\s*\d+[a-z]?|gstr[\s-]*\d+[a-z]?|"
+            r"44ab|44ad|44ada|gstin|hsn|itc|brs|\d{2,4}md)\b",
+            raw,
+            re.I,
+        ):
+            tok = re.sub(r"\s+", " ", m.group(0).strip())
+            if tok.lower() not in {p.lower() for p in parts}:
+                parts.append(tok)
+        for tok in _tokenize(raw):
+            if tok not in _STOPWORDS and tok not in {p.lower() for p in parts}:
+                parts.append(tok)
+            if len(parts) >= 12:
+                break
+        if len(parts) >= 12:
+            break
+    return " ".join(parts[:12]) if parts else (english_query or original_query or "").strip()
 
 
 def _postgres_fts_hits(
@@ -214,8 +419,7 @@ def _postgres_fts_hits(
 
     session = SessionLocal()
     try:
-        # Prefer English query; also OR in distinctive original tokens.
-        q = (english_query or "").strip()
+        q = _fts_query_text(english_query, original_query)
         if not q:
             return []
         rows = session.execute(
@@ -227,6 +431,7 @@ def _postgres_fts_hits(
                        c.chunk_index,
                        c.text,
                        d.relative_path,
+                       d.doc_type,
                        ts_rank(
                          to_tsvector('english', coalesce(c.text, '')),
                          plainto_tsquery('english', :q)
@@ -246,18 +451,21 @@ def _postgres_fts_hits(
         hits: list[dict] = []
         for row in rows:
             rank = float(row["rank"] or 0.0)
-            # Map ts_rank into a dense-like score band for merge/rerank.
+            # Preserve base lexical score separately from later rerank bonuses.
             score = min(0.92, 0.40 + rank * 2.0)
             hits.append(
                 {
                     "score": score,
+                    "base_score": score,
                     "text": row["text"] or "",
                     "document_id": row["document_id"],
                     "chunk_id": row["chunk_id"],
                     "page_number": row["page_number"],
                     "chunk_index": row["chunk_index"],
                     "relative_path": row["relative_path"],
+                    "doc_type": row.get("doc_type"),
                     "fts": True,
+                    "source": "fts",
                 }
             )
 
@@ -274,7 +482,7 @@ def _postgres_fts_hits(
                     sql_text(
                         """
                         SELECT c.id AS chunk_id, c.document_id, c.page_number,
-                               c.chunk_index, c.text, d.relative_path
+                               c.chunk_index, c.text, d.relative_path, d.doc_type
                         FROM document_chunks c
                         JOIN documents d ON d.id = c.document_id
                         WHERE d.ingest_status = 'embedded'
@@ -288,16 +496,19 @@ def _postgres_fts_hits(
                     hits.append(
                         {
                             "score": 0.42,
+                            "base_score": 0.42,
                             "text": row["text"] or "",
                             "document_id": row["document_id"],
                             "chunk_id": row["chunk_id"],
                             "page_number": row["page_number"],
                             "chunk_index": row["chunk_index"],
                             "relative_path": row["relative_path"],
+                            "doc_type": row.get("doc_type"),
                             "fts": True,
+                            "source": "fts_ilike",
                         }
                     )
-        return hits
+        return _merge_hits_best([], hits)
     except Exception:
         # FTS must never break dense retrieval.
         return []
@@ -305,12 +516,13 @@ def _postgres_fts_hits(
         session.close()
 
 
-def _point_to_hit(point, *, default_score: float = 0.0) -> dict:
+def _point_to_hit(point, *, default_score: float = 0.0, source: str = "dense") -> dict:
     payload = point.payload or {}
     raw_score = getattr(point, "score", None)
     score = float(raw_score) if raw_score is not None else float(default_score)
     return {
         "score": score,
+        "base_score": score,
         "text": str(payload.get("text", "")),
         "document_id": payload.get("document_id"),
         "chunk_id": payload.get("chunk_id"),
@@ -318,6 +530,7 @@ def _point_to_hit(point, *, default_score: float = 0.0) -> dict:
         "chunk_index": payload.get("chunk_index"),
         "relative_path": payload.get("relative_path"),
         "doc_type": payload.get("doc_type"),
+        "source": source,
     }
 
 
@@ -390,21 +603,123 @@ def _ensure_named_docs_represented(
     return out
 
 
+def _hit_key(hit: dict) -> int | str:
+    chunk_id = hit.get("chunk_id")
+    if chunk_id is not None:
+        return int(chunk_id)
+    return f"{hit.get('document_id')}:{hit.get('page_number')}:{hit.get('chunk_index')}"
+
+
 def _merge_hits(primary: list[dict], extra: list[dict]) -> list[dict]:
-    merged: list[dict] = []
-    seen: set[int | str] = set()
-    for hit in primary + extra:
-        chunk_id = hit.get("chunk_id")
-        key: int | str
-        if chunk_id is not None:
-            key = int(chunk_id)
-        else:
-            key = f"{hit.get('document_id')}:{hit.get('page_number')}:{hit.get('chunk_index')}"
-        if key in seen:
+    """Legacy first-wins merge (kept for compatibility). Prefer ``_merge_hits_best``."""
+    return _merge_hits_best(primary, extra)
+
+
+def _merge_hits_best(primary: list[dict], extra: list[dict]) -> list[dict]:
+    """Dedupe by chunk_id keeping the strongest score and merging provenance."""
+    best: dict[int | str, dict] = {}
+    order: list[int | str] = []
+    for hit in list(primary) + list(extra):
+        key = _hit_key(hit)
+        cur = best.get(key)
+        if cur is None:
+            best[key] = dict(hit)
+            order.append(key)
             continue
-        seen.add(key)
-        merged.append(hit)
-    return merged
+        # Keep higher score; preserve dense/fts ranks from either leg.
+        merged = dict(cur)
+        if float(hit.get("score") or 0) > float(cur.get("score") or 0):
+            for k, v in hit.items():
+                if k in {"dense_rank", "fts_rank"} and merged.get(k) is not None:
+                    continue
+                merged[k] = v
+        else:
+            for field in ("dense_rank", "fts_rank", "source", "base_score"):
+                if hit.get(field) is not None and merged.get(field) is None:
+                    merged[field] = hit.get(field)
+        # Prefer min rank when both present
+        for field in ("dense_rank", "fts_rank"):
+            a, b = cur.get(field), hit.get(field)
+            if a is not None and b is not None:
+                merged[field] = min(int(a), int(b))
+            elif b is not None:
+                merged[field] = b
+        best[key] = merged
+    return [best[k] for k in order]
+
+
+def reciprocal_rank_fusion(
+    ranked_lists: list[list[dict]],
+    *,
+    k: int | None = None,
+) -> list[dict]:
+    """Combine ranked lists with RRF. Does not add uncalibrated raw scores."""
+    rr_k = int(k if k is not None else settings.HYBRID_RRF_K)
+    scores: dict[int | str, float] = {}
+    exemplars: dict[int | str, dict] = {}
+    for ranked in ranked_lists:
+        for rank, hit in enumerate(ranked, start=1):
+            key = _hit_key(hit)
+            scores[key] = scores.get(key, 0.0) + 1.0 / (rr_k + rank)
+            if key not in exemplars:
+                exemplars[key] = dict(hit)
+            else:
+                # Merge provenance
+                ex = exemplars[key]
+                for field in ("dense_rank", "fts_rank", "source", "base_score"):
+                    if hit.get(field) is not None and ex.get(field) is None:
+                        ex[field] = hit.get(field)
+                if hit.get("dense_rank") is not None and ex.get("dense_rank") is not None:
+                    ex["dense_rank"] = min(int(ex["dense_rank"]), int(hit["dense_rank"]))
+                if hit.get("fts_rank") is not None and ex.get("fts_rank") is not None:
+                    ex["fts_rank"] = min(int(ex["fts_rank"]), int(hit["fts_rank"]))
+                # Keep higher base_score text/path payload
+                if float(hit.get("base_score") or hit.get("score") or 0) > float(
+                    ex.get("base_score") or ex.get("score") or 0
+                ):
+                    for fld in ("text", "relative_path", "page_number", "doc_type", "base_score"):
+                        if hit.get(fld) is not None:
+                            ex[fld] = hit.get(fld)
+
+    ordered = sorted(scores.items(), key=lambda item: item[1], reverse=True)
+    out: list[dict] = []
+    for key, rrf_score in ordered:
+        hit = dict(exemplars[key])
+        hit["rrf_score"] = rrf_score
+        # Keep base_score for rerank; expose fused ranking via score for sort stability.
+        base = float(hit.get("base_score") or hit.get("score") or 0.0)
+        hit["base_score"] = base
+        hit["score"] = base + min(0.15, rrf_score)  # small RRF nudge, not raw ts_rank add
+        hit["source"] = hit.get("source") or "rrf"
+        out.append(hit)
+    return out
+
+
+def _diversify_by_document(
+    hits: list[dict],
+    *,
+    max_per_doc: int = 3,
+) -> list[dict]:
+    """Preserve rank order while capping chunks per document (context diversity)."""
+    if not hits or max_per_doc < 1:
+        return hits
+    counts: dict[int, int] = {}
+    out: list[dict] = []
+    deferred: list[dict] = []
+    for hit in hits:
+        doc_id = hit.get("document_id")
+        if doc_id is None:
+            out.append(hit)
+            continue
+        did = int(doc_id)
+        if counts.get(did, 0) < max_per_doc:
+            out.append(hit)
+            counts[did] = counts.get(did, 0) + 1
+        else:
+            deferred.append(hit)
+    # Append deferred only if we still have room conceptually (caller slices).
+    out.extend(deferred)
+    return out
 
 
 def _tokenize(text: str) -> list[str]:
@@ -526,12 +841,43 @@ def _entity_document_hits(client, query: str) -> list[dict]:
     query_lower = query.lower()
     wants_invoice = _wants_sample_invoice_docs(query)
     path_hints = _path_query_hints(query)
+    wants_banking = any(
+        term in query_lower
+        for term in (
+            "bank reconcil",
+            "banking audit",
+            "branch audit",
+            "brs",
+            "nostro",
+            "suspense",
+            "inter-branch",
+            "inter branch",
+            "inter-office",
+            "guidance note audit of banks",
+            "audit of banks",
+        )
+    )
+    wants_itc = any(
+        term in query_lower
+        for term in (
+            "input tax credit",
+            " itc",
+            "itc ",
+            "section 16",
+            "gstr-2b",
+            "gstr 2b",
+            "blocked credit",
+            "rule 37",
+        )
+    )
 
     if (
         not strong
         and not wants_invoice
         and "invoice" not in query_lower
         and not path_hints
+        and not wants_banking
+        and not wants_itc
     ):
         return []
 
@@ -566,6 +912,22 @@ def _entity_document_hits(client, query: str) -> list[dict]:
             or "invoice" in path
         ):
             score += 2
+        # Round 4: hard-inject Guidance Note on Audit of Banks for banking asks.
+        if wants_banking and (
+            "audit of banks" in path
+            or "guidance note_audit of banks" in path
+            or "guidance_note_audit_of_banks" in path_compact
+        ):
+            score += 12
+        if wants_itc:
+            if any(
+                marker in path
+                for marker in ("gst", "cgst", "itc", "input tax", "audit_tax")
+            ):
+                score += 6
+            # Do NOT inject bank Guidance Note for ITC queries.
+            if "audit of banks" in path or "guidance note_audit of banks" in path:
+                score -= 20
         for hint in path_hints:
             hint_l = hint.lower()
             hint_compact = hint_l.replace(" ", "").replace("_", "").replace("-", "")
@@ -624,7 +986,13 @@ def _entity_document_hits(client, query: str) -> list[dict]:
     return injected
 
 
-def _rerank_hits(query: str, hits: list[dict]) -> list[dict]:
+def _rerank_hits(
+    query: str,
+    hits: list[dict],
+    *,
+    preferred_doc_types: list[str] | None = None,
+    path_boost_substrings: list[str] | None = None,
+) -> list[dict]:
     """Return hits sorted by dense/injected score + lexical/path affinity."""
     if not hits:
         return []
@@ -632,13 +1000,21 @@ def _rerank_hits(query: str, hits: list[dict]) -> list[dict]:
     query_tokens = _tokenize(query)
     query_lower = query.lower()
     entity_tokens = _entity_tokens(query)
+    preferred_types = {d.lower() for d in (preferred_doc_types or []) if d}
+    path_boosts = [p.lower() for p in (path_boost_substrings or []) if p]
 
     scored: list[tuple[float, dict]] = []
     for hit in hits:
         path = str(hit.get("relative_path") or "").lower()
         text = str(hit.get("text") or "").lower()
         haystack = f"{path}\n{text}"
-        dense = float(hit.get("score") or 0.0)
+        # Use base_score so dual-language / RRF passes do not compound bonuses.
+        dense = float(
+            hit.get("base_score")
+            if hit.get("base_score") is not None
+            else hit.get("score")
+            or 0.0
+        )
         bonus = 0.0
 
         if query_tokens:
@@ -682,7 +1058,124 @@ def _rerank_hits(query: str, hits: list[dict]) -> list[dict]:
         ):
             bonus -= 0.35
 
+        # Banking / BR / suspense / nostro lexical boost (Round 3 Q6).
+        banking_q = any(
+            term in query_lower
+            for term in (
+                "bank reconcil",
+                "brs",
+                "nostro",
+                "vostro",
+                "inter-branch",
+                "inter branch",
+                "inter-office",
+                "inter office",
+                "suspense",
+                "banking audit",
+                "branch audit",
+                "stale",
+                "long-outstanding",
+                "long outstanding",
+            )
+        )
+        if banking_q:
+            if any(
+                term in haystack
+                for term in (
+                    "bank reconciliation",
+                    "nostro",
+                    "vostro",
+                    "inter-branch",
+                    "inter branch",
+                    "inter-office",
+                    "suspense",
+                    "outstanding entr",
+                    "stale",
+                    "ageing",
+                    "aging",
+                    "subsequent clearance",
+                    "internal financial control",
+                    "guidance note",
+                    "audit of banks",
+                )
+            ):
+                bonus += 0.28
+            # Prefer Guidance Note on Audit of Banks path.
+            if "audit of banks" in path or "guidance note_audit of banks" in path:
+                bonus += 0.15
+
+        # Expense discrepancy boost — and down-rank unrelated banking pages.
+        expense_q = any(
+            term in query_lower
+            for term in (
+                "expense",
+                "misclass",
+                "voucher",
+                "supporting document",
+                "fictitious",
+                "expense mismatch",
+            )
+        )
+        if expense_q:
+            if any(
+                term in text
+                for term in (
+                    "expense",
+                    "voucher",
+                    "supporting",
+                    "misclass",
+                    "cut-off",
+                    "cutoff",
+                    "fictitious",
+                    "occurrence",
+                )
+            ):
+                bonus += 0.18
+            # Down-rank unrelated banking / press when asking expense accounting.
+            if "media interactions" in path or "press" in path:
+                bonus -= 0.35
+            if not banking_q and (
+                "audit of banks" in path
+                or "nostro" in text
+                or "monetary policy" in text
+            ):
+                bonus -= 0.3
+
+        # ITC queries must not prefer bank Guidance Note pages.
+        itc_q = any(
+            term in query_lower
+            for term in (
+                "input tax credit",
+                " itc",
+                "itc ",
+                "section 16",
+                "gstr-2b",
+                "gstr 2b",
+                "blocked credit",
+                "rule 37",
+            )
+        )
+        if itc_q and not banking_q:
+            if any(
+                term in text
+                for term in (
+                    "input tax credit",
+                    "section 16",
+                    "gstr",
+                    "cgst",
+                    "blocked credit",
+                    "rule 37",
+                    "180",
+                )
+            ):
+                bonus += 0.22
+            if "audit of banks" in path:
+                bonus -= 0.55
+            if "media interactions" in path:
+                bonus -= 0.4
+
         # Source-quality ranking by doc_type (R2-4).
+        doc_type = ""
         if settings.DOC_TYPE_RANKING_ENABLED:
             from app.ingest.doc_type import classify_doc_type
 
@@ -713,6 +1206,21 @@ def _rerank_hits(query: str, hits: list[dict]) -> list[dict]:
                     bonus -= 0.28
                 elif doc_type == "template":
                     bonus -= 0.18
+
+        # D4 soft pack hints (bounded; never hard-fail retrieval).
+        if preferred_types:
+            if not doc_type:
+                from app.ingest.doc_type import classify_doc_type
+
+                doc_type = str(
+                    hit.get("doc_type") or classify_doc_type(path) or ""
+                ).lower()
+            if doc_type in preferred_types:
+                bonus += 0.12
+        for frag in path_boosts:
+            if frag and frag in path:
+                bonus += 0.08
+                break
 
         # Strong filename / title affinity (246MD, Accessibility, CBS, etc.).
         for hint in _path_query_hints(query):
@@ -759,7 +1267,13 @@ def _rerank_hits(query: str, hits: list[dict]) -> list[dict]:
             ):
                 bonus += 0.18
 
-        scored.append((dense + bonus, {**hit, "score": dense + bonus}))
+        updated = {
+            **hit,
+            "base_score": dense,
+            "rerank_bonus": bonus,
+            "score": dense + bonus,
+        }
+        scored.append((dense + bonus, updated))
 
     scored.sort(key=lambda item: item[0], reverse=True)
     return [hit for _, hit in scored]

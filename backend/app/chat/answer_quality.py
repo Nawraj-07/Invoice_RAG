@@ -69,6 +69,60 @@ def strip_invalid_source_footer(answer: str, allowed_paths: set[str]) -> str:
     return head + "\n\n**Source:** " + "; ".join(kept)
 
 
+def dedupe_source_banners(answer: str) -> str:
+    """Collapse repeated **General Knowledge** / Sources headers."""
+    text = answer or ""
+    # Keep first GK banner; drop immediate repeats.
+    gk = re.compile(
+        r"(?is)(\*\*general knowledge\*\*[^\n]*\n+)(?:\s*\*\*general knowledge\*\*[^\n]*\n+)+"
+    )
+    text = gk.sub(r"\1", text)
+    return text
+
+
+def completeness_issues(
+    answer: str,
+    *,
+    question: str = "",
+    source_label: str = "",
+    firm_claims_supported: bool = False,
+) -> list[str]:
+    """Return human-readable completeness problems (empty if OK)."""
+    issues: list[str] = []
+    text = (answer or "").strip()
+    if not text:
+        issues.append("empty_answer")
+        return issues
+    if is_thin_or_header_only(text):
+        issues.append("thin_or_empty_structure")
+    if has_empty_headings(text):
+        issues.append("empty_headings")
+    if has_empty_bullets(text):
+        issues.append("empty_bullets")
+    lower = text.lower()
+    # Source classification consistency cues in body for GK/professional.
+    if source_label == "general_knowledge" and not any(
+        m in lower
+        for m in (
+            "general knowledge",
+            "not from firm",
+            "not firm-document",
+            "model knowledge",
+            "trained knowledge",
+        )
+    ):
+        # Soft: do not fail hard — callers may prepend banner.
+        issues.append("missing_gk_label_hint")
+    if source_label == "firm_documents" and not firm_claims_supported:
+        issues.append("firm_label_without_support")
+    # Question coverage heuristic: if question asks multiple parts (and/or),
+    # require a reasonably long answer.
+    q = (question or "").lower()
+    if (" and " in q or ";" in q) and len(re.sub(r"\s+", " ", text)) < 120:
+        issues.append("possibly_incomplete_multipart")
+    return issues
+
+
 def classify_source_label(
     *,
     route_source: str,

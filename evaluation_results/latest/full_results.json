@@ -1,0 +1,110 @@
+{
+  "run_id": "20261125T130635Z_a45e29ba",
+  "timestamp": "2026-11-25T13:07:00.451205+00:00",
+  "mode": "full",
+  "dataset_version": "d5_v1",
+  "config": {
+    "domain": null,
+    "category": "retrieval",
+    "live_answers": false,
+    "live_retrieval": true,
+    "domain_intelligence_enabled": true,
+    "limit": null
+  },
+  "total": 4,
+  "passed": 0,
+  "failed": 0,
+  "skipped": 4,
+  "metrics": {
+    "resolver_domain_accuracy": null,
+    "resolver_topic_accuracy": null,
+    "resolver_confusion_domain": {},
+    "calculation_pass_rate": null,
+    "retrieval_labelled_n": 0,
+    "retrieval_hit@3_avg": null,
+    "retrieval_mrr_avg": null,
+    "latency_ms": {
+      "avg": null,
+      "median": null,
+      "p95": null,
+      "n": 0
+    },
+    "live_answer_token_rows": 0
+  },
+  "by_domain": {},
+  "by_category": {
+    "retrieval": {
+      "total": 4,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 4,
+      "pass_rate": null
+    }
+  },
+  "case_results": [
+    {
+      "case_id": "d5_ret_a01",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "search_error:ResponseHandlingException",
+      "scores": {},
+      "details": {},
+      "errors": [
+        "[WinError 10061] No connection could be made because the target machine actively refused it"
+      ],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d5_ret_a02",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "search_error:ResponseHandlingException",
+      "scores": {},
+      "details": {},
+      "errors": [
+        "[WinError 10061] No connection could be made because the target machine actively refused it"
+      ],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d5_ret_a03",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "search_error:ResponseHandlingException",
+      "scores": {},
+      "details": {},
+      "errors": [
+        "[WinError 10061] No connection could be made because the target machine actively refused it"
+      ],
+      "latency_ms": null,
+      "tokens": {}
+    },
+    {
+      "case_id": "d5_ret_unlabelled_01",
+      "category": "retrieval",
+      "passed": null,
+      "skipped": true,
+      "skip_reason": "unlabelled_relevance",
+      "scores": {},
+      "details": {
+        "note": "No reliable relevance labels — not scored."
+      },
+      "errors": [],
+      "latency_ms": null,
+      "tokens": {}
+    }
+  ],
+  "failures": [],
+  "limitations": [
+    "Answer rubric is deterministic concept-coverage heuristic — not expert legal ground truth.",
+    "Retrieval labels are weak path-substrates from A20 where present; else unlabelled.",
+    "Embedding token costs are not included in usage.estimated_cost_usd.",
+    "Legal expected_answer_points are concept tags; expert_review_required where noted.",
+    "Live answer evaluation skipped (use --live-answers)."
+  ]
+}

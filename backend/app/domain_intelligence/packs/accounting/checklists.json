@@ -1,0 +1,50 @@
+{
+  "checklists": [
+    {
+      "id": "financial_statement_review",
+      "name": "Financial statement review",
+      "description": "High-level FS review checks.",
+      "items": [
+        {
+          "id": "fs_articulate",
+          "text": "Check articulation between BS, P&L, and notes."
+        },
+        {
+          "id": "fs_policies",
+          "text": "Review significant accounting policies disclosures."
+        },
+        {
+          "id": "fs_compare",
+          "text": "Compare to prior period and investigate large movements."
+        },
+        {
+          "id": "fs_framework",
+          "text": "Confirm applicable reporting framework for the entity."
+        }
+      ]
+    },
+    {
+      "id": "depreciation_verification",
+      "name": "Depreciation verification",
+      "description": "Depreciation working paper checks.",
+      "items": [
+        {
+          "id": "dp_method",
+          "text": "Confirm method (SLM/WDV/etc.) and policy."
+        },
+        {
+          "id": "dp_life",
+          "text": "Check useful life/residual assumptions."
+        },
+        {
+          "id": "dp_recon",
+          "text": "Reconcile register to FS note."
+        },
+        {
+          "id": "dp_tax",
+          "text": "Note tax vs books differences if relevant (disclose)."
+        }
+      ]
+    }
+  ]
+}

@@ -62,13 +62,16 @@ class IngestRunRequest(BaseModel):
 class JobRequest(BaseModel):
     document_id: int = Field(ge=1)
 
-app = FastAPI(title="Invoice_RAG")
+app = FastAPI(title="CA_AGENT")
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        # Docker Nginx frontend (host port 8080 → container :80)
+        "http://localhost:8080",
+        "http://127.0.0.1:8080",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -84,7 +87,7 @@ def health_check():
     """Liveness/readiness snapshot for Assignment 1."""
     return {
         "status": "ok",
-        "service": "invoice_rag",
+        "service": "ca_agent",
         "data_root_set": settings.DATA_ROOT is not None,
         "data_root_exists": settings.DATA_ROOT.exists(),
         "data_root": str(settings.DATA_ROOT),
@@ -398,6 +401,9 @@ def chat(request: ChatRequest):
         "latency_ms": result.get("latency_ms"),
         "retrieval_skipped": result.get("retrieval_skipped"),
     }
+    # Optional D4 field — older clients ignore unknown keys safely.
+    if result.get("domain_context") is not None:
+        response["domain_context"] = result["domain_context"]
     if "debug" in result:
         response["debug"] = result["debug"]
     return response

@@ -1,0 +1,15 @@
+{
+  "id": "audit",
+  "name": "Audit",
+  "version": "1.0.0",
+  "enabled": true,
+  "description": "Assurance and banking audit themes. Configuration only.",
+  "metadata": {
+    "owner": "CA_AGENT",
+    "jurisdiction": "IN",
+    "tags": [
+      "audit",
+      "assurance"
+    ]
+  }
+}

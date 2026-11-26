@@ -1,0 +1,175 @@
+{
+  "generated_at_utc": "2026-11-23T12:38:27.393309+00:00",
+  "data_root": "D:\\data",
+  "collection": "CA_AGENT_chunks",
+  "verdict": "PARTIALLY PROCESSED",
+  "fs_total_files": 1364,
+  "fs_by_classification": {
+    "unsupported": 2,
+    "deny": 313,
+    "allow": 1043,
+    "skip_dir": 6
+  },
+  "fs_by_extension_top": [
+    [
+      ".pdf",
+      1002
+    ],
+    [
+      ".zip",
+      312
+    ],
+    [
+      ".json",
+      32
+    ],
+    [
+      ".txt",
+      8
+    ],
+    [
+      ".yaml",
+      3
+    ],
+    [
+      "(none)",
+      2
+    ],
+    [
+      ".pptx",
+      2
+    ],
+    [
+      ".db",
+      1
+    ],
+    [
+      ".sqlite",
+      1
+    ],
+    [
+      ".xlsx",
+      1
+    ]
+  ],
+  "allow_total": 1043,
+  "allow_pdf": 1002,
+  "allow_non_pdf": 41,
+  "oversized_allow": 6,
+  "unregistered_eligible": 239,
+  "unregistered_pdf": 209,
+  "registered_documents": 804,
+  "status_counts": {
+    "needs_ocr": 7,
+    "embedded": 786,
+    "discovered": 11
+  },
+  "total_pages": 27091,
+  "total_chunks": 137830,
+  "qdrant_reported": 137830,
+  "qdrant_scrolled": 137830,
+  "qdrant_unique_ids": 137830,
+  "exact_matching_ids": 137830,
+  "missing_ids": 0,
+  "orphan_ids": 0,
+  "duplicate_point_ids": 0,
+  "payload_mismatches": 0,
+  "missing_payload_keys": 0,
+  "vector_size_config": 1536,
+  "embedding_dims_setting": 1536,
+  "vector_sample_bad_dims": 0,
+  "vector_sample_nonfinite": 0,
+  "audit_status_counts": {
+    "FULLY_PROCESSED": 786,
+    "UNSUPPORTED": 11,
+    "NEEDS_REVIEW": 7
+  },
+  "duplicate_relative_paths": 0,
+  "pdf_fully_processed": 786,
+  "pdf_needs_ocr": 7,
+  "pdf_other_incomplete": 0,
+  "unregistered_pdf_sample": [
+    "raw/ViewUploadFile 2.pdf",
+    "raw/itr_downloads/2008-09/General/TAXPAYERS-CHARTER-hindi.pdf",
+    "raw/itr_downloads/2008-09/General/Vision-Mission-Document-Hindi.pdf",
+    "raw/itr_downloads/2008-09/General/taxpayer-charter-english.pdf",
+    "raw/itr_downloads/2008-09/General/vision-mission-values-2020-07012011.pdf",
+    "raw/itr_downloads/2009-10/General/TAXPAYERS-CHARTER-hindi.pdf",
+    "raw/itr_downloads/2009-10/General/Vision-Mission-Document-Hindi.pdf",
+    "raw/itr_downloads/2009-10/General/taxpayer-charter-english.pdf",
+    "raw/itr_downloads/2009-10/General/vision-mission-values-2020-07012011.pdf",
+    "raw/itr_downloads/2010-11/General/TAXPAYERS-CHARTER-hindi.pdf",
+    "raw/itr_downloads/2010-11/General/Vision-Mission-Document-Hindi.pdf",
+    "raw/itr_downloads/2010-11/General/taxpayer-charter-english.pdf",
+    "raw/itr_downloads/2010-11/General/vision-mission-values-2020-07012011.pdf",
+    "raw/itr_downloads/2011-12/General/TAXPAYERS-CHARTER-hindi.pdf",
+    "raw/itr_downloads/2011-12/General/Vision-Mission-Document-Hindi.pdf",
+    "raw/itr_downloads/2011-12/General/taxpayer-charter-english.pdf",
+    "raw/itr_downloads/2011-12/General/vision-mission-values-2020-07012011.pdf",
+    "raw/itr_downloads/2012-13/General/TAXPAYERS-CHARTER-hindi.pdf",
+    "raw/itr_downloads/2012-13/General/Vision-Mission-Document-Hindi.pdf",
+    "raw/itr_downloads/2012-13/General/taxpayer-charter-english.pdf",
+    "raw/itr_downloads/2012-13/General/vision-mission-values-2020-07012011.pdf",
+    "raw/itr_downloads/2013-14/General/TAXPAYERS-CHARTER-hindi.pdf",
+    "raw/itr_downloads/2013-14/General/Vision-Mission-Document-Hindi.pdf",
+    "raw/itr_downloads/2013-14/General/taxpayer-charter-english.pdf",
+    "raw/itr_downloads/2013-14/General/vision-mission-values-2020-07012011.pdf",
+    "raw/itr_downloads/2014-15/General/ITR-1_Schema_AY_2014-15_V1.6_0.pdf",
+    "raw/itr_downloads/2014-15/General/TAXPAYERS-CHARTER-hindi.pdf",
+    "raw/itr_downloads/2014-15/General/Vision-Mission-Document-Hindi.pdf",
+    "raw/itr_downloads/2014-15/General/taxpayer-charter-english.pdf",
+    "raw/itr_downloads/2014-15/General/vision-mission-values-2020-07012011.pdf",
+    "raw/itr_downloads/2015-16/General/TAXPAYERS-CHARTER-hindi.pdf",
+    "raw/itr_downloads/2015-16/General/Vision-Mission-Document-Hindi.pdf",
+    "raw/itr_downloads/2015-16/General/taxpayer-charter-english.pdf",
+    "raw/itr_downloads/2015-16/General/vision-mission-values-2020-07012011.pdf",
+    "raw/itr_downloads/2016-17/General/TAXPAYERS-CHARTER-hindi.pdf",
+    "raw/itr_downloads/2016-17/General/Vision-Mission-Document-Hindi.pdf",
+    "raw/itr_downloads/2016-17/General/taxpayer-charter-english.pdf",
+    "raw/itr_downloads/2016-17/General/vision-mission-values-2020-07012011.pdf",
+    "raw/itr_downloads/2017-18/General/TAXPAYERS-CHARTER-hindi.pdf",
+    "raw/itr_downloads/2017-18/General/Vision-Mission-Document-Hindi.pdf",
+    "raw/itr_downloads/2017-18/General/taxpayer-charter-english.pdf",
+    "raw/itr_downloads/2017-18/General/vision-mission-values-2020-07012011.pdf",
+    "raw/itr_downloads/2018-19/General/ITR3_Rules_AY-2017-18_V1.3.pdf",
+    "raw/itr_downloads/2018-19/General/ITR3_Schema_AY2017-18_V1.6.pdf",
+    "raw/itr_downloads/2018-19/General/TAXPAYERS-CHARTER-hindi.pdf",
+    "raw/itr_downloads/2018-19/General/Vision-Mission-Document-Hindi.pdf",
+    "raw/itr_downloads/2018-19/General/taxpayer-charter-english.pdf",
+    "raw/itr_downloads/2018-19/General/vision-mission-values-2020-07012011.pdf",
+    "raw/itr_downloads/2019-20/General/TAXPAYERS-CHARTER-hindi.pdf",
+    "raw/itr_downloads/2019-20/General/Vision-Mission-Document-Hindi.pdf"
+  ],
+  "unregistered_non_pdf_sample": [
+    "raw/itr_downloads/2021-22/General/ITR-1_2021-22_MainSchema_V1.6.json",
+    "raw/itr_downloads/2021-22/General/ITR-2_2021-22_MainSchema_V1.6.json",
+    "raw/itr_downloads/2021-22/General/ITR-3_2021-22_MainSchema_V1.7_0.json",
+    "raw/itr_downloads/2021-22/General/ITR-4_2021-22_MainSchema_V1.6_0.json",
+    "raw/itr_downloads/2021-22/General/ITR-4_2021-22_MainSchema_V1.6_1.json",
+    "raw/itr_downloads/2022-23/General/ITR-1_2022_Main_V1.2.json",
+    "raw/itr_downloads/2022-23/General/ITR-2_2022_Main_V1.2.json",
+    "raw/itr_downloads/2022-23/General/ITR-3_2022_Main_V1.3.json",
+    "raw/itr_downloads/2022-23/General/ITR-4_2022_Main_V1.2.json",
+    "raw/itr_downloads/2023-24/General/ITR-1_2023_Main_V1.2.json",
+    "raw/itr_downloads/2023-24/General/ITR-2_2023_Main_V1.3.json",
+    "raw/itr_downloads/2023-24/General/ITR-3_2023_Main_V1.3.json",
+    "raw/itr_downloads/2023-24/General/ITR-4_2023_Main_V1.2.json",
+    "raw/itr_downloads/2023-24/General/ITR-5_2023_Main_V1.3.json",
+    "raw/itr_downloads/2023-24/General/ITR-6_2023_Main_V1.3_0.json",
+    "raw/itr_downloads/2023-24/General/ITR-7_2023_Main_V1.4_0.json",
+    "raw/itr_downloads/2024-25/General/ITR-1_2024_Main_V1.3.json",
+    "raw/itr_downloads/2024-25/General/ITR-2_2024_Main_V1.4.json",
+    "raw/itr_downloads/2024-25/General/ITR-3_2024_Main_V1.3.json",
+    "raw/itr_downloads/2024-25/General/ITR-4_2024_Main_V1.3.json",
+    "raw/itr_downloads/2024-25/General/ITR-5_2024_Main_V1.2.json",
+    "raw/itr_downloads/2024-25/General/ITR-6_2024_Main_V1.2.json",
+    "raw/itr_downloads/2024-25/General/ITR-7_2024_Main_V1.3.json",
+    "raw/itr_downloads/2025-26/General/ITR-1_2025_Main_V1.2.json",
+    "raw/itr_downloads/2025-26/General/ITR-2_2025_Main_V1.2.json",
+    "raw/itr_downloads/2025-26/General/ITR-3_2025_Main_V1.3.json",
+    "raw/itr_downloads/2025-26/General/ITR-4_2025_Main_V1.3_0.json",
+    "raw/itr_downloads/2025-26/General/ITR-5_2025_Main_V1.2.json",
+    "raw/itr_downloads/2025-26/General/ITR-6_2025_Main_V1.3.json",
+    "raw/itr_downloads/2025-26/General/ITR-7_2025_Main_V1.1.json"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "generated_at_utc": "2026-11-23T12:54:46.892506+00:00",
+  "verdict": "READY WITH CONDITIONS",
+  "conditions": [
+    "MVP scope = currently embedded PDFs only (786 FULLY_PROCESSED)",
+    "Exclude 209 hash-duplicate paths from re-ingest (keep optional alias map)",
+    "Exclude 30 JSON schemas from MVP",
+    "Defer OCR for P3 audit megadocs; optional later for P2 small scans",
+    "Defer non-PDF parsers or explicitly exclude those 11 from 'complete corpus' claims",
+    "Do not claim full D:\\data coverage until OCR/non-PDF/alias policy decided"
+  ],
+  "verified_live": {
+    "data_root": "D:\\data",
+    "fs_total_files": 1364,
+    "fs_by_classification": {
+      "unsupported": 2,
+      "deny": 313,
+      "allow": 1043,
+      "skip_dir": 6
+    },
+    "fs_allow_by_extension": {
+      ".pdf": 1002,
+      ".pptx": 2,
+      ".txt": 8,
+      ".xlsx": 1,
+      ".json": 30
+    },
+    "registered_documents": 804,
+    "status_counts": {
+      "needs_ocr": 7,
+      "embedded": 786,
+      "discovered": 11
+    },
+    "postgres_pages": 27091,
+    "postgres_chunks": 137830,
+    "qdrant_points": 137830,
+    "qdrant_collection": "CA_AGENT_chunks",
+    "chunk_point_count_equal": true,
+    "missing_orphan_ids": "NOT_RE_SCANNED_IN_A17__REFER_A13_POST_REPAIR_ZERO",
+    "payload_mismatches": "NOT_RE_SCANNED_IN_A17__REFER_A13_POST_REPAIR_ZERO"
+  },
+  "historical_a13_a14": {
+    "fully_processed": 786,
+    "unregistered_total": 239,
+    "unregistered_duplicate_pdfs": 209,
+    "unregistered_json": 30,
+    "needs_ocr": 7,
+    "discovered_non_pdf": 11
+  },
+  "workstream1_duplicates": {
+    "count": 209,
+    "unique_canonical_ids": 21,
+    "canonical_status_counts": {
+      "embedded": 190,
+      "needs_ocr": 19
+    },
+    "canonical_needs_ocr_ids": [
+      "37",
+      "326"
+    ],
+    "canonical_missing": 0,
+    "recommendation_default": "keep_excluded_optional_alias_map"
+  },
+  "workstream2_json": {
+    "count": 30,
+    "all_valid": true,
+    "classification": "KNOWLEDGE_DATA_ITR_SCHEMA",
+    "assessment_years_dirs": [
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25",
+      "2025-26"
+    ],
+    "itr_forms_seen": [
+      "ITR-1",
+      "ITR-2",
+      "ITR-3",
+      "ITR-4",
+      "ITR-5",
+      "ITR-6",
+      "ITR-7"
+    ],
+    "recommendation": "exclude_from_mvp_defer_schema_feature"
+  },
+  "workstream3_registered_non_pdf": {
+    "count": 11,
+    "extensions": {
+      ".pptx": 2,
+      ".txt": 8,
+      ".xlsx": 1
+    },
+    "overlap_with_a15_json_paths": 0,
+    "note": "A15 JSON files are UNREGISTERED; the 11 are REGISTERED non-PDF \u2014 disjoint groups"
+  },
+  "workstream4_ocr": {
+    "count": 7,
+    "still_needs_ocr_live": 7,
+    "p2": 3,
+    "p3": 4
+  },
+  "architecture": {
+    "discovery": "OK \u2014 discover_files(limit=None) covers allowlist; API default limit=1 is not full inventory",
+    "duplicate_handling": "OK for MVP \u2014 hash dedupe intentional; aliases unregistered",
+    "registration": "OK \u2014 relative_path unique; register_file idempotent",
+    "pdf_parsing": "OK \u2014 streamed PyMuPDF; NUL strip; fails empty\u2192needs_ocr",
+    "non_pdf_parsers": "GAP \u2014 only PDF parse_service; 11 discovered non-PDF stuck",
+    "ocr": "GAP \u2014 no OCR pipeline; 7 docs blocked",
+    "chunking": "OK \u2014 500/100; empty\u2192needs_ocr",
+    "embedding": "OK \u2014 embed-before-delete; batched upsert; retries/timeouts",
+    "qdrant_consistency": "OK \u2014 live counts match; A13 ID audit fully consistent after A12",
+    "batch_limits": "OK \u2014 DISCOVER_MAX=2000, INGEST_RUN_MAX=2000 >= allowlist",
+    "failure_retry": "PARTIAL \u2014 embed retries; repair script exists; no auto OCR retry",
+    "status_transitions": "OK \u2014 discovered\u2192parsed\u2192chunked\u2192embedded|needs_ocr",
+    "idempotency": "OK \u2014 path idempotent; hash skip prevents re-index of same bytes",
+    "large_pdf": "PARTIAL \u2014 streamed parse OK; embedding large docs needs long timeout; OCR not handled",
+    "logging": "PARTIAL \u2014 scripts print; limited structured ingest failure catalog",
+    "citations": "OK \u2014 relative_path/page/chunk_id/score in chat sources"
+  },
+  "blockers_and_risks": [
+    "No OCR pipeline for 7 image-only PDFs (non-blocking for MVP if deferred)",
+    "No non-PDF parsers for 11 registered allowlisted files (non-blocking if excluded from MVP scope)",
+    "209 duplicate paths unregistered \u2014 OK if alias map documented; blocker only if path-level citation required",
+    "30 JSON schemas unregistered \u2014 OK if excluded from MVP",
+    "Chat retrieval has no score threshold (quality risk, not ingestion blocker)"
+  ],
+  "mvp_ingestion_scope": {
+    "include": "786 embedded PDFs already FULLY_PROCESSED",
+    "exclude": [
+      "209 hash-duplicate PDF paths",
+      "30 ITR JSON schemas",
+      "11 registered non-PDF without parsers",
+      "7 needs_ocr PDFs until OCR approved",
+      "denied ZIP/exe and skip_dir content"
+    ]
+  },
+  "decision_matrix_rows": 257
+}

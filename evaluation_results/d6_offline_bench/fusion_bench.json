@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "name": "hans_invoice_amount",
+      "relevant": [
+        "hans_sumitron"
+      ],
+      "merge": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "mrr": 0.3333333333333333,
+        "top3": [
+          "itr/amount.pdf",
+          "other.pdf",
+          "sample_bot_hans_sumitron.pdf"
+        ]
+      },
+      "rrf": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "mrr": 0.5,
+        "top3": [
+          "itr/amount.pdf",
+          "sample_bot_hans_sumitron.pdf",
+          "other.pdf"
+        ]
+      }
+    },
+    {
+      "name": "section16_itc",
+      "relevant": [
+        "CGST_Act_section16",
+        "Rule36",
+        "Audit_Tax"
+      ],
+      "merge": {
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "mrr": 0.5,
+        "top3": [
+          "Guidance Note Audit of Banks.pdf",
+          "Audit_Tax/CGST_Act_section16.pdf",
+          "GST/Rule36.pdf"
+        ]
+      },
+      "rrf": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "mrr": 1.0,
+        "top3": [
+          "Audit_Tax/CGST_Act_section16.pdf",
+          "Guidance Note Audit of Banks.pdf",
+          "GST/Rule36.pdf"
+        ]
+      }
+    },
+    {
+      "name": "fts_empty",
+      "relevant": [
+        "good.pdf"
+      ],
+      "merge": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "mrr": 1.0,
+        "top3": [
+          "good.pdf",
+          "other.pdf"
+        ]
+      },
+      "rrf": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "mrr": 1.0,
+        "top3": [
+          "good.pdf",
+          "other.pdf"
+        ]
+      }
+    }
+  ],
+  "note": "Synthetic offline fusion bench \u2014 not live corpus.",
+  "merge_avg": {
+    "hit@1": 0.3333,
+    "hit@3": 1.0,
+    "mrr": 0.6111
+  },
+  "rrf_avg": {
+    "hit@1": 0.6667,
+    "hit@3": 1.0,
+    "mrr": 0.8333
+  }
+}

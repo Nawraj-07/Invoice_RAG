@@ -1,0 +1,96 @@
+{
+  "evaluations": [
+    {
+      "id": "au_eval_evidence_01",
+      "question": "What is sufficient appropriate audit evidence?",
+      "expected_domain": "audit",
+      "expected_topic": "audit_evidence",
+      "expected_concepts": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "au_eval_assertions_02",
+      "question": "List key financial statement assertions used in audits.",
+      "expected_domain": "audit",
+      "expected_topic": "audit_assertions",
+      "expected_concepts": [
+        "assertions"
+      ]
+    },
+    {
+      "id": "au_eval_planning_03",
+      "question": "What are the main steps in audit planning?",
+      "expected_domain": "audit",
+      "expected_topic": "audit_planning",
+      "expected_concepts": [
+        "planning"
+      ]
+    },
+    {
+      "id": "au_eval_docs_04",
+      "question": "Why is audit documentation important?",
+      "expected_domain": "audit",
+      "expected_topic": "audit_documentation",
+      "expected_concepts": [
+        "documentation"
+      ]
+    },
+    {
+      "id": "au_eval_banking_05",
+      "question": "What procedures should an auditor perform for bank reconciliation and suspense in a banking audit?",
+      "expected_domain": "audit",
+      "expected_topic": "banking_audit",
+      "expected_concepts": [
+        "BRS",
+        "suspense"
+      ]
+    },
+    {
+      "id": "au_eval_banking_hinglish_06",
+      "question": "Bank audit mein BRS aur suspense account kaise check karein?",
+      "expected_domain": "audit",
+      "expected_topic": "banking_audit",
+      "expected_concepts": [
+        "BRS",
+        "hinglish"
+      ]
+    },
+    {
+      "id": "au_eval_brs_07",
+      "question": "How do you review a bank reconciliation statement?",
+      "expected_domain": "audit",
+      "expected_topic": "brs",
+      "expected_concepts": [
+        "BRS"
+      ]
+    },
+    {
+      "id": "au_eval_suspense_08",
+      "question": "How should long-outstanding suspense entries be audited?",
+      "expected_domain": "audit",
+      "expected_topic": "suspense_accounts",
+      "expected_concepts": [
+        "suspense"
+      ]
+    },
+    {
+      "id": "au_eval_interbranch_09",
+      "question": "What is inter-branch reconciliation in a bank audit?",
+      "expected_domain": "audit",
+      "expected_topic": "inter_branch",
+      "expected_concepts": [
+        "inter-branch"
+      ]
+    },
+    {
+      "id": "au_eval_expense_10",
+      "question": "Invoice description and booked expense differ — what audit steps apply?",
+      "expected_domain": "audit",
+      "expected_topic": "expense_discrepancy",
+      "expected_concepts": [
+        "misclassification"
+      ]
+    }
+  ]
+}

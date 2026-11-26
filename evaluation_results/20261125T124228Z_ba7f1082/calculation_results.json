@@ -1,0 +1,278 @@
+[
+  {
+    "case_id": "d5_calc_gst_01",
+    "category": "calculation",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "ok": 1.0,
+      "numeric": 1.0,
+      "formula_present": 1.0
+    },
+    "details": {
+      "result": "1800.00",
+      "formula": "GST = base × rate / 100; Total = base + GST",
+      "warnings": []
+    },
+    "errors": [],
+    "latency_ms": 0.04,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_calc_gst_02",
+    "category": "calculation",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "ok": 1.0,
+      "numeric": 1.0,
+      "formula_present": 1.0
+    },
+    "details": {
+      "result": "9000.00",
+      "formula": "GST = base × rate / 100; Total = base + GST",
+      "warnings": []
+    },
+    "errors": [],
+    "latency_ms": 0.02,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_calc_pct_01",
+    "category": "calculation",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "ok": 1.0,
+      "numeric": 1.0,
+      "formula_present": 1.0
+    },
+    "details": {
+      "result": "250.00",
+      "formula": "value = base × percent / 100",
+      "warnings": []
+    },
+    "errors": [],
+    "latency_ms": 0.02,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_calc_si_01",
+    "category": "calculation",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "ok": 1.0,
+      "numeric": 1.0,
+      "formula_present": 1.0
+    },
+    "details": {
+      "result": "2000.00",
+      "formula": "SI = P × R × T / 100",
+      "warnings": []
+    },
+    "errors": [],
+    "latency_ms": 0.56,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_calc_ci_01",
+    "category": "calculation",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "ok": 1.0,
+      "numeric": 1.0,
+      "formula_present": 1.0
+    },
+    "details": {
+      "result": "2100.00",
+      "formula": "A = P(1 + R/100)^T ; CI = A − P (annual compounding)",
+      "warnings": []
+    },
+    "errors": [],
+    "latency_ms": 0.22,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_calc_emi_01",
+    "category": "calculation",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "ok": 1.0,
+      "numeric_present": 1.0,
+      "formula_present": 1.0
+    },
+    "details": {
+      "result": "8884.88",
+      "formula": "EMI = P·r·(1+r)^n / ((1+r)^n − 1); r = annual_rate/1200",
+      "warnings": []
+    },
+    "errors": [],
+    "latency_ms": 0.31,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_calc_tds_01",
+    "category": "calculation",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "ok": 1.0,
+      "numeric": 1.0,
+      "formula_present": 1.0
+    },
+    "details": {
+      "result": "500.00",
+      "formula": "TDS = amount × rate / 100",
+      "warnings": [
+        "Flat mathematical TDS only. Statutory section, threshold, and rate must be verified under current Indian tax law."
+      ]
+    },
+    "errors": [],
+    "latency_ms": 0.2,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_calc_wc_01",
+    "category": "calculation",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "ok": 1.0,
+      "numeric": 1.0,
+      "formula_present": 1.0
+    },
+    "details": {
+      "result": "50000.00",
+      "formula": "Working capital = Current assets − Current liabilities",
+      "warnings": []
+    },
+    "errors": [],
+    "latency_ms": 0.04,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_calc_gp_01",
+    "category": "calculation",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "ok": 1.0,
+      "numeric": 1.0,
+      "formula_present": 1.0
+    },
+    "details": {
+      "result": "40000.00",
+      "formula": "Gross profit = Sales − COGS",
+      "warnings": []
+    },
+    "errors": [],
+    "latency_ms": 0.25,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_calc_ratio_01",
+    "category": "calculation",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "ok": 1.0,
+      "numeric": 1.0,
+      "formula_present": 1.0
+    },
+    "details": {
+      "result": "2.00",
+      "formula": "Current ratio = Current assets / Current liabilities",
+      "warnings": []
+    },
+    "errors": [],
+    "latency_ms": 0.04,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_calc_pctchg_01",
+    "category": "calculation",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "ok": 1.0,
+      "numeric": 1.0,
+      "formula_present": 1.0
+    },
+    "details": {
+      "result": "25.00",
+      "formula": "% change = (new − old) / old × 100",
+      "warnings": []
+    },
+    "errors": [],
+    "latency_ms": 0.03,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_calc_arith_01",
+    "category": "calculation",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "ok": 1.0,
+      "numeric": 1.0,
+      "formula_present": 1.0
+    },
+    "details": {
+      "result": "24450.00",
+      "formula": "a + b + c + …",
+      "warnings": []
+    },
+    "errors": [],
+    "latency_ms": 0.11,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_calc_div0_01",
+    "category": "calculation",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "validation": 1.0
+    },
+    "details": {
+      "result": null,
+      "formula": null,
+      "warnings": []
+    },
+    "errors": [],
+    "latency_ms": 0.03,
+    "tokens": {}
+  },
+  {
+    "case_id": "d5_calc_invalid_01",
+    "category": "calculation",
+    "passed": true,
+    "skipped": false,
+    "skip_reason": null,
+    "scores": {
+      "non_calc": 1.0
+    },
+    "details": {
+      "raw": null
+    },
+    "errors": [],
+    "latency_ms": 0.03,
+    "tokens": {}
+  }
+]

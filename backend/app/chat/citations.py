@@ -43,12 +43,63 @@ def extract_cited_pairs(answer: str) -> list[tuple[str, int]]:
     return pairs
 
 
+_STOP = {
+    "the",
+    "and",
+    "for",
+    "with",
+    "from",
+    "that",
+    "this",
+    "under",
+    "into",
+    "have",
+    "has",
+    "was",
+    "were",
+    "are",
+    "is",
+    "a",
+    "an",
+    "of",
+    "to",
+    "in",
+    "on",
+    "or",
+    "as",
+    "by",
+    "be",
+    "it",
+    "its",
+}
+
+
+def _claim_tokens(text: str) -> set[str]:
+    toks = re.findall(r"[a-zA-Z]{4,}|\d{2,}", (text or "").lower())
+    return {t for t in toks if t not in _STOP}
+
+
+def claim_supports_hit(claim: str, hit_text: str) -> bool:
+    """Lightweight lexical relevance between a claim and a chunk."""
+    ct = _claim_tokens(claim)
+    if not ct:
+        return True
+    ht = (hit_text or "").lower()
+    overlap = sum(1 for t in ct if t in ht)
+    # Short claims: one content-token hit is enough. Longer claims need
+    # modest overlap so unrelated Guidance Note pages are dropped.
+    if len(ct) <= 3:
+        return overlap >= 1
+    return overlap >= max(2, min(4, len(ct) // 4))
+
+
 def validate_claim_citations(
     answer: str,
     hits: list[dict],
     *,
     enabled: bool = True,
     drop_uncited_bullets: bool = False,
+    require_claim_relevance: bool = True,
 ) -> tuple[str, list[str], bool]:
     """Validate citations against retrieved hits.
 
@@ -89,29 +140,47 @@ def validate_claim_citations(
 
         ok_cites = []
         bad = False
+        claim_body = _CITATION_RE.sub("", line)
         for cite in cites:
             path = cite.group("path").replace("\\", "/").lower().strip()
             page = int(cite.group("page"))
             base = path.rsplit("/", 1)[-1]
-            if (path, page) in allowed or (base, page) in allowed:
-                ok_cites.append(cite)
-                valid_cite_count += 1
-            else:
+            if (path, page) not in allowed and (base, page) not in allowed:
                 bad = True
                 warnings.append(f"bad_citation:{base}:p{page}")
+                continue
+            # Claim-to-chunk relevance (Round 1 Q1).
+            if require_claim_relevance:
+                # Check ALL retrieved chunks for this path/page (D6), not only the first.
+                page_hits = []
+                for hit in hits:
+                    hpath = str(hit.get("relative_path") or "").replace(
+                        "\\", "/"
+                    ).lower()
+                    hbase = hpath.rsplit("/", 1)[-1]
+                    if int(hit.get("page_number") or -1) != page:
+                        continue
+                    if hpath != path and hbase != base:
+                        continue
+                    page_hits.append(hit)
+                if page_hits and not any(
+                    claim_supports_hit(claim_body, str(h.get("text") or ""))
+                    for h in page_hits
+                ):
+                    bad = True
+                    warnings.append(f"irrelevant_citation:{base}:p{page}")
+                    continue
+            ok_cites.append(cite)
+            valid_cite_count += 1
         if bad and not ok_cites:
-            # Entire bullet rests on invalid citation — drop it.
             warnings.append("dropped_invalid_cited_bullet")
             continue
         if bad and ok_cites:
-            # Keep bullet text but remove bad citation spans.
             cleaned = line
             for cite in cites:
-                path = cite.group("path").replace("\\", "/").lower().strip()
-                page = int(cite.group("page"))
-                base = path.rsplit("/", 1)[-1]
-                if (path, page) not in allowed and (base, page) not in allowed:
-                    cleaned = cleaned.replace(cite.group(0), "").rstrip()
+                if cite in ok_cites:
+                    continue
+                cleaned = cleaned.replace(cite.group(0), "").rstrip()
             lines_out.append(cleaned)
         else:
             lines_out.append(line)

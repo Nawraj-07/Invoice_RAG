@@ -1,0 +1,131 @@
+{
+  "evaluations": [
+    {
+      "id": "gst_eval_itc_en_01",
+      "question": "Is a tax invoice and payment to the supplier enough to claim ITC under GST?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_route": "professional",
+      "expected_concepts": ["section 16", "rule 36", "rule 37", "gstr-2b"],
+      "evaluation_notes": "Classification readiness — not a legal correctness proof."
+    },
+    {
+      "id": "gst_eval_itc_hinglish_02",
+      "question": "Bhai ITC claim karne ke liye GSTR-2B match zaroori hai kya?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_concepts": ["gstr-2b", "itc", "hinglish"],
+      "evaluation_notes": "Hinglish alias path."
+    },
+    {
+      "id": "gst_eval_itc_rule36_03",
+      "question": "Which documents are required under Rule 36 for claiming ITC?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_concepts": ["rule 36", "documents"],
+      "evaluation_notes": "Must not be answered as Section 36."
+    },
+    {
+      "id": "gst_eval_itc_rule37_04",
+      "question": "Explain Rule 37 and the 180-day payment condition for ITC.",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_concepts": ["rule 37", "180 day"]
+    },
+    {
+      "id": "gst_eval_itc_2b_05",
+      "question": "Does a GSTR-2B mismatch automatically mean ITC is ineligible?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_concepts": ["gstr-2b", "control not automatic denial"]
+    },
+    {
+      "id": "gst_eval_itc_blocked_06",
+      "question": "What are blocked credits under section 17(5) at a high level?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_concepts": ["17(5)", "blocked credit"]
+    },
+    {
+      "id": "gst_eval_invoice_07",
+      "question": "What are the mandatory fields on a GST tax invoice under Rule 46?",
+      "expected_domain": "gst",
+      "expected_topic": "tax_invoice",
+      "expected_concepts": ["rule 46", "mandatory fields"]
+    },
+    {
+      "id": "gst_eval_invoice_hinglish_08",
+      "question": "GST tax invoice mein kaunse details mandatory hote hain?",
+      "expected_domain": "gst",
+      "expected_topic": "tax_invoice",
+      "expected_concepts": ["tax invoice", "hinglish"]
+    },
+    {
+      "id": "gst_eval_gstr1_09",
+      "question": "What should I check before filing GSTR-1 for a month?",
+      "expected_domain": "gst",
+      "expected_topic": "gstr1",
+      "expected_concepts": ["gstr-1", "outward supplies"]
+    },
+    {
+      "id": "gst_eval_gstr3b_10",
+      "question": "How does GSTR-3B relate to ITC claimed for the period?",
+      "expected_domain": "gst",
+      "expected_topic": "gstr3b",
+      "expected_concepts": ["gstr-3b", "itc"]
+    },
+    {
+      "id": "gst_eval_gstr9_11",
+      "question": "What is GSTR-9 annual return in GST?",
+      "expected_domain": "gst",
+      "expected_topic": "gstr9",
+      "expected_concepts": ["gstr-9", "annual return"]
+    },
+    {
+      "id": "gst_eval_gstr9c_12",
+      "question": "When is GSTR-9C relevant and what should be verified for the FY?",
+      "expected_domain": "gst",
+      "expected_topic": "gstr9c",
+      "expected_concepts": ["gstr-9c", "verify threshold"]
+    },
+    {
+      "id": "gst_eval_einvoice_13",
+      "question": "What is e-invoicing (IRN) under GST at a high level?",
+      "expected_domain": "gst",
+      "expected_topic": "e_invoicing",
+      "expected_concepts": ["e-invoice", "IRN"]
+    },
+    {
+      "id": "gst_eval_eway_14",
+      "question": "When is an e-way bill generally required for movement of goods?",
+      "expected_domain": "gst",
+      "expected_topic": "e_way_bills",
+      "expected_concepts": ["e-way bill", "verify thresholds"]
+    },
+    {
+      "id": "gst_eval_ambiguous_15",
+      "question": "How do I reconcile invoices with my GST returns?",
+      "expected_domain": "gst",
+      "expected_topic": "gstr1",
+      "expected_concepts": ["reconciliation"],
+      "evaluation_notes": "Ambiguous across gstr1/gstr3b/itc — expected_topic is a soft primary; resolver should allow ambiguity band later."
+    },
+    {
+      "id": "gst_eval_cross_16",
+      "question": "For ITC, what invoice particulars under Rule 46 should I verify on the supplier invoice?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_concepts": ["itc", "rule 46", "cross-topic"],
+      "evaluation_notes": "Cross-topic ITC + invoice; primary topic itc with related tax_invoice."
+    },
+    {
+      "id": "gst_eval_negative_17",
+      "question": "Calculate GST at 18% on Rs 10000",
+      "expected_domain": "gst",
+      "expected_topic": "gstr3b",
+      "expected_route": "calculation",
+      "expected_concepts": ["gst calc"],
+      "evaluation_notes": "Should prefer calculation route; topic mapping secondary. Do not force wrong statutory lecture."
+    }
+  ]
+}

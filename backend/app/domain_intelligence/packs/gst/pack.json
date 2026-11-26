@@ -1,0 +1,13 @@
+{
+  "id": "gst",
+  "name": "GST",
+  "description": "Goods and Services Tax (India) — configuration for ITC, returns, e-invoice and e-way bill themes. Not legal advice; verify current law for the FY.",
+  "version": "1.0.0",
+  "enabled": true,
+  "metadata": {
+    "owner": "CA_AGENT",
+    "jurisdiction": "IN",
+    "language_support": ["en", "hi", "hinglish"],
+    "tags": ["gst", "indirect_tax", "pilot"]
+  }
+}

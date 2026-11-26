@@ -1,0 +1,14 @@
+{
+  "id": "company_law",
+  "name": "Company Law",
+  "version": "1.0.0",
+  "enabled": true,
+  "description": "Companies Act themes (India). Verify current Act/Rules text.",
+  "metadata": {
+    "owner": "CA_AGENT",
+    "jurisdiction": "IN",
+    "tags": [
+      "companies_act"
+    ]
+  }
+}

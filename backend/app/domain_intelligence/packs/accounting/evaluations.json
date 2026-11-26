@@ -1,0 +1,79 @@
+{
+  "evaluations": [
+    {
+      "id": "ac_eval_fs_01",
+      "question": "What are the main components of financial statements?",
+      "expected_domain": "accounting",
+      "expected_topic": "financial_statements_ac",
+      "expected_concepts": [
+        "FS"
+      ]
+    },
+    {
+      "id": "ac_eval_depr_02",
+      "question": "Explain SLM vs WDV depreciation at a high level.",
+      "expected_domain": "accounting",
+      "expected_topic": "depreciation",
+      "expected_concepts": [
+        "depreciation"
+      ]
+    },
+    {
+      "id": "ac_eval_je_03",
+      "question": "Pass a journal entry for purchase of machinery for cash (illustrative).",
+      "expected_domain": "accounting",
+      "expected_topic": "journal_entries",
+      "expected_concepts": [
+        "journal"
+      ]
+    },
+    {
+      "id": "ac_eval_standards_04",
+      "question": "What should be checked before applying an Ind AS to an entity?",
+      "expected_domain": "accounting",
+      "expected_topic": "accounting_standards",
+      "expected_concepts": [
+        "applicability"
+      ]
+    },
+    {
+      "id": "ac_eval_ratios_05",
+      "question": "How is current ratio calculated?",
+      "expected_domain": "accounting",
+      "expected_topic": "ratios",
+      "expected_route": "calculation",
+      "expected_concepts": [
+        "current ratio"
+      ]
+    },
+    {
+      "id": "ac_eval_wc_06",
+      "question": "Define working capital.",
+      "expected_domain": "accounting",
+      "expected_topic": "working_capital",
+      "expected_concepts": [
+        "working capital"
+      ]
+    },
+    {
+      "id": "ac_eval_pnl_07",
+      "question": "Difference between gross profit and net profit?",
+      "expected_domain": "accounting",
+      "expected_topic": "pnl_concepts",
+      "expected_concepts": [
+        "gross profit",
+        "net profit"
+      ]
+    },
+    {
+      "id": "ac_eval_pnl_hinglish_08",
+      "question": "Gross profit aur net profit mein kya farak hai?",
+      "expected_domain": "accounting",
+      "expected_topic": "pnl_concepts",
+      "expected_concepts": [
+        "hinglish",
+        "profit"
+      ]
+    }
+  ]
+}

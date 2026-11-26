@@ -1,0 +1,84 @@
+{
+  "dataset": "multilingual_cases",
+  "version": "d5_v1",
+  "count": 6,
+  "cases": [
+    {
+      "id": "d5_ml_01",
+      "question": "ITC claim kar sakte hain kya?",
+      "expected_domain": "gst",
+      "expected_topic": "itc",
+      "expected_behavior": "resolve",
+      "language": "hinglish",
+      "evaluation_type": "multilingual",
+      "tags": [
+        "multilingual",
+        "gst"
+      ]
+    },
+    {
+      "id": "d5_ml_02",
+      "question": "Tax audit kab applicable hota hai?",
+      "expected_domain": "income_tax",
+      "expected_topic": "tax_audit",
+      "expected_behavior": "resolve",
+      "language": "hinglish",
+      "evaluation_type": "multilingual",
+      "tags": [
+        "multilingual",
+        "income_tax"
+      ]
+    },
+    {
+      "id": "d5_ml_03",
+      "question": "First auditor appoint karne ki time limit kya hai?",
+      "expected_domain": "company_law",
+      "expected_topic": "first_auditor",
+      "expected_behavior": "resolve",
+      "language": "hinglish",
+      "evaluation_type": "multilingual",
+      "tags": [
+        "multilingual",
+        "company_law"
+      ]
+    },
+    {
+      "id": "d5_ml_04",
+      "question": "Bank reconciliation mein suspense balance kaise check karein?",
+      "expected_domain": "audit",
+      "expected_behavior": "resolve",
+      "language": "hinglish",
+      "evaluation_type": "multilingual",
+      "tags": [
+        "multilingual",
+        "audit"
+      ],
+      "notes": "Topic may be brs/banking_audit/suspense_accounts — domain audit required."
+    },
+    {
+      "id": "d5_ml_05",
+      "question": "Depreciation ke liye straight line method explain karo.",
+      "expected_domain": "accounting",
+      "expected_topic": "depreciation",
+      "expected_behavior": "resolve",
+      "language": "hinglish",
+      "evaluation_type": "multilingual",
+      "tags": [
+        "multilingual",
+        "accounting"
+      ]
+    },
+    {
+      "id": "d5_ml_06",
+      "question": "Section 44AB tax audit applicability kya hai for professionals?",
+      "expected_domain": "income_tax",
+      "expected_topic": "tax_audit",
+      "expected_behavior": "resolve",
+      "language": "mixed",
+      "evaluation_type": "multilingual",
+      "tags": [
+        "multilingual"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "checklists": [
+    {
+      "id": "first_auditor_appointment_review",
+      "name": "First auditor appointment review",
+      "description": "s.139(6) workflow checklist.",
+      "applicability_notes": "Do not cite Director Appointment Rules for auditor appointment.",
+      "items": [
+        {
+          "id": "fa_board30",
+          "text": "Check Board appointment within 30 days of registration theme."
+        },
+        {
+          "id": "fa_inform",
+          "text": "If Board fails, confirm members were informed."
+        },
+        {
+          "id": "fa_egm90",
+          "text": "Members' EGM within 90 days of Board failure (not 30 days)."
+        },
+        {
+          "id": "fa_term",
+          "text": "Office until conclusion of first AGM."
+        },
+        {
+          "id": "fa_141",
+          "text": "Eligibility/consent/certificate under s.141 themes."
+        },
+        {
+          "id": "fa_adt1",
+          "text": "Verify ADT-1/filing from current Audit and Auditors Rules for the fact pattern — do not assume."
+        }
+      ]
+    },
+    {
+      "id": "board_meeting_compliance_review",
+      "name": "Board meeting compliance review",
+      "description": "Practical board meeting process checks.",
+      "items": [
+        {
+          "id": "bm_notice",
+          "text": "Verify notice requirements for the meeting type."
+        },
+        {
+          "id": "bm_quorum",
+          "text": "Confirm quorum."
+        },
+        {
+          "id": "bm_minutes",
+          "text": "Ensure minutes recorded and signed as required."
+        },
+        {
+          "id": "bm_resolutions",
+          "text": "Document resolutions and filings if any."
+        }
+      ]
+    }
+  ]
+}

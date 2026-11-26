@@ -1,0 +1,19 @@
+{
+  "id": "income_tax",
+  "name": "Income Tax",
+  "version": "1.0.0",
+  "enabled": true,
+  "description": "Direct tax themes for India. Configuration only — verify FY/AY law.",
+  "metadata": {
+    "owner": "CA_AGENT",
+    "jurisdiction": "IN",
+    "language_support": [
+      "en",
+      "hi",
+      "hinglish"
+    ],
+    "tags": [
+      "direct_tax"
+    ]
+  }
+}

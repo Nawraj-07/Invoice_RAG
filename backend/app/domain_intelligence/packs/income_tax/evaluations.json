@@ -1,0 +1,78 @@
+{
+  "evaluations": [
+    {
+      "id": "it_eval_tax_audit_01",
+      "question": "When is a tax audit under section 44AB required for a business?",
+      "expected_domain": "income_tax",
+      "expected_topic": "tax_audit",
+      "expected_concepts": [
+        "44AB",
+        "FY disclosure"
+      ]
+    },
+    {
+      "id": "it_eval_tax_audit_hinglish_02",
+      "question": "44AB tax audit kab apply hota hai business pe?",
+      "expected_domain": "income_tax",
+      "expected_topic": "tax_audit",
+      "expected_concepts": [
+        "44AB",
+        "hinglish"
+      ]
+    },
+    {
+      "id": "it_eval_44ad_03",
+      "question": "What is section 44AD presumptive taxation in brief?",
+      "expected_domain": "income_tax",
+      "expected_topic": "s44ad",
+      "expected_concepts": [
+        "44AD"
+      ]
+    },
+    {
+      "id": "it_eval_44ada_04",
+      "question": "How does section 44ADA differ from 44AD at a high level?",
+      "expected_domain": "income_tax",
+      "expected_topic": "s44ada",
+      "expected_concepts": [
+        "44ADA"
+      ]
+    },
+    {
+      "id": "it_eval_tds_05",
+      "question": "What practical checks should a firm do for TDS compliance?",
+      "expected_domain": "income_tax",
+      "expected_topic": "tds",
+      "expected_concepts": [
+        "TDS"
+      ]
+    },
+    {
+      "id": "it_eval_advance_06",
+      "question": "Explain advance tax instalments at a high level.",
+      "expected_domain": "income_tax",
+      "expected_topic": "advance_tax",
+      "expected_concepts": [
+        "advance tax"
+      ]
+    },
+    {
+      "id": "it_eval_deductions_07",
+      "question": "Give an overview of income-tax deduction concepts under Chapter VIA.",
+      "expected_domain": "income_tax",
+      "expected_topic": "deductions",
+      "expected_concepts": [
+        "deductions"
+      ]
+    },
+    {
+      "id": "it_eval_itr_08",
+      "question": "What should be considered when choosing an ITR form?",
+      "expected_domain": "income_tax",
+      "expected_topic": "itr_concepts",
+      "expected_concepts": [
+        "ITR"
+      ]
+    }
+  ]
+}

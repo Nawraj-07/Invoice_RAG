@@ -1,0 +1,383 @@
+{
+  "topics": [
+    {
+      "id": "audit_evidence",
+      "name": "Audit evidence",
+      "description": "Nature of audit evidence vs management representations.",
+      "aliases": [
+        "audit evidence",
+        "sufficient appropriate evidence"
+      ],
+      "keywords": [
+        "confirmation",
+        "inspection",
+        "recalculation"
+      ],
+      "related_topics": [
+        "audit_assertions"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Standard",
+          "identifier": "SA framework (evidence)",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "audit evidence assertions"
+        ],
+        "preferred_doc_types": [
+          "guidance_note",
+          "other"
+        ]
+      },
+      "answer_template": "Map procedures to evidence types; label GK unless firm policy cited.",
+      "checklist_ids": [
+        "audit_evidence_checklist"
+      ],
+      "evaluation_ids": [
+        "au_eval_evidence_01"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "audit_assertions",
+      "name": "Audit assertions",
+      "description": "Financial statement assertions mapping.",
+      "aliases": [
+        "assertions",
+        "existence completeness valuation"
+      ],
+      "keywords": [
+        "cut-off",
+        "rights and obligations"
+      ],
+      "related_topics": [
+        "audit_evidence",
+        "audit_planning"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Standard",
+          "identifier": "Assertion concepts",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "audit assertions existence completeness"
+        ],
+        "preferred_doc_types": [
+          "guidance_note"
+        ]
+      },
+      "answer_template": "List assertions; tie procedures; risk-based extent.",
+      "checklist_ids": [
+        "audit_assertion_checklist"
+      ],
+      "evaluation_ids": [
+        "au_eval_assertions_02"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "audit_planning",
+      "name": "Audit planning",
+      "description": "Planning and risk assessment themes.",
+      "aliases": [
+        "audit planning",
+        "risk assessment"
+      ],
+      "keywords": [
+        "materiality",
+        "strategy"
+      ],
+      "related_topics": [
+        "audit_documentation"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Standard",
+          "identifier": "Planning SAs",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "audit planning risk assessment"
+        ],
+        "preferred_doc_types": [
+          "guidance_note",
+          "template"
+        ]
+      },
+      "answer_template": "High-level planning steps; firm methodology if retrieved.",
+      "checklist_ids": [
+        "audit_evidence_checklist"
+      ],
+      "evaluation_ids": [
+        "au_eval_planning_03"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "audit_documentation",
+      "name": "Audit documentation",
+      "description": "Working paper and documentation themes.",
+      "aliases": [
+        "audit documentation",
+        "working papers"
+      ],
+      "keywords": [
+        "file",
+        "review notes"
+      ],
+      "related_topics": [
+        "audit_planning"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Standard",
+          "identifier": "Documentation SAs",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "audit documentation working papers"
+        ],
+        "preferred_doc_types": [
+          "guidance_note",
+          "template"
+        ]
+      },
+      "answer_template": "Purpose of documentation; retention/review themes at high level.",
+      "checklist_ids": [
+        "audit_evidence_checklist"
+      ],
+      "evaluation_ids": [
+        "au_eval_docs_04"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "banking_audit",
+      "name": "Banking audit",
+      "description": "Bank / branch audit themes including BRS and suspense.",
+      "aliases": [
+        "banking audit",
+        "bank audit",
+        "branch audit"
+      ],
+      "keywords": [
+        "nostro",
+        "inter-branch",
+        "stale entries"
+      ],
+      "related_topics": [
+        "brs",
+        "suspense_accounts",
+        "inter_branch"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Guidance",
+          "identifier": "Guidance Note on Audit of Banks",
+          "verification_status": "needs_review"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "Guidance Note Audit of Banks bank reconciliation suspense"
+        ],
+        "preferred_doc_types": [
+          "guidance_note"
+        ],
+        "path_boost_substrings": [
+          "Audit of Banks",
+          "Guidance Note"
+        ],
+        "force_firm_retrieve": true,
+        "guidance": "Prefer bank GN; do not use for ITC queries."
+      },
+      "answer_template": "List specific procedures; cite firm GN only when passages support.",
+      "checklist_ids": [
+        "bank_reconciliation_review"
+      ],
+      "evaluation_ids": [
+        "au_eval_banking_05",
+        "au_eval_banking_hinglish_06"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "brs",
+      "name": "Bank reconciliation statements",
+      "description": "BRS preparation and review themes.",
+      "aliases": [
+        "brs",
+        "bank reconciliation",
+        "bank reconcil"
+      ],
+      "keywords": [
+        "outstanding cheques",
+        "deposits in transit"
+      ],
+      "related_topics": [
+        "banking_audit",
+        "suspense_accounts"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Other",
+          "identifier": "BRS practice",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "bank reconciliation statement BRS"
+        ],
+        "preferred_doc_types": [
+          "guidance_note",
+          "template"
+        ],
+        "force_firm_retrieve": true
+      },
+      "answer_template": "Steps to prepare/review BRS; ageing of reconciling items.",
+      "checklist_ids": [
+        "bank_reconciliation_review"
+      ],
+      "evaluation_ids": [
+        "au_eval_brs_07"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "suspense_accounts",
+      "name": "Suspense accounts",
+      "description": "Suspense / long-outstanding entry themes in audits.",
+      "aliases": [
+        "suspense",
+        "suspense account"
+      ],
+      "keywords": [
+        "long-outstanding",
+        "clearance"
+      ],
+      "related_topics": [
+        "banking_audit",
+        "brs"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Guidance",
+          "identifier": "Bank audit suspense themes",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "suspense account outstanding entries"
+        ],
+        "preferred_doc_types": [
+          "guidance_note"
+        ],
+        "force_firm_retrieve": true
+      },
+      "answer_template": "Identify, age, investigate, clear; IFC over reconciliations.",
+      "checklist_ids": [
+        "bank_reconciliation_review"
+      ],
+      "evaluation_ids": [
+        "au_eval_suspense_08"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "inter_branch",
+      "name": "Inter-branch reconciliation",
+      "description": "Inter-branch / inter-office reconciliation themes.",
+      "aliases": [
+        "inter-branch",
+        "interbranch",
+        "inter-office"
+      ],
+      "keywords": [
+        "reconciliation differences"
+      ],
+      "related_topics": [
+        "banking_audit"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Guidance",
+          "identifier": "Inter-branch reconciliation",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "inter-branch inter-office reconciliation"
+        ],
+        "preferred_doc_types": [
+          "guidance_note"
+        ]
+      },
+      "answer_template": "Reconciliation procedures; investigate differences; documentation.",
+      "checklist_ids": [
+        "bank_reconciliation_review"
+      ],
+      "evaluation_ids": [
+        "au_eval_interbranch_09"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "expense_discrepancy",
+      "name": "Expense discrepancies and misclassification",
+      "description": "Expense description vs booked expense review.",
+      "aliases": [
+        "expense discrepancy",
+        "misclassification",
+        "fictitious expense"
+      ],
+      "keywords": [
+        "voucher",
+        "supporting documents"
+      ],
+      "related_topics": [
+        "audit_evidence"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Other",
+          "identifier": "Expense testing practice",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "expense misclassification supporting documents"
+        ],
+        "preferred_doc_types": [
+          "guidance_note",
+          "other"
+        ],
+        "path_ban_substrings": [
+          "Audit of Banks"
+        ],
+        "guidance": "Do not cite unrelated banking pages."
+      },
+      "answer_template": "Distinguish misclassification vs documentation vs fictitious; evidence beyond management confirmation.",
+      "checklist_ids": [
+        "audit_evidence_checklist"
+      ],
+      "evaluation_ids": [
+        "au_eval_expense_10"
+      ],
+      "calculation_handlers": []
+    }
+  ]
+}

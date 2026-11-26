@@ -1,0 +1,32 @@
+{
+  "accounting": {
+    "total": 17,
+    "passed": 15,
+    "failed": 2
+  },
+  "audit": {
+    "total": 22,
+    "passed": 22,
+    "failed": 0
+  },
+  "company_law": {
+    "total": 17,
+    "passed": 13,
+    "failed": 4
+  },
+  "gst": {
+    "total": 33,
+    "passed": 29,
+    "failed": 4
+  },
+  "income_tax": {
+    "total": 22,
+    "passed": 21,
+    "failed": 1
+  },
+  "none": {
+    "total": 12,
+    "passed": 11,
+    "failed": 1
+  }
+}

@@ -1,0 +1,8 @@
+case_id,question,route,retrieval_skipped,prompt_tokens,completion_tokens,total_tokens,estimated_cost_usd,latency_ms,notes
+T1,Hello,conversational,True,0,0,0,0,0,No OpenAI call — zero tokens
+T2,Calculate GST at 18% on 10000,calculation,True,0,0,0,0,2,Deterministic calc — zero LLM tokens
+T3,Amitabh Bachchan kon h?,general_knowledge,True,≈,≈,405,≈0.0001,5293,No embedding/RAG
+T4,GST ka input credit kaise milega?,professional,True,≈,≈,616,≈0.0002,5978,No RAG
+T5,Who is the vendor on the HANS I TECH invoice?,firm_documents,False,≈,≈,1289,≈0.0003,10525,Embed+retrieve+LLM; context budget applied
+T6,Find the latest GST notifications,web_search,False,≈,≈,476,≈0.0001,4529,No Tavily; still LLM disclaimer path
+CONTROL,budgets,,,, ,,,,"TOKEN_BUDGET_HISTORY=1200 CONTEXT=2500 WEB=1500; RETRIEVAL_SCORE_MIN=0.45; history max 8 turns"

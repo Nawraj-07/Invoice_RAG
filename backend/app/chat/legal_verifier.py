@@ -46,8 +46,17 @@ _RULE_RE = re.compile(
 
 @lru_cache(maxsize=1)
 def load_registry() -> dict[str, Any]:
-    with _REGISTRY_PATH.open(encoding="utf-8") as fh:
-        return json.load(fh)
+    """Load local legal registry; empty dict if file missing (never crash chat)."""
+    try:
+        with _REGISTRY_PATH.open(encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else {}
+    except (FileNotFoundError, OSError, json.JSONDecodeError):
+        return {}
+
+
+def clear_registry_cache() -> None:
+    load_registry.cache_clear()
 
 
 def extract_section_mentions(text: str) -> list[dict[str, str]]:
@@ -83,6 +92,8 @@ def _act_key_from_hint(hint: str) -> str | None:
         return "cgst_act_2017"
     if "income" in h or h.replace(" ", "") in {"itact", "it"}:
         return "income_tax_act_1961"
+    if "companies" in h:
+        return "companies_act_2013"
     return None
 
 
@@ -143,11 +154,13 @@ def _alias_suggestion(act_key: str | None, number: str, registry: dict) -> dict 
         if n > end:
             return {
                 "status": "does_not_exist",
-                "suggest_section": "125",
+                "suggest_section": None,
                 "suggest_reason": (
-                    f"CGST Act sections run 1–{end} only. "
-                    "The general penalty is commonly Section 125 "
-                    "(confirm current text; needs CA verification)."
+                    f"Local registry lists CGST section numbers 1–{end} only; "
+                    "registry range alone is not full authoritative verification. "
+                    "Do not assume a general penalty section applies to every "
+                    "contravention — identify the alleged breach, period, and any "
+                    "specific penalty provision (needs CA / official Act verification)."
                 ),
                 "needs_ca_verification": True,
             }
@@ -159,44 +172,70 @@ def verify_legal_claims(
     *,
     retrieved_texts: list[str] | None = None,
     question: str | None = None,
+    mode: str = "strict",
 ) -> dict[str, Any]:
     """Validate section claims in ``answer``.
 
-    Returns ``{ok, answer, blocked, warnings}``. When blocked claims exist,
-    ``answer`` is rewritten to refuse invalid provisions.
+    ``mode``:
+      - ``strict``: block unknown IT/Companies sections (firm answers).
+      - ``advisory``: only hard-block clearly invalid CGST out-of-range
+        sections; warn on other unverified cites without wiping the answer.
+
+    Returns ``{ok, answer, blocked, warnings}``.
     """
     registry = load_registry()
     chunk_blob = "\n".join(retrieved_texts or [])
     combined_hint = f"{question or ''}\n{answer or ''}"
-    mentions = extract_section_mentions(combined_hint)
-    # Also scan answer alone for bare sections if question implies CGST
-    if not mentions:
-        mentions = extract_section_mentions(answer or "")
 
     blocked: list[dict] = []
     allowed: list[dict] = []
+    soft_warnings: list[str] = []
     for mention in extract_section_mentions(answer or ""):
         act_key = _act_key_from_hint(mention["act_hint"])
         if not act_key and "cgst" in combined_hint.lower():
             act_key = "cgst_act_2017"
         if not act_key and "income" in combined_hint.lower():
             act_key = "income_tax_act_1961"
+        if not act_key and "companies" in combined_hint.lower():
+            act_key = "companies_act_2013"
 
         number = mention["number"]
         in_chunks = _section_in_chunk_text(number, chunk_blob)
         in_registry = _registry_allows_section(act_key, number, registry)
 
         if in_chunks or in_registry:
-            allowed.append({**mention, "act_key": act_key, "via": "chunks" if in_chunks else "registry"})
+            allowed.append(
+                {
+                    **mention,
+                    "act_key": act_key,
+                    "via": "chunks" if in_chunks else "registry",
+                }
+            )
             continue
 
-        # Unknown act + unknown section: block only when clearly asserting CGST/IT
         if act_key is None:
-            # Ambiguous "Section 10" etc. — do not hard-block
             allowed.append({**mention, "act_key": None, "via": "ambiguous"})
             continue
 
         alias = _alias_suggestion(act_key, number, registry)
+        is_hard_invalid = bool(
+            alias and alias.get("status") == "does_not_exist"
+        ) or (
+            act_key == "cgst_act_2017"
+            and not in_registry
+            and not in_chunks
+        )
+
+        # Advisory mode: only hard-block nonexistent CGST sections.
+        if mode == "advisory" and not is_hard_invalid:
+            soft_warnings.append(
+                f"unverified_section:{act_key}:{number}"
+            )
+            allowed.append(
+                {**mention, "act_key": act_key, "via": "advisory_pass"}
+            )
+            continue
+
         blocked.append(
             {
                 **mention,
@@ -211,49 +250,109 @@ def verify_legal_claims(
             "answer": answer,
             "blocked": [],
             "allowed": allowed,
-            "warnings": [],
+            "warnings": soft_warnings,
         }
 
+    # For hard blocks: if advisory/professional content exists, prepend a
+    # correction note rather than discarding the entire answer when the only
+    # issue is a nonexistent CGST section mixed with useful caveats.
     lines = [
-        "I cannot confirm one or more legal provisions mentioned in a draft answer "
-        "because they are not present in the retrieved firm documents and are not "
-        "validated in the local legal registry."
+        "Legal verification note:",
     ]
     for item in blocked:
         num = item["number"]
         act_key = item.get("act_key")
-        act_name = ((registry.get("acts") or {}).get(act_key) or {}).get("name") or act_key
+        act_name = (
+            ((registry.get("acts") or {}).get(act_key) or {}).get("name")
+            or act_key
+        )
         alias = item.get("alias") or {}
         if alias.get("status") == "does_not_exist":
             lines.append(
-                f"- Section {num} under {act_name} does not exist in the registry "
-                f"range. {alias.get('suggest_reason') or ''}".strip()
+                f"- Section {num} under {act_name}: local registry does not "
+                f"list this section (registry range is a screening aid only, "
+                f"not a substitute for the official Act text). "
+                f"{alias.get('suggest_reason') or ''}".strip()
             )
         else:
-            suggest = ""
-            if alias.get("suggest_section"):
-                suggest = (
-                    f" Nearest registered provision to consider (needs CA "
-                    f"verification): Section {alias['suggest_section']}."
-                )
             lines.append(
-                f"- Section {num} ({act_name}) was not found in retrieved chunks "
-                f"or the verified registry.{suggest}"
+                f"- Section {num} ({act_name}) was not confirmed in retrieved "
+                f"chunks or the local registry. Authoritative Act text was not "
+                f"consulted in this turn (needs CA / official verification)."
             )
-    lines.append(
-        "Please verify against the official Act text or a CA-reviewed source "
-        "before relying on any penalty or threshold figure."
+
+    # Prefer correction note; for nonexistent CGST sections do not keep the
+    # model's invented explanation of the invalid section.
+    hard_nonexistent = any(
+        (b.get("alias") or {}).get("status") == "does_not_exist"
+        or (
+            b.get("act_key") == "cgst_act_2017"
+            and not _registry_allows_section(
+                "cgst_act_2017", b["number"], registry
+            )
+        )
+        for b in blocked
     )
+    # Single non-duplicated closer (do not repeat the same paragraph twice).
+    closer = (
+        "Authoritative Act text was not fetched here. Before naming any "
+        "penalty section, identify the alleged contravention, the period, "
+        "and whether a specific penalty provision applies — do not assume "
+        "one general penalty covers every case."
+    )
+    note = "\n".join(lines) + "\n\n" + closer
+    if mode == "advisory" and not hard_nonexistent:
+        new_answer = note + "\n\n" + (answer or "")
+    else:
+        new_answer = note
+    new_answer = _dedupe_repeated_sentences(new_answer)
+
     warnings = [
         f"blocked_section:{b['act_key']}:{b['number']}" for b in blocked
-    ]
+    ] + soft_warnings
     return {
         "ok": False,
-        "answer": "\n".join(lines),
+        "answer": new_answer,
         "blocked": blocked,
         "allowed": allowed,
         "warnings": warnings,
     }
+
+
+def _dedupe_repeated_sentences(text: str) -> str:
+    """Drop consecutive duplicate sentences/paragraphs (Round 4 Q7)."""
+    parts = re.split(r"(\n{2,})", text or "")
+    out: list[str] = []
+    prev_norm = ""
+    for part in parts:
+        if part.startswith("\n"):
+            out.append(part)
+            continue
+        norm = re.sub(r"\s+", " ", part.strip().lower())
+        if norm and norm == prev_norm:
+            continue
+        # Also drop near-duplicate lines that restate the same closer.
+        if prev_norm and norm and (
+            norm in prev_norm or prev_norm in norm
+        ) and len(norm) > 40:
+            continue
+        out.append(part)
+        if norm:
+            prev_norm = norm
+    # Collapse duplicate "Do not assume" lines inside a block.
+    joined = "".join(out)
+    seen_lines: set[str] = set()
+    lines_out: list[str] = []
+    for line in joined.splitlines():
+        key = re.sub(r"\s+", " ", line.strip().lower())
+        if key and key in seen_lines and (
+            "do not assume" in key or "alleged contravention" in key
+        ):
+            continue
+        if key:
+            seen_lines.add(key)
+        lines_out.append(line)
+    return "\n".join(lines_out).strip()
 
 
 def apply_legal_verifier(
@@ -262,6 +361,7 @@ def apply_legal_verifier(
     retrieved_texts: list[str] | None = None,
     question: str | None = None,
     enabled: bool = True,
+    mode: str = "strict",
 ) -> tuple[str, list[str]]:
     """Return (possibly rewritten answer, warnings)."""
     if not enabled:
@@ -270,6 +370,7 @@ def apply_legal_verifier(
         answer,
         retrieved_texts=retrieved_texts,
         question=question,
+        mode=mode,
     )
     return result["answer"], list(result.get("warnings") or [])
 

@@ -1,0 +1,10 @@
+test_kind,question,expected_route,got_route,expected_answer_source,got_answer_source,grounded,retrieval_skipped,hit_count,tokens,latency_ms,ok,notes
+conversational,Hello,conversational,conversational,conversational,conversational,False,True,0,0,0,True,deterministic greeting no LLM
+calculation,Calculate GST at 18% on 10000,calculation,calculation,calculated,calculated,False,True,0,0,2,True,deterministic Decimal calc
+general,Amitabh Bachchan kon h?,general_knowledge,general_knowledge,general_knowledge,general_knowledge,False,True,0,405,5293,True,Hinglish general no RAG
+professional,GST ka input credit kaise milega?,professional,professional,general_knowledge,general_knowledge,False,True,0,616,5978,True,Hinglish professional; not firm-grounded
+firm,Who is the vendor on the HANS I TECH invoice?,firm_documents,firm_documents,firm_documents,firm_documents,True,False,3+,1289,10525,True,live firm RAG grounded
+web,Find the latest GST notifications,web_search,web_search,web,web,False,False,0,476,4529,True,TAVILY unset — discloses unavailable
+hybrid,Explain the latest GST amendment and how it affects our client's accounting,hybrid,hybrid,hybrid,,False,,, ,,,True,route heuristic unit + mock hybrid path
+writing,Help me write an email to the client,writing,writing,general_knowledge,,False,True,,, ,,,True,router unit
+unit_suite,pytest chat modules,,,,,,, ,,,True,43 passed (answer/router/web/orchestrate/calc/tokens)

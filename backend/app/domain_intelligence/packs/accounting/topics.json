@@ -1,0 +1,305 @@
+{
+  "topics": [
+    {
+      "id": "financial_statements_ac",
+      "name": "Financial statements",
+      "description": "FS components and articulation.",
+      "aliases": [
+        "financial statements",
+        "balance sheet",
+        "p&l",
+        "profit and loss"
+      ],
+      "keywords": [
+        "assets",
+        "liabilities",
+        "equity"
+      ],
+      "related_topics": [
+        "pnl_concepts",
+        "ratios"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Standard",
+          "identifier": "Applicable AS/Ind AS (entity-specific)",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "financial statements balance sheet profit and loss"
+        ],
+        "preferred_doc_types": [
+          "guidance_note",
+          "other"
+        ]
+      },
+      "answer_template": "Explain statements; note framework depends on entity; cite standards only if verified.",
+      "checklist_ids": [
+        "financial_statement_review"
+      ],
+      "evaluation_ids": [
+        "ac_eval_fs_01"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "depreciation",
+      "name": "Depreciation",
+      "description": "Depreciation methods and disclosure themes.",
+      "aliases": [
+        "depreciation",
+        "wdv",
+        "slm"
+      ],
+      "keywords": [
+        "useful life",
+        "residual value"
+      ],
+      "related_topics": [
+        "financial_statements_ac",
+        "journal_entries"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Standard",
+          "identifier": "Depreciation standards / Schedule II (as applicable)",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "depreciation accounting"
+        ],
+        "preferred_doc_types": [
+          "guidance_note",
+          "statute",
+          "other"
+        ]
+      },
+      "answer_template": "Method concepts; company vs tax depreciation may differ — disclose.",
+      "checklist_ids": [
+        "depreciation_verification"
+      ],
+      "evaluation_ids": [
+        "ac_eval_depr_02"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "journal_entries",
+      "name": "Journal entries",
+      "description": "Double-entry recording themes.",
+      "aliases": [
+        "journal entry",
+        "journal entries",
+        "passing entry"
+      ],
+      "keywords": [
+        "debit",
+        "credit"
+      ],
+      "related_topics": [
+        "pnl_concepts"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Other",
+          "identifier": "Double-entry bookkeeping",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "journal entries double entry"
+        ],
+        "preferred_doc_types": [
+          "other",
+          "guidance_note"
+        ]
+      },
+      "answer_template": "Show debits/credits with narration; state assumptions.",
+      "checklist_ids": [
+        "financial_statement_review"
+      ],
+      "evaluation_ids": [
+        "ac_eval_je_03"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "accounting_standards",
+      "name": "Accounting standards",
+      "description": "AS/Ind AS overview — applicability is entity-specific.",
+      "aliases": [
+        "ind as",
+        "accounting standards",
+        "as"
+      ],
+      "keywords": [
+        "framework",
+        "recognition"
+      ],
+      "related_topics": [
+        "financial_statements_ac"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Standard",
+          "identifier": "Ind AS / AS (verify applicability)",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "Ind AS accounting standards"
+        ],
+        "preferred_doc_types": [
+          "guidance_note",
+          "statute",
+          "other"
+        ]
+      },
+      "answer_template": "Do not invent standard numbers; state applicability must be checked.",
+      "checklist_ids": [
+        "financial_statement_review"
+      ],
+      "evaluation_ids": [
+        "ac_eval_standards_04"
+      ],
+      "calculation_handlers": []
+    },
+    {
+      "id": "ratios",
+      "name": "Ratios",
+      "description": "Financial ratio analysis concepts.",
+      "aliases": [
+        "ratios",
+        "current ratio",
+        "financial ratios"
+      ],
+      "keywords": [
+        "liquidity",
+        "solvency",
+        "profitability"
+      ],
+      "related_topics": [
+        "working_capital",
+        "pnl_concepts"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Other",
+          "identifier": "Ratio analysis practice",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "financial ratios current ratio"
+        ],
+        "preferred_doc_types": [
+          "other",
+          "guidance_note"
+        ]
+      },
+      "answer_template": "Define formula; compute only with given numbers; interpret cautiously.",
+      "checklist_ids": [
+        "financial_statement_review"
+      ],
+      "evaluation_ids": [
+        "ac_eval_ratios_05"
+      ],
+      "calculation_handlers": [
+        "ratio"
+      ]
+    },
+    {
+      "id": "working_capital",
+      "name": "Working capital",
+      "description": "Working capital concepts and components.",
+      "aliases": [
+        "working capital",
+        "net working capital"
+      ],
+      "keywords": [
+        "current assets",
+        "current liabilities"
+      ],
+      "related_topics": [
+        "ratios"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Other",
+          "identifier": "Working capital analysis",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "working capital current assets liabilities"
+        ],
+        "preferred_doc_types": [
+          "other"
+        ]
+      },
+      "answer_template": "Define CA-CL; drivers; link to liquidity.",
+      "checklist_ids": [
+        "financial_statement_review"
+      ],
+      "evaluation_ids": [
+        "ac_eval_wc_06"
+      ],
+      "calculation_handlers": [
+        "working_capital"
+      ]
+    },
+    {
+      "id": "pnl_concepts",
+      "name": "Profit and loss concepts",
+      "description": "Revenue, expense, gross/net profit concepts.",
+      "aliases": [
+        "profit and loss",
+        "gross profit",
+        "net profit"
+      ],
+      "keywords": [
+        "revenue",
+        "expense"
+      ],
+      "related_topics": [
+        "financial_statements_ac",
+        "journal_entries"
+      ],
+      "legal_references": [
+        {
+          "reference_type": "Other",
+          "identifier": "P&L concepts",
+          "verification_status": "unverified"
+        }
+      ],
+      "retrieval_hints": {
+        "search_terms": [
+          "profit and loss gross net profit"
+        ],
+        "preferred_doc_types": [
+          "other",
+          "guidance_note"
+        ]
+      },
+      "answer_template": "Define terms; show arithmetic only with provided figures.",
+      "checklist_ids": [
+        "financial_statement_review"
+      ],
+      "evaluation_ids": [
+        "ac_eval_pnl_07",
+        "ac_eval_pnl_hinglish_08"
+      ],
+      "calculation_handlers": [
+        "gross_net_profit"
+      ]
+    }
+  ]
+}

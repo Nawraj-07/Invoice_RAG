@@ -19,6 +19,15 @@
       "applicable_year": "1961-present (as amended)",
       "needs_ca_verification": true,
       "notes": "Do not assume the Income-tax Act 2025 replaces 1961 unless the user/context specifies. Prefer stating the Act year explicitly."
+    },
+    "companies_act_2013": {
+      "name": "Companies Act, 2013",
+      "short_names": ["Companies Act", "Companies Act 2013"],
+      "section_range": null,
+      "source": "Companies Act, 2013",
+      "applicable_year": "2013-present (as amended)",
+      "needs_ca_verification": true,
+      "notes": "Auditor appointment themes centre on s.139; do not confuse with director appointment rules."
     }
   },
   "known_sections": {
@@ -32,8 +41,15 @@
       },
       "16": {
         "title": "Eligibility and conditions for taking input tax credit",
-        "summary": "ITC eligibility and conditions.",
+        "summary": "ITC eligibility and conditions including time-limit themes under s.16(4).",
         "source": "CGST Act s.16",
+        "applicable_year": "2017-present (as amended)",
+        "needs_ca_verification": true
+      },
+      "17": {
+        "title": "Apportionment of credit and blocked credits",
+        "summary": "Includes blocked credit themes under s.17(5) — not exhaustive in this registry.",
+        "source": "CGST Act s.17",
         "applicable_year": "2017-present (as amended)",
         "needs_ca_verification": true
       }
@@ -45,6 +61,36 @@
         "source": "Income-tax Act, 1961 s.44AB",
         "applicable_year": "1961-present (as amended)",
         "needs_ca_verification": true
+      },
+      "44AD": {
+        "title": "Special provision for computing profits and gains of business on presumptive basis",
+        "summary": "Presumptive taxation for eligible businesses — distinct from s.44AB tax audit triggers.",
+        "source": "Income-tax Act, 1961 s.44AD",
+        "applicable_year": "confirm for relevant AY",
+        "needs_ca_verification": true
+      },
+      "44ADA": {
+        "title": "Special provision for computing profits and gains of profession on presumptive basis",
+        "summary": "Presumptive taxation for eligible professions.",
+        "source": "Income-tax Act, 1961 s.44ADA",
+        "applicable_year": "confirm for relevant AY",
+        "needs_ca_verification": true
+      }
+    },
+    "companies_act_2013": {
+      "139": {
+        "title": "Appointment of auditors",
+        "summary": "s.139(6) themes: Board appoints first auditor within 30 days of registration; if Board fails it informs members; members appoint at EGM within 90 days — confirm current Act text.",
+        "source": "Companies Act, 2013 s.139",
+        "applicable_year": "2013-present (as amended)",
+        "needs_ca_verification": true
+      },
+      "141": {
+        "title": "Eligibility, qualifications and disqualifications of auditors",
+        "summary": "Eligibility / disqualification themes for company auditors — confirm current text.",
+        "source": "Companies Act, 2013 s.141",
+        "applicable_year": "2013-present (as amended)",
+        "needs_ca_verification": true
       }
     }
   },
@@ -53,8 +99,8 @@
       "when_user_or_model_cites": "CGST Section 450",
       "status": "does_not_exist",
       "act_key": "cgst_act_2017",
-      "suggest_section": "125",
-      "suggest_reason": "CGST Act sections run 1–174 only. The general penalty is commonly Section 125, not 450.",
+      "suggest_section": null,
+      "suggest_reason": "Do not assume Section 125 (or any other general penalty) applies automatically.",
       "needs_ca_verification": true
     }
   ],
