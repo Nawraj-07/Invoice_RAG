@@ -18,6 +18,7 @@ from app.chat.answer import (
 )
 from app.chat.answer_quality import dedupe_source_banners
 from app.chat.calc import format_calculation_answer, try_calculate
+from app.chat.calc_context import has_calc_override_cues, try_contextual_calculate
 from app.chat.router import (
     ROUTE_CALCULATION,
     ROUTE_CONVERSATIONAL,
@@ -34,12 +35,21 @@ from app.chat.router import (
     privacy_safe_search_query,
     rewrite_embed_query_for_topic,
 )
+from app.chat.followup import (
+    clarification_message,
+    compose_retrieval_query,
+    should_clarify,
+)
+from app.chat.legal_ref_clarify import (
+    legal_clarification_response,
+    resolve_legal_reference,
+)
+from app.chat.memory import summarize_history_if_needed
 from app.chat.tokens import (
     UsageAccumulator,
     budget_hit_texts,
     budget_web_results,
     filter_hits_by_score,
-    normalize_history,
 )
 from app.chat.web_search import SearchUnavailableError, search_available, web_search
 from app.chat.language import detect_language, translate_query_to_english
@@ -97,27 +107,126 @@ def answer_question(
     debug: bool = False,
 ) -> dict:
     """Full hybrid chat pipeline. Does not write to PostgreSQL or Qdrant."""
-    cleaned = question.strip()
-    if not cleaned:
+    # original_query: exact user text (never overwritten; used for answers/routing).
+    original_query = question.strip()
+    if not original_query:
         raise ValueError("Question must not be empty.")
+    cleaned = original_query
 
     started = time.perf_counter()
     usage = UsageAccumulator()
-    hist = normalize_history(history)
-    route = classify_query(cleaned, history=hist)
+    # History: clean → summarize older (if over budget) → final token/turn normalize
+    hist = summarize_history_if_needed(history)
+    route = classify_query(cleaned, history=hist, usage=usage)
     query_lang = detect_language(cleaned)
-    embed_query = cleaned
+
+    # normalized_query: language-normalized form for understanding / retrieval base.
+    normalized_query = cleaned
     if settings.QUERY_TRANSLATE_ENABLED and query_lang in {"hi", "hinglish"}:
-        embed_query = translate_query_to_english(cleaned, usage=usage)
-    embed_query = rewrite_embed_query_for_topic(cleaned, embed_query)
+        normalized_query = translate_query_to_english(cleaned, usage=usage) or cleaned
+
+    # retrieval_query: classification-gated context + normalized current question.
+    # related_independent / new → no historical context attached.
+    if settings.FOLLOWUP_REWRITE_ENABLED:
+        retrieval_query, turn_classification = compose_retrieval_query(
+            cleaned,
+            hist,
+            normalized_query=normalized_query,
+            usage=usage,
+        )
+    else:
+        retrieval_query, turn_classification = normalized_query, None
+    embed_query = rewrite_embed_query_for_topic(cleaned, retrieval_query)
 
     # D4: domain/topic resolution (never overrides route).
+    # P3-G: inheritance follows conversation classification / antecedent.
+    ant_text = None
+    if turn_classification and turn_classification.antecedent:
+        ant_text = turn_classification.antecedent.content
     domain_ctx = build_domain_context(
         cleaned,
         history=hist,
         enabled=settings.DOMAIN_INTELLIGENCE_ENABLED,
+        conversation_label=(
+            turn_classification.label if turn_classification else None
+        ),
+        conversation_confidence=(
+            turn_classification.confidence if turn_classification else None
+        ),
+        antecedent_text=ant_text,
+        suppress_retrieval_hints=route
+        in {ROUTE_WRITING, ROUTE_CONVERSATIONAL},
     )
     domain_addon = _domain_prompt(domain_ctx, route=route)
+
+    # P3-F / P4: legal-reference clarify before domain clarify and retrieval.
+    legal_res = resolve_legal_reference(cleaned, hist, route=route)
+    legal_payload = legal_clarification_response(legal_res)
+    if legal_payload is not None:
+        return _finalize(
+            legal_payload,
+            route=route,
+            hits=[],
+            usage=usage,
+            started=started,
+            retrieval_skipped=True,
+            domain_context=domain_ctx,
+            debug={
+                "query_language": query_lang,
+                "original_query": original_query,
+                "normalized_query": normalized_query,
+                "retrieval_query": retrieval_query,
+                "embed_query": embed_query,
+                "conversation_label": (
+                    turn_classification.label if turn_classification else None
+                ),
+                "clarification": True,
+                "legal_ref_resolution": legal_res.to_api_dict(),
+            }
+            if debug
+            else None,
+        )
+
+    if should_clarify(
+        resolution_status=domain_ctx.resolution_status,
+        confidence=domain_ctx.confidence,
+        route=route,
+    ):
+        result = {
+            "answer": clarification_message(
+                cleaned, domain_hint=domain_ctx.domain_id
+            ),
+            "grounded": False,
+            "model": "clarification",
+            "sources": [],
+            "web_sources": [],
+            "answer_type": "clarification",
+            "answer_source": "clarification",
+            "confidence": "low",
+            "warnings": ["clarification_requested"],
+        }
+        return _finalize(
+            result,
+            route=route,
+            hits=[],
+            usage=usage,
+            started=started,
+            retrieval_skipped=True,
+            domain_context=domain_ctx,
+            debug={
+                "query_language": query_lang,
+                "original_query": original_query,
+                "normalized_query": normalized_query,
+                "retrieval_query": retrieval_query,
+                "embed_query": embed_query,
+                "conversation_label": (
+                    turn_classification.label if turn_classification else None
+                ),
+                "clarification": True,
+            }
+            if debug
+            else None,
+        )
 
     hits: list[dict] = []
     web_results: list[dict] = []
@@ -130,11 +239,19 @@ def answer_question(
         force_firm_retrieve = True
 
     # Deterministic calc takes priority when routed (or strong calc heuristic).
+    # P3-E: after a failed direct parse, bind prior explicit calc inputs when safe.
+    preferred_calc_handlers = domain_ctx.preferred_calc_handler_names or None
     if route == ROUTE_CALCULATION:
         calculation_details = try_calculate(
             cleaned,
-            preferred_handler_names=domain_ctx.preferred_calc_handler_names or None,
+            preferred_handler_names=preferred_calc_handlers,
         )
+        if not (calculation_details and calculation_details.get("ok")):
+            calculation_details = try_contextual_calculate(
+                cleaned,
+                hist,
+                preferred_handler_names=preferred_calc_handlers,
+            )
         if calculation_details and calculation_details.get("ok"):
             result = {
                 "answer": format_calculation_answer(calculation_details),
@@ -156,6 +273,24 @@ def answer_question(
                 started=started,
                 retrieval_skipped=True,
                 domain_context=domain_ctx,
+                debug={
+                    "query_language": query_lang,
+                    "original_query": original_query,
+                    "normalized_query": normalized_query,
+                    "retrieval_query": retrieval_query,
+                    "embed_query": embed_query,
+                    "conversation_label": (
+                        turn_classification.label if turn_classification else None
+                    ),
+                    "context_bound": bool(
+                        calculation_details.get("context_bound")
+                    ),
+                    "synthetic_question": calculation_details.get(
+                        "synthetic_question"
+                    ),
+                }
+                if debug
+                else None,
             )
         # Fall through to professional explanation if parse failed.
         warnings.append(
@@ -179,11 +314,60 @@ def answer_question(
             domain_context=domain_ctx,
         )
 
+    # P3-E: override follow-ups ("what if amount is…") often miss the calc route
+    # regex — bind prior explicit inputs when safe, without inventing values.
+    if has_calc_override_cues(cleaned):
+        calculation_details = try_contextual_calculate(
+            cleaned,
+            hist,
+            preferred_handler_names=preferred_calc_handlers,
+        )
+        if calculation_details and calculation_details.get("ok"):
+            result = {
+                "answer": format_calculation_answer(calculation_details),
+                "grounded": False,
+                "model": "deterministic_calc",
+                "sources": [],
+                "web_sources": [],
+                "answer_type": "calculated",
+                "answer_source": "calculated",
+                "confidence": "high",
+                "warnings": calculation_details.get("warnings") or [],
+                "calculation_details": calculation_details,
+            }
+            return _finalize(
+                result,
+                route=ROUTE_CALCULATION,
+                hits=[],
+                usage=usage,
+                started=started,
+                retrieval_skipped=True,
+                domain_context=domain_ctx,
+                debug={
+                    "query_language": query_lang,
+                    "original_query": original_query,
+                    "normalized_query": normalized_query,
+                    "retrieval_query": retrieval_query,
+                    "embed_query": embed_query,
+                    "conversation_label": (
+                        turn_classification.label if turn_classification else None
+                    ),
+                    "context_bound": True,
+                    "synthetic_question": calculation_details.get(
+                        "synthetic_question"
+                    ),
+                    "route_override": "contextual_calculation",
+                }
+                if debug
+                else None,
+            )
+
     if route in {ROUTE_FIRM, ROUTE_HYBRID} or force_firm_retrieve:
         raw_hits = search_chunks(
             cleaned,
             limit=limit,
             embed_query=embed_query,
+            usage=usage,
             **_retrieval_hint_kwargs(domain_ctx),
         )
         scored = filter_hits_by_score(raw_hits)
@@ -392,7 +576,16 @@ def answer_question(
     if debug or settings.RETRIEVAL_DEBUG_ENABLED:
         debug_payload = {
             "query_language": query_lang,
+            "original_query": original_query,
+            "normalized_query": normalized_query,
+            "retrieval_query": retrieval_query,
             "embed_query": embed_query,
+            "conversation_label": (
+                turn_classification.label if turn_classification else None
+            ),
+            "conversation_confidence": (
+                turn_classification.confidence if turn_classification else None
+            ),
             "retrieval": get_last_retrieval_debug(),
             "route": route,
             "domain": domain_ctx.to_api_dict(),

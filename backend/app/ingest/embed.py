@@ -4,12 +4,19 @@ from __future__ import annotations
 
 import time
 
-from openai import OpenAI, RateLimitError, APIConnectionError, APITimeoutError
+from openai import RateLimitError, APIConnectionError, APITimeoutError
 
+from app.chat.tokens import UsageAccumulator
 from app.core.config import settings
+from app.core.openai_client import get_openai_client
+from app.core.openai_errors import format_openai_failure, is_quota_exhausted
 
 
-def embed_texts(texts: list[str]) -> list[list[float]]:
+def embed_texts(
+    texts: list[str],
+    *,
+    usage: UsageAccumulator | None = None,
+) -> list[list[float]]:
     """Embed ``texts`` in batches; return vectors in the same order.
 
     Retries transient OpenAI errors with exponential backoff.
@@ -24,13 +31,15 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
 
     # Large Master Direction PDFs need a longer HTTP timeout than the
     # OpenAI SDK default; keep batches modest to avoid request stalls.
-    client = OpenAI(api_key=settings.OPENAI_API_KEY, timeout=300.0)
+    client = get_openai_client(timeout=300.0)
     batch_size = max(1, min(settings.EMBED_BATCH_SIZE, 16))
     vectors: list[list[float]] = []
 
     for start in range(0, len(texts), batch_size):
         batch = texts[start : start + batch_size]
-        batch_vectors = _embed_batch_with_retry(client, batch, start_index=start)
+        batch_vectors = _embed_batch_with_retry(
+            client, batch, start_index=start, usage=usage
+        )
         vectors.extend(batch_vectors)
 
     if len(vectors) != len(texts):
@@ -42,10 +51,11 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
 
 
 def _embed_batch_with_retry(
-    client: OpenAI,
+    client,
     batch: list[str],
     *,
     start_index: int,
+    usage: UsageAccumulator | None = None,
 ) -> list[list[float]]:
     delays = [1.0, 2.0, 4.0, 8.0]
     last_error: Exception | None = None
@@ -84,12 +94,33 @@ def _embed_batch_with_retry(
                         f"{settings.EMBEDDING_DIMS}."
                     )
                 out.append(vector)
+            if usage is not None:
+                emb_usage = getattr(response, "usage", None)
+                tokens = int(getattr(emb_usage, "total_tokens", 0) or 0)
+                usage.add_embedding(
+                    model=settings.EMBEDDING_MODEL,
+                    tokens=tokens or None,
+                    texts=len(batch),
+                )
             return out
 
-        except (RateLimitError, APIConnectionError, APITimeoutError) as exc:
+        except RateLimitError as exc:
+            last_error = exc
+            # Quota / project-budget blocks are not transient — fail immediately.
+            # Preserve OpenAI status/type/code/request_id (do not invent a new cause).
+            if is_quota_exhausted(exc):
+                raise ValueError(
+                    format_openai_failure("embeddings.create", exc)
+                ) from exc
+            continue
+        except (APIConnectionError, APITimeoutError) as exc:
             last_error = exc
             continue
 
+    if last_error is not None and isinstance(last_error, RateLimitError):
+        raise ValueError(
+            format_openai_failure("embeddings.create", last_error)
+        ) from last_error
     raise ValueError(
         f"Embedding batch at {start_index} failed after retries: {last_error}"
     )

@@ -11,6 +11,16 @@ RUN useradd --create-home --uid 1000 --shell /usr/sbin/nologin appuser \
     && mkdir -p /uploads/quarantine \
     && chown -R appuser:appuser /uploads
 
+# System deps for PDF→Excel (Tesseract OCR, Ghostscript for Camelot Lattice)
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        tesseract-ocr \
+        tesseract-ocr-eng \
+        ghostscript \
+        libgl1 \
+        libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
 # Install deps first for better layer caching when only app code changes
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt \

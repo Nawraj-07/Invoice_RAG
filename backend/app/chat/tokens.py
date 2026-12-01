@@ -99,17 +99,10 @@ def budget_web_results(
     return out
 
 
-def normalize_history(
-    history: list[dict] | None,
-    *,
-    max_turns: int | None = None,
-    budget: int | None = None,
-) -> list[dict]:
-    """Keep recent user/assistant turns within turn and token budgets."""
+def clean_history_messages(history: list[dict] | None) -> list[dict]:
+    """Keep valid user/assistant turns only (no turn/token budget trim)."""
     if not history:
         return []
-    turns = settings.MAX_HISTORY_TURNS if max_turns is None else max_turns
-    tok_budget = settings.TOKEN_BUDGET_HISTORY if budget is None else budget
     cleaned: list[dict] = []
     for item in history:
         role = (item.get("role") or "").strip().lower()
@@ -117,6 +110,21 @@ def normalize_history(
         if role not in {"user", "assistant"} or not content:
             continue
         cleaned.append({"role": role, "content": content})
+    return cleaned
+
+
+def normalize_history(
+    history: list[dict] | None,
+    *,
+    max_turns: int | None = None,
+    budget: int | None = None,
+) -> list[dict]:
+    """Keep recent user/assistant turns within turn and token budgets."""
+    cleaned = clean_history_messages(history)
+    if not cleaned:
+        return []
+    turns = settings.MAX_HISTORY_TURNS if max_turns is None else max_turns
+    tok_budget = settings.TOKEN_BUDGET_HISTORY if budget is None else budget
     cleaned = cleaned[-turns:]
     # Trim from the oldest until under budget.
     while cleaned and estimate_tokens(
@@ -132,28 +140,56 @@ class UsageAccumulator:
     completion_tokens: int = 0
     total_tokens: int = 0
     calls: int = 0
+    embed_calls: int = 0
+    embed_tokens: int = 0
+    router_calls: int = 0
     models: list[str] = field(default_factory=list)
+    call_kinds: list[str] = field(default_factory=list)
 
-    def add_from_response(self, response, *, model: str) -> None:
+    def add_from_response(
+        self,
+        response,
+        *,
+        model: str,
+        kind: str = "chat",
+    ) -> None:
         usage = getattr(response, "usage", None)
-        if usage is None:
-            return
-        pt = int(getattr(usage, "prompt_tokens", 0) or 0)
-        ct = int(getattr(usage, "completion_tokens", 0) or 0)
-        tt = int(getattr(usage, "total_tokens", 0) or (pt + ct))
+        pt = int(getattr(usage, "prompt_tokens", 0) or 0) if usage else 0
+        ct = int(getattr(usage, "completion_tokens", 0) or 0) if usage else 0
+        tt = int(getattr(usage, "total_tokens", 0) or (pt + ct)) if usage else 0
         self.prompt_tokens += pt
         self.completion_tokens += ct
         self.total_tokens += tt
         self.calls += 1
         self.models.append(model)
+        self.call_kinds.append(kind)
+        if kind == "router":
+            self.router_calls += 1
+
+    def add_embedding(
+        self,
+        *,
+        model: str,
+        tokens: int | None = None,
+        texts: int = 1,
+    ) -> None:
+        self.embed_calls += max(1, texts)
+        if tokens:
+            self.embed_tokens += int(tokens)
+            self.total_tokens += int(tokens)
+        self.models.append(model)
+        self.call_kinds.append("embedding")
 
     def as_dict(self) -> dict:
         est = None
-        if self.total_tokens:
+        billable = self.prompt_tokens + self.completion_tokens
+        if billable or self.embed_tokens:
+            # Embedding priced roughly at input rate (estimate only).
             est = round(
                 (self.prompt_tokens / 1_000_000) * settings.PRICE_INPUT_PER_1M
                 + (self.completion_tokens / 1_000_000)
-                * settings.PRICE_OUTPUT_PER_1M,
+                * settings.PRICE_OUTPUT_PER_1M
+                + (self.embed_tokens / 1_000_000) * settings.PRICE_INPUT_PER_1M,
                 6,
             )
         return {
@@ -161,6 +197,10 @@ class UsageAccumulator:
             "completion_tokens": self.completion_tokens,
             "total_tokens": self.total_tokens,
             "llm_calls": self.calls,
+            "embed_calls": self.embed_calls,
+            "embed_tokens": self.embed_tokens,
+            "router_calls": self.router_calls,
             "models": list(dict.fromkeys(self.models)),
+            "call_kinds": list(self.call_kinds),
             "estimated_cost_usd": est,
         }

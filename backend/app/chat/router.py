@@ -9,11 +9,12 @@ from openai import (
     APIError,
     APITimeoutError,
     AuthenticationError,
-    OpenAI,
     RateLimitError,
 )
 
+from app.chat.tokens import UsageAccumulator
 from app.core.config import settings
+from app.core.openai_client import get_openai_client
 
 ROUTE_CONVERSATIONAL = "conversational"
 ROUTE_FIRM = "firm_documents"
@@ -268,6 +269,7 @@ def classify_query(
     *,
     use_llm: bool = True,
     history: list[dict] | None = None,
+    usage: UsageAccumulator | None = None,
 ) -> str:
     """Return a routing label for ``question``."""
     cleaned = (question or "").strip()
@@ -317,7 +319,7 @@ def classify_query(
     ):
         return heuristic
 
-    llm_route = _llm_route(cleaned)
+    llm_route = _llm_route(cleaned, usage=usage)
     return llm_route if llm_route in _VALID_ROUTES else heuristic
 
 
@@ -369,9 +371,13 @@ def _heuristic_route(question: str) -> str:
     return ROUTE_GENERAL
 
 
-def _llm_route(question: str) -> str | None:
+def _llm_route(
+    question: str,
+    *,
+    usage: UsageAccumulator | None = None,
+) -> str | None:
     try:
-        client = OpenAI(api_key=settings.OPENAI_API_KEY)
+        client = get_openai_client(timeout=30.0)
         response = client.chat.completions.create(
             model=settings.CHAT_MODEL_SIMPLE,
             messages=[
@@ -397,6 +403,11 @@ def _llm_route(question: str) -> str | None:
         APIError,
     ):
         return None
+
+    if usage is not None:
+        usage.add_from_response(
+            response, model=settings.CHAT_MODEL_SIMPLE, kind="router"
+        )
 
     raw = (response.choices[0].message.content or "").strip().lower()
     candidate = raw.replace("`", "").replace('"', "").split()

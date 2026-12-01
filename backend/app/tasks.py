@@ -154,3 +154,43 @@ def purge_expired_uploads_task(self) -> dict:
         return result
     finally:
         session.close()
+
+
+@celery_app.task(
+    name="ca_agent.convert_pdf_to_excel",
+    bind=True,
+    autoretry_for=(ConnectionError, TimeoutError, OSError),
+    retry_backoff=True,
+    retry_kwargs={"max_retries": 2},
+    soft_time_limit=600,
+    time_limit=720,
+)
+def convert_pdf_to_excel_task(self, job_id: int) -> dict:
+    """Local PDF→Excel conversion — must not call OpenAI or Qdrant."""
+    from app.conversion.job_service import run_conversion_job
+
+    session = SessionLocal()
+    try:
+        logger.info("convert_pdf_to_excel job_id=%s", job_id)
+        return run_conversion_job(session, job_id)
+    finally:
+        session.close()
+
+
+@celery_app.task(
+    name="ca_agent.mark_stuck_conversions",
+    bind=True,
+    autoretry_for=(Exception,),
+    retry_backoff=True,
+    retry_kwargs={"max_retries": 2},
+)
+def mark_stuck_conversions_task(self) -> dict:
+    from app.conversion.job_service import mark_stuck_jobs
+
+    session = SessionLocal()
+    try:
+        result = mark_stuck_jobs(session)
+        logger.info("mark_stuck_conversions marked=%s", result.get("marked"))
+        return result
+    finally:
+        session.close()

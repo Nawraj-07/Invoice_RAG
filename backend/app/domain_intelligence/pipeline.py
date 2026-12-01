@@ -187,14 +187,28 @@ def build_domain_context(
     history: list[dict] | None = None,
     registry: DomainRegistry | None = None,
     enabled: bool = True,
+    conversation_label: str | None = None,
+    conversation_confidence: str | None = None,
+    antecedent_text: str | None = None,
+    suppress_retrieval_hints: bool = False,
 ) -> DomainContext:
-    """Resolve domain/topic and attach pack guidance when status is ``resolved``."""
+    """Resolve domain/topic and attach pack guidance when status is ``resolved``.
+
+    ``conversation_*`` align inheritance with P3-C labels (P3-G).
+    ``suppress_retrieval_hints`` clears soft filters for writing/conversational
+    routes so specialist packs cannot force firm retrieval onto general asks.
+    """
     if not enabled:
         return _empty_context(diagnostics=["domain_intelligence_disabled"])
 
     try:
         resolution = resolve_domain_topic(
-            question, history=history, registry=registry
+            question,
+            history=history,
+            registry=registry,
+            conversation_label=conversation_label,
+            conversation_confidence=conversation_confidence,
+            antecedent_text=antecedent_text,
         )
     except Exception as exc:  # noqa: BLE001 — never break chat
         logger.warning("domain resolver failed: %s", exc)
@@ -240,9 +254,13 @@ def build_domain_context(
         )
         return ctx
 
+    apply_hints = not suppress_retrieval_hints
     applied = _build_applied_hints(
-        topic.retrieval_hints, apply=True, diagnostics=diagnostics
+        topic.retrieval_hints, apply=apply_hints, diagnostics=diagnostics
     )
+    if suppress_retrieval_hints:
+        diagnostics.append("retrieval_hints_suppressed_for_route")
+        applied = AppliedRetrievalHints(applied=False)
 
     checklist_ids: list[str] = []
     checklist_parts: list[str] = []

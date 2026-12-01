@@ -32,12 +32,17 @@ def init_db() -> None:
     from app.models.bootstrap_state import BootstrapState  # noqa: F401
     from app.models.client import Client, ClientMember  # noqa: F401
     from app.models.conversation import Conversation, ConversationMessage  # noqa: F401
+    from app.models.chat_feedback import ChatFeedback  # noqa: F401
     from app.models.uploaded_document import (  # noqa: F401
         ConversationDocument,
         DocumentProcessingJob,
         UploadedDocument,
         UploadedDocumentChunk,
         UploadedDocumentPage,
+    )
+    from app.models.conversion_job import (  # noqa: F401
+        ConversationMessageAttachment,
+        ConversionJob,
     )
 
     Base.metadata.create_all(engine)

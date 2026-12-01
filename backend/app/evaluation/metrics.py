@@ -111,17 +111,37 @@ def summarize_case_scores(results: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _percentile(xs: list[float], pct: float) -> float:
+    if not xs:
+        return 0.0
+    if len(xs) == 1:
+        return xs[0]
+    rank = min(len(xs) - 1, max(0, int(math.ceil(pct * len(xs)) - 1)))
+    return xs[rank]
+
+
 def latency_stats(values_ms: list[float]) -> dict[str, float | None]:
     if not values_ms:
-        return {"avg": None, "median": None, "p95": None, "n": 0}
+        return {
+            "avg": None,
+            "median": None,
+            "p50": None,
+            "p95": None,
+            "p99": None,
+            "n": 0,
+        }
     xs = sorted(values_ms)
     n = len(xs)
     avg = sum(xs) / n
     mid = xs[n // 2] if n % 2 == 1 else (xs[n // 2 - 1] + xs[n // 2]) / 2
-    p95 = xs[min(n - 1, max(0, int(math.ceil(0.95 * n) - 1)))]
+    p50 = _percentile(xs, 0.50)
+    p95 = _percentile(xs, 0.95)
+    p99 = _percentile(xs, 0.99)
     return {
         "avg": round(avg, 2),
         "median": round(mid, 2),
+        "p50": round(p50, 2),
         "p95": round(p95, 2),
+        "p99": round(p99, 2),
         "n": n,
     }

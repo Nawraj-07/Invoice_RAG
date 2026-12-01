@@ -22,5 +22,9 @@ celery_app.conf.update(
             "task": "ca_agent.purge_expired_uploads",
             "schedule": 3600.0,
         },
+        "mark-stuck-conversions-hourly": {
+            "task": "ca_agent.mark_stuck_conversions",
+            "schedule": 3600.0,
+        },
     },
 )

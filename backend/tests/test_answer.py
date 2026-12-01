@@ -210,7 +210,12 @@ def test_openai_failure_raises_value_error():
     ):
         settings.OPENAI_API_KEY = "test-key"
         settings.CHAT_MODEL = "gpt-4o-mini"
-        with pytest.raises(ValueError, match="Chat model request failed"):
+        settings.OPENAI_MAX_RETRIES = 0
+        settings.OPENAI_RETRY_BACKOFF_SECONDS = 0
+        with pytest.raises(
+            ValueError,
+            match=r"(Chat model request failed|OpenAI .* failed)",
+        ):
             answer_from_chunks("Who is the vendor?", [_hit()])
 
 
@@ -223,8 +228,20 @@ def test_source_and_page_metadata_preserved_for_multiple_hits():
     )
 
     hits = [
-        _hit(document_id=1, relative_path="a.pdf", page_number=1, chunk_id=11),
-        _hit(document_id=2, relative_path="b.pdf", page_number=5, chunk_id=22),
+        _hit(
+            document_id=1,
+            relative_path="a.pdf",
+            page_number=1,
+            chunk_id=11,
+            text="Point A discusses vendor invoices and supporting vouchers.",
+        ),
+        _hit(
+            document_id=2,
+            relative_path="b.pdf",
+            page_number=5,
+            chunk_id=22,
+            text="Point B covers bank reconciliation and outstanding entries.",
+        ),
     ]
 
     with patch("app.chat.answer.settings") as settings, patch(
@@ -238,6 +255,8 @@ def test_source_and_page_metadata_preserved_for_multiple_hits():
         settings.THRESHOLD_INJECT_ENABLED = False
         settings.TOPIC_CHECKLISTS_ENABLED = False
         settings.ANSWER_QUALITY_VALIDATION_ENABLED = True
+        settings.OPENAI_MAX_RETRIES = 1
+        settings.OPENAI_RETRY_BACKOFF_SECONDS = 0.01
         result = answer_from_chunks("Summarize", hits)
 
     assert len(result["sources"]) == 2

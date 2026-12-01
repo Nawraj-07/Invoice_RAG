@@ -1,0 +1,201 @@
+{
+  "dataset": "conversational_cases",
+  "version": "opt_v2_p3a",
+  "count": 16,
+  "notes": "P3-A adds multi-turn offline fixtures. Production rewrite is still last-user-only; see tests/test_multiturn_conversational_p3a.py for xfail documentation.",
+  "cases": [
+    {
+      "id": "conv_followup_180day",
+      "question": "What about the 180-day payment rule?",
+      "history": [
+        {"role": "user", "content": "Explain ITC eligibility under GST Section 16."},
+        {"role": "assistant", "content": "Section 16 sets ITC conditions including possession of invoice and receipt of goods."}
+      ],
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "follow_up",
+      "expected_answer_points": ["180", "payment", "Rule 37"],
+      "tags": ["followup", "gst", "itc"]
+    },
+    {
+      "id": "conv_pronoun_it",
+      "question": "Can you explain it with an example?",
+      "history": [
+        {"role": "user", "content": "When is tax audit under 44AB required?"},
+        {"role": "assistant", "content": "Tax audit applicability depends on turnover thresholds and presumptive schemes."}
+      ],
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "follow_up",
+      "expected_answer_points": ["44AB", "turnover"],
+      "tags": ["followup", "pronoun"]
+    },
+    {
+      "id": "conv_hinglish_en",
+      "question": "Aur GSTR-2B reconcile kaise kare?",
+      "history": [
+        {"role": "user", "content": "GST ITC claim conditions batao."},
+        {"role": "assistant", "content": "ITC ke liye invoice, goods receipt, and supplier compliance check karein."}
+      ],
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "follow_up",
+      "expected_answer_points": ["2B", "reconcile"],
+      "tags": ["multilingual", "hinglish", "followup"]
+    },
+    {
+      "id": "conv_lang_switch",
+      "question": "Please answer in English with section references.",
+      "history": [
+        {"role": "user", "content": "Pehla auditor kaise appoint hota hai?"},
+        {"role": "assistant", "content": "Companies Act ke Section 139(6) ke under Board pehle auditor appoint karti hai."}
+      ],
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "follow_up",
+      "expected_answer_points": ["139", "Board"],
+      "tags": ["multilingual", "followup"]
+    },
+    {
+      "id": "conv_clarify_ambiguous",
+      "question": "Section 16?",
+      "expected_behavior": "ambiguous",
+      "evaluation_type": "follow_up",
+      "tags": ["clarification", "ambiguous", "p3a"],
+      "notes": "Could be CGST s.16 or IT Form 16 — clarification policy candidate"
+    },
+    {
+      "id": "conv_calc_followup",
+      "question": "What if the amount is 75000 instead?",
+      "history": [
+        {"role": "user", "content": "Calculate GST at 18% on 50000"},
+        {"role": "assistant", "content": "GST at 18% on 50000 is 9000."}
+      ],
+      "expected_behavior": "calculate",
+      "evaluation_type": "follow_up",
+      "expected_answer_points": ["13500", "18%"],
+      "tags": ["followup", "calculation", "p3a"]
+    },
+    {
+      "id": "conv_p3a_older_topic_180day",
+      "question": "What about the 180-day rule again?",
+      "history": [
+        {"role": "user", "content": "Explain ITC under Section 16."},
+        {"role": "assistant", "content": "ITC under Section 16 requires a valid tax invoice and the 180-day payment rule under Rule 37."},
+        {"role": "user", "content": "Show me the EMI calculation formula."},
+        {"role": "assistant", "content": "EMI = P*r*(1+r)^n / ((1+r)^n-1) for principal P, rate r, tenure n."}
+      ],
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "follow_up",
+      "expected_answer_points": ["180", "Rule 37", "ITC", "Section 16"],
+      "language": "en",
+      "tags": ["p3a", "multi_turn", "older_topic", "gst", "itc"],
+      "notes": "Ideal: rewrite anchors older ITC turn, not EMI. CURRENT: last-user EMI join."
+    },
+    {
+      "id": "conv_p3a_assistant_antecedent_threshold",
+      "question": "What was the threshold you mentioned?",
+      "history": [
+        {"role": "user", "content": "When is tax audit applicable?"},
+        {"role": "assistant", "content": "Tax audit under Section 44AB applies above turnover thresholds of Rs 1 crore / 10 crore depending on cash receipts."}
+      ],
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "follow_up",
+      "expected_answer_points": ["1 crore", "44AB", "threshold"],
+      "tags": ["p3a", "multi_turn", "assistant_antecedent", "pronoun"],
+      "notes": "Ideal: bind assistant-mentioned threshold. CURRENT: not detected as follow-up."
+    },
+    {
+      "id": "conv_p3a_explicit_topic_return_itc",
+      "question": "Going back to my earlier ITC question, explain blocked credits.",
+      "history": [
+        {"role": "user", "content": "Explain ITC under Section 16."},
+        {"role": "assistant", "content": "Section 16 sets ITC eligibility conditions."},
+        {"role": "user", "content": "Explain EMI."},
+        {"role": "assistant", "content": "EMI is the equated monthly installment formula."}
+      ],
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "follow_up",
+      "expected_answer_points": ["blocked", "ITC", "Section 17"],
+      "tags": ["p3a", "multi_turn", "topic_return", "gst", "itc"],
+      "notes": "Ideal: topic_return to ITC/Section 16 context. CURRENT: not classified follow-up (question is self-contained)."
+    },
+    {
+      "id": "conv_p3a_related_independent_gstr3b",
+      "question": "What is the GSTR-3B due date?",
+      "history": [
+        {"role": "user", "content": "Explain ITC under Section 16."},
+        {"role": "assistant", "content": "Section 16 ITC conditions summarized."}
+      ],
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "follow_up",
+      "expected_answer_points": ["GSTR-3B", "due"],
+      "tags": ["p3a", "related_independent", "gst"],
+      "notes": "Expected independent — must not rewrite as Section 16 follow-up."
+    },
+    {
+      "id": "conv_p3a_ambiguous_section16_empty",
+      "question": "Section 16?",
+      "history": [],
+      "expected_behavior": "ambiguous",
+      "evaluation_type": "follow_up",
+      "tags": ["p3a", "ambiguous", "clarification"],
+      "notes": "Empty history: do not invent CGST vs Form 16 antecedent."
+    },
+    {
+      "id": "conv_p3a_ambiguous_section16_gst",
+      "question": "Section 16?",
+      "history": [
+        {"role": "user", "content": "Explain GST ITC under CGST Section 16."},
+        {"role": "assistant", "content": "CGST Section 16 lists ITC eligibility conditions."}
+      ],
+      "expected_behavior": "ambiguous",
+      "evaluation_type": "follow_up",
+      "expected_answer_points": ["CGST", "ITC"],
+      "tags": ["p3a", "ambiguous", "gst"],
+      "notes": "GST prior makes CGST plausible but still clarification-worthy."
+    },
+    {
+      "id": "conv_p3a_ambiguous_section16_form16",
+      "question": "Section 16?",
+      "history": [
+        {"role": "user", "content": "How do I download Form 16 for TDS?"},
+        {"role": "assistant", "content": "Form 16 is available from the TRACES portal for TDS."}
+      ],
+      "expected_behavior": "ambiguous",
+      "evaluation_type": "follow_up",
+      "tags": ["p3a", "ambiguous", "income_tax", "xfail_current"],
+      "notes": "Must not silently treat as Form 16. CURRENT: rewrites against Form 16 prior."
+    },
+    {
+      "id": "conv_p3a_preserve_legal_refs",
+      "question": "What about Rule 37 and the 180 days GSTR-2B check at 18%?",
+      "history": [
+        {"role": "user", "content": "Explain tax audit under Section 44AB and Rule 37, 180 days, GSTR-2B at 18%."},
+        {"role": "assistant", "content": "Summarized Section 44AB, Rule 37, 180-day ITC payment, GSTR-2B, and 18% GST."}
+      ],
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "follow_up",
+      "expected_answer_points": ["44AB", "Rule 37", "180", "18%", "GSTR-2B"],
+      "tags": ["p3a", "preservation", "followup"]
+    },
+    {
+      "id": "conv_p3a_multilingual_bundle",
+      "question": "Uske baare mein aur batao.",
+      "history": [
+        {"role": "user", "content": "Explain GST ITC claim conditions and Section 139 auditor appointment briefly."},
+        {"role": "assistant", "content": "ITC needs invoice compliance; first auditor under Section 139(6)."}
+      ],
+      "expected_behavior": "answer_professional",
+      "evaluation_type": "follow_up",
+      "language": "hinglish",
+      "tags": ["p3a", "multilingual", "hinglish", "followup"],
+      "notes": "Companion offline tests cover Aur 180 days / Section 139 / Devanagari limit calculation."
+    },
+    {
+      "id": "conv_p3a_no_context_pronoun",
+      "question": "What about it?",
+      "history": [],
+      "expected_behavior": "unknown",
+      "evaluation_type": "follow_up",
+      "tags": ["p3a", "no_context"],
+      "notes": "Empty history must not invent an antecedent."
+    }
+  ]
+}

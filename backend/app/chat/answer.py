@@ -9,7 +9,7 @@ from openai import (
     APIError,
     APITimeoutError,
     AuthenticationError,
-    OpenAI,
+    OpenAI,  # patched by unit tests as app.chat.answer.OpenAI
     RateLimitError,
 )
 
@@ -356,7 +356,11 @@ def answer_firm_documents(
         grounded=grounded,
         model=settings.CHAT_MODEL,
         sources=cited_sources if grounded else [],
-        confidence="high" if grounded and top >= 0.6 else "medium",
+        confidence=(
+            "high"
+            if grounded and top >= 0.6
+            else ("low" if not grounded else "medium")
+        ),
         warnings=[*legal_warnings, *cite_warnings, *quality_warnings],
     )
 
@@ -899,11 +903,24 @@ def _chat_completion(
             messages.append({"role": role, "content": content})
     messages.append({"role": "user", "content": user})
 
-    retries = max(0, int(settings.OPENAI_MAX_RETRIES))
+    import time as _time
+
+    try:
+        retries = max(0, int(settings.OPENAI_MAX_RETRIES))
+    except (TypeError, ValueError):
+        retries = 1
+    try:
+        backoff = float(settings.OPENAI_RETRY_BACKOFF_SECONDS)
+    except (TypeError, ValueError):
+        backoff = 0.6
     last_exc: Exception | None = None
-    for _attempt in range(retries + 1):
+    for attempt in range(retries + 1):
+        if attempt:
+            _time.sleep(backoff * attempt)
         try:
-            client = OpenAI(api_key=settings.OPENAI_API_KEY)
+            # Construct via module OpenAI so existing unit tests can patch it.
+            # Embed/router/translate paths use the shared client singleton.
+            client = OpenAI(api_key=settings.OPENAI_API_KEY, timeout=120.0)
             kwargs: dict = {
                 "model": model,
                 "messages": messages,
@@ -913,7 +930,7 @@ def _chat_completion(
                 kwargs["max_tokens"] = max_tokens
             response = client.chat.completions.create(**kwargs)
             if usage is not None:
-                usage.add_from_response(response, model=model)
+                usage.add_from_response(response, model=model, kind="answer")
             answer = (response.choices[0].message.content or "").strip()
             if not answer:
                 raise ValueError("Chat model returned an empty answer.")
@@ -930,4 +947,20 @@ def _chat_completion(
             if isinstance(exc, AuthenticationError):
                 break
             continue
+    if last_exc is not None:
+        # Use module-level openai exception types only — a local re-import here
+        # makes AuthenticationError an unbound local in the except above (P4).
+        try:
+            from app.core.openai_errors import format_openai_failure
+
+            if isinstance(
+                last_exc, (RateLimitError, AuthenticationError, APIError)
+            ):
+                raise ValueError(
+                    format_openai_failure("chat.completions.create", last_exc)
+                ) from last_exc
+        except ValueError:
+            raise
+        except Exception:
+            pass
     raise ValueError(f"Chat model request failed: {last_exc}") from last_exc

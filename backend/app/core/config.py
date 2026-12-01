@@ -20,6 +20,9 @@ class Settings(BaseSettings):
     QDRANT_URL: str = "http://localhost:6333"
 
     OPENAI_API_KEY: str = ""
+    # Optional: pin org/project when the key can access multiple (no secrets logged).
+    OPENAI_ORGANIZATION: str = ""
+    OPENAI_PROJECT: str = ""
 
     QDRANT_COLLECTION: str = "invoice_rag_chunks"
     EMBEDDING_MODEL: str = "text-embedding-3-small"
@@ -39,7 +42,7 @@ class Settings(BaseSettings):
     TOKEN_BUDGET_CONTEXT: int = 2500
     TOKEN_BUDGET_WEB: int = 1500
     RETRIEVAL_SCORE_MIN: float = 0.45
-    OPENAI_MAX_RETRIES: int = 1
+    OPENAI_MAX_RETRIES: int = 2
     # Optional USD pricing per 1M tokens for estimates (gpt-4o-mini defaults).
     PRICE_INPUT_PER_1M: float = 0.15
     PRICE_OUTPUT_PER_1M: float = 0.60
@@ -123,13 +126,48 @@ class Settings(BaseSettings):
     UPLOAD_MAX_IMAGE_PIXELS: int = 40_000_000
     VISION_MAX_EDGE_PX: int = 2048
 
+    # --- Chatbot optimization flags (defaults preserve prior behaviour) ---
+    RETRIEVAL_PARALLEL_DENSE_FTS: bool = True
+    CHAT_CACHE_ENABLED: bool = False
+    CHAT_CACHE_TTL_SECONDS: int = 300
+    CHAT_CACHE_REDIS_URL: str = ""
+    SEMANTIC_CACHE_ENABLED: bool = False  # gated; not promoted by default
+    CROSS_ENCODER_RERANK_ENABLED: bool = False  # gated spike; lexical remains default
+    FOLLOWUP_REWRITE_ENABLED: bool = True
+    FOLLOWUP_REWRITE_LLM_ENABLED: bool = False
+    # Default off: domain resolver often returns soft-ambiguous; enable after suite proof.
+    CLARIFICATION_ENABLED: bool = False
+    CLARIFICATION_MIN_CONFIDENCE: float = 0.25
+    CONVERSATION_PERSIST_ENABLED: bool = True
+    HISTORY_SUMMARY_ENABLED: bool = True
+    FIRM_STATUS_SINGLE_LLM_ENABLED: bool = False  # quality-gated; default off
+    CHAT_STREAMING_ENABLED: bool = True
+    OPENAI_RETRY_BACKOFF_SECONDS: float = 0.6
+
+    # PDF → Excel conversion (local; zero OpenAI on conversion-only path)
+    PDF_CONVERSION_ENABLED: bool = True
+    CONVERSION_MAX_PDF_PAGES: int = 200
+    CONVERSION_MAX_FILE_BYTES: int = 25 * 1024 * 1024
+    CONVERSION_SOFT_TIME_LIMIT: int = 600
+    CONVERSION_HARD_TIME_LIMIT: int = 720
+    CONVERSION_RETENTION_DAYS: int = 30
+    CONVERSION_STUCK_MINUTES: int = 30
+    CONVERSION_OCR_DPI: int = 200
+    TESSERACT_CMD: str = ""
+
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
         env_file_encoding="utf-8",
         extra="ignore",
     )
 
-    @field_validator("OPENAI_API_KEY", "TAVILY_API_KEY", mode="before")
+    @field_validator(
+        "OPENAI_API_KEY",
+        "TAVILY_API_KEY",
+        "OPENAI_ORGANIZATION",
+        "OPENAI_PROJECT",
+        mode="before",
+    )
     @classmethod
     def strip_api_key_quotes(cls, value: object) -> object:
         if isinstance(value, str):

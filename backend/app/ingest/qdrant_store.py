@@ -19,10 +19,24 @@ from qdrant_client.models import (
 
 from app.core.config import settings
 
+_qdrant_client: QdrantClient | None = None
+_qdrant_url: str | None = None
+
 
 def get_qdrant_client() -> QdrantClient:
-    """Return a client pointed at ``settings.QDRANT_URL``."""
-    return QdrantClient(url=settings.QDRANT_URL)
+    """Return a shared client pointed at ``settings.QDRANT_URL``."""
+    global _qdrant_client, _qdrant_url
+    if _qdrant_client is None or _qdrant_url != settings.QDRANT_URL:
+        _qdrant_client = QdrantClient(url=settings.QDRANT_URL)
+        _qdrant_url = settings.QDRANT_URL
+    return _qdrant_client
+
+
+def reset_qdrant_client() -> None:
+    """Test helper to clear the singleton."""
+    global _qdrant_client, _qdrant_url
+    _qdrant_client = None
+    _qdrant_url = None
 
 
 def ensure_collection(client: QdrantClient) -> None:

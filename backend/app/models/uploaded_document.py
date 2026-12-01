@@ -39,6 +39,14 @@ class UploadedDocument(Base):
     )
     # chat | client
     scope: Mapped[str] = mapped_column(String(16), nullable=False, index=True)
+    # di | conversion | both — default di preserves Document Intelligence behaviour
+    processing_mode: Mapped[str] = mapped_column(
+        String(16),
+        nullable=False,
+        default="di",
+        server_default="di",
+        index=True,
+    )
     original_filename: Mapped[str] = mapped_column(String(512), nullable=False)
     stored_path: Mapped[str] = mapped_column(String(1024), nullable=False)
     mime_type: Mapped[str] = mapped_column(String(128), nullable=False)
@@ -46,7 +54,8 @@ class UploadedDocument(Base):
     page_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
     content_hash: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
     classification: Mapped[str | None] = mapped_column(String(64), nullable=True)
-    # uploaded | validating | processing | ready | failed | expired
+    # uploaded | stored | validating | processing | ready | failed | expired
+    # stored = conversion-only after clean scan (not DI-embedded)
     status: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
     expires_at: Mapped[datetime] = mapped_column(

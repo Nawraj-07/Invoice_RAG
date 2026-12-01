@@ -15,6 +15,7 @@ from app.models.uploaded_document import (
     UploadedDocumentChunk,
     UploadedDocumentPage,
 )
+from app.models.conversion_job import ConversationMessageAttachment, ConversionJob
 
 __all__ = [
     "Base",
@@ -34,4 +35,6 @@ __all__ = [
     "UploadedDocumentChunk",
     "DocumentProcessingJob",
     "ConversationDocument",
+    "ConversionJob",
+    "ConversationMessageAttachment",
 ]

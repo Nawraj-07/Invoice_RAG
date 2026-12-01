@@ -1,3 +1,4 @@
+import logging
 import uuid
 
 from fastapi import Depends, FastAPI, Header, HTTPException
@@ -18,10 +19,14 @@ from app.chat.orchestrate import answer_question, preview_retrieval
 from app.models.document_page import DocumentPage
 from app.models.document_chunk import DocumentChunk
 from app.document_intelligence.routes import router as document_intelligence_router
+from app.conversion.routes import router as conversion_router
 from app.document_intelligence.auth import AuthUser, get_db
 from app.document_intelligence.access import require_document_access, resolve_accessible_document_ids
 from app.document_intelligence.analysis import run_document_mode
 from sqlalchemy.orm import Session
+
+logger = logging.getLogger(__name__)
+
 
 class DiscoverRequest(BaseModel):
     dry_run: bool = True
@@ -62,6 +67,9 @@ class ChatRequest(BaseModel):
     client_id: int | None = None
     # ask | summarise | analyse | compare | risk
     mode: str | None = None
+    # Optional client-generated id for conversation turn idempotency (retries).
+    # Not a dedupe key on message text — identical questions may use different ids.
+    client_turn_id: str | None = Field(default=None, max_length=128)
 
 class IngestRunRequest(BaseModel):
     limit: int = Field(
@@ -92,6 +100,7 @@ app.add_middleware(
 )
 
 app.include_router(document_intelligence_router)
+app.include_router(conversion_router)
 
 @app.on_event("startup")
 def create_database_tables():
@@ -106,14 +115,48 @@ def create_database_tables():
 
 @app.get("/health")
 def health_check():
-    """Liveness/readiness snapshot for Assignment 1."""
+    """Liveness plus best-effort dependency readiness probes."""
     upload_ok = False
     try:
         upload_ok = settings.UPLOAD_ROOT.exists()
     except Exception:
         upload_ok = False
+
+    deps: dict = {}
+    # Postgres
+    try:
+        from sqlalchemy import text
+
+        with SessionLocal() as session:
+            session.execute(text("SELECT 1"))
+        deps["postgres"] = "ok"
+    except Exception as exc:
+        deps["postgres"] = f"error:{type(exc).__name__}"
+
+    # Redis
+    try:
+        import redis
+
+        r = redis.Redis.from_url(
+            settings.REDIS_URL, socket_connect_timeout=0.5, socket_timeout=0.5
+        )
+        deps["redis"] = "ok" if r.ping() else "error"
+    except Exception as exc:
+        deps["redis"] = f"error:{type(exc).__name__}"
+
+    # Qdrant
+    try:
+        from app.ingest.qdrant_store import get_qdrant_client
+
+        client = get_qdrant_client()
+        deps["qdrant"] = "ok" if client.get_collections() is not None else "error"
+    except Exception as exc:
+        deps["qdrant"] = f"error:{type(exc).__name__}"
+
+    ready = all(v == "ok" for v in deps.values())
     return {
-        "status": "ok",
+        "status": "ok" if ready else "degraded",
+        "ready": ready,
         "service": "ca_agent",
         "data_root_set": settings.DATA_ROOT is not None,
         "data_root_exists": settings.DATA_ROOT.exists(),
@@ -121,7 +164,37 @@ def health_check():
         "upload_root": str(settings.UPLOAD_ROOT),
         "upload_root_exists": upload_ok,
         "qdrant_upload_collection": settings.QDRANT_UPLOAD_COLLECTION,
+        "dependencies": deps,
     }
+
+
+class ChatFeedbackRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=8000)
+    rating: str = Field(pattern="^(up|down)$")
+    reason: str | None = Field(default=None, max_length=4000)
+    route: str | None = None
+    answer_source: str | None = None
+
+
+@app.post("/chat/feedback")
+def chat_feedback(request: ChatFeedbackRequest):
+    """Optional thumbs up/down capture for eval mining (P5-A6)."""
+    from app.models.chat_feedback import ChatFeedback
+
+    session = SessionLocal()
+    try:
+        row = ChatFeedback(
+            question=request.question.strip(),
+            rating=request.rating,
+            reason=(request.reason or None),
+            route=request.route,
+            answer_source=request.answer_source,
+        )
+        session.add(row)
+        session.commit()
+        return {"ok": True, "id": row.id}
+    finally:
+        session.close()
 
 @app.post("/ingest/discover")
 def ingest_discover(request: DiscoverRequest):
@@ -376,10 +449,134 @@ def chat(
 
     uses_uploads = bool(request.document_ids) or bool(request.mode)
     auth_user: AuthUser | None = None
-    if uses_uploads or settings.AUTH_REQUIRED:
+
+    # Deterministic PDF→Excel short-circuit — zero OpenAI tokens.
+    from app.conversion.intent import detect_conversion_intent
+
+    if settings.PDF_CONVERSION_ENABLED and detect_conversion_intent(request.question):
+        from app.document_intelligence.auth import (
+            ensure_local_dev_user,
+            resolve_user_from_api_key,
+        )
+        from app.conversion.job_service import (
+            create_conversion_job,
+            enqueue_conversion_job,
+            serialize_job,
+        )
+        from app.models.uploaded_document import UploadedDocument
+
+        if authorization and authorization.lower().startswith("bearer "):
+            raw = authorization.split(None, 1)[1].strip()
+            auth_user = resolve_user_from_api_key(session, raw)
+        elif settings.AUTH_REQUIRED:
+            raise HTTPException(
+                status_code=401,
+                detail="Authorization Bearer API key required.",
+            )
+        else:
+            auth_user = ensure_local_dev_user(session)
+
+        if not request.document_ids:
+            return {
+                "mode": "write" if not request.dry_run else "dry_run",
+                "database_writes": False,
+                "question": request.question,
+                "hit_count": 0,
+                "hits": [],
+                "answer": (
+                    "Attach exactly one PDF, then ask me to convert it to Excel. "
+                    "No OpenAI conversion is used — conversion runs locally."
+                ),
+                "grounded": False,
+                "sources": [],
+                "web_sources": [],
+                "answer_type": "pdf_conversion",
+                "answer_source": "pdf_conversion",
+                "route": "pdf_conversion",
+                "warnings": ["missing_pdf_attachment"],
+            }
+
+        pdf_ids: list[int] = []
+        for did in request.document_ids:
+            require_document_access(
+                session,
+                auth_user.id,
+                did,
+                conversation_id=request.conversation_id,
+            )
+            doc = session.get(UploadedDocument, did)
+            if doc is None:
+                continue
+            name = (doc.original_filename or "").lower()
+            mime = (doc.mime_type or "").lower()
+            if name.endswith(".pdf") or mime == "application/pdf":
+                if doc.classification != "conversion_output":
+                    pdf_ids.append(did)
+        if len(pdf_ids) != 1:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "Conversion requires exactly one PDF document id "
+                    f"(received {len(pdf_ids)} PDF source(s))."
+                ),
+            )
+        if request.dry_run:
+            return {
+                "mode": "dry_run",
+                "database_writes": False,
+                "question": request.question,
+                "hit_count": 0,
+                "hits": [],
+                "answer": "Dry run: would start local PDF→Excel conversion.",
+                "route": "pdf_conversion",
+                "answer_type": "pdf_conversion",
+                "answer_source": "pdf_conversion",
+                "warnings": [],
+                "source_document_id": pdf_ids[0],
+            }
+        source = session.get(UploadedDocument, pdf_ids[0])
+        assert source is not None
+        job, created = create_conversion_job(
+            session,
+            owner_user_id=auth_user.id,
+            source_document=source,
+            conversation_id=request.conversation_id,
+            client_id=request.client_id or source.client_id,
+        )
+        session.commit()
+        if created or not job.celery_task_id:
+            enqueue_conversion_job(session, job)
+        payload = serialize_job(job, session)
+        return {
+            "mode": "write",
+            "database_writes": True,
+            "question": request.question,
+            "hit_count": 0,
+            "hits": [],
+            "answer": "Your PDF conversion has started.",
+            "grounded": False,
+            "sources": [],
+            "web_sources": [],
+            "answer_type": "pdf_conversion",
+            "answer_source": "pdf_conversion",
+            "route": "pdf_conversion",
+            "warnings": [],
+            "conversion_job_id": job.id,
+            "conversion": payload,
+            "created_conversion_job": created,
+        }
+
+    # Identity required for uploads, AUTH_REQUIRED, or firm conversation memory.
+    # Possession of conversation_id alone is never enough for load/persist.
+    needs_identity = (
+        uses_uploads
+        or settings.AUTH_REQUIRED
+        or request.conversation_id is not None
+    )
+    if needs_identity:
         # Bearer required when AUTH_REQUIRED. When AUTH_REQUIRED is false,
-        # fall back to the stable local-dev user so chat+upload works without
-        # pasting a cak_ key in the UI (ownership still scoped to that user).
+        # fall back to the stable local-dev user so chat+upload / memory works
+        # without pasting a cak_ key (ownership still scoped to that user).
         from app.document_intelligence.auth import (
             ensure_local_dev_user,
             resolve_user_from_api_key,
@@ -393,7 +590,7 @@ def chat(
                 status_code=401,
                 detail="Authorization Bearer API key required.",
             )
-        elif uses_uploads:
+        else:
             auth_user = ensure_local_dev_user(session)
 
     # Document Intelligence modes — upload collection only (firm path untouched).
@@ -520,11 +717,82 @@ def chat(
             }
         return payload
 
+    cache_hit = None
     try:
         history_payload = [
             {"role": item.role, "content": item.content}
             for item in (request.history or [])
         ]
+        # Optional server-side memory merge when conversation_id is present.
+        # Fail closed: authenticated owner only (UUID is not proof of ownership).
+        if request.conversation_id is not None:
+            from sqlalchemy.exc import SQLAlchemyError
+
+            from app.chat.memory import (
+                load_persisted_history,
+                merge_history,
+                persist_turn,
+            )
+
+            if auth_user is None:
+                raise HTTPException(
+                    status_code=401,
+                    detail="Authorization Bearer API key required.",
+                )
+            try:
+                persisted = load_persisted_history(
+                    session,
+                    request.conversation_id,
+                    user_id=auth_user.id,
+                )
+            except HTTPException:
+                # Preserve 401/403/404 from ownership helpers.
+                raise
+            except SQLAlchemyError as exc:
+                # DB failures must not be misrepresented as missing conversations.
+                logger.exception(
+                    "conversation history load failed conversation_id=%s",
+                    request.conversation_id,
+                )
+                raise HTTPException(
+                    status_code=503,
+                    detail="Conversation store unavailable.",
+                ) from exc
+            history_payload = merge_history(history_payload, persisted)
+
+        # Exact-match cache (skipped for debug / uploads / when disabled).
+        cache_hit = None
+        if (
+            settings.CHAT_CACHE_ENABLED
+            and not request.debug
+            and not uses_uploads
+        ):
+            from app.chat.cache import cache_key, get_cached_answer, set_cached_answer
+
+            key = cache_key(
+                request.question,
+                limit=request.limit,
+                history=history_payload,
+                conversation_id=(
+                    str(request.conversation_id)
+                    if request.conversation_id is not None
+                    else None
+                ),
+            )
+            cached = get_cached_answer(key)
+            if cached:
+                cached = {
+                    **cached,
+                    "mode": "write",
+                    "database_writes": False,
+                    "question": request.question,
+                    "hits": [],
+                    "cache_hit": True,
+                    "latency_ms": cached.get("latency_ms") or 0,
+                }
+                return cached
+            cache_hit = key
+
         result = answer_question(
             request.question,
             limit=request.limit,
@@ -555,13 +823,118 @@ def chat(
         "usage": result.get("usage"),
         "latency_ms": result.get("latency_ms"),
         "retrieval_skipped": result.get("retrieval_skipped"),
+        "cache_hit": False,
     }
     # Optional D4 field — older clients ignore unknown keys safely.
     if result.get("domain_context") is not None:
         response["domain_context"] = result["domain_context"]
     if "debug" in result:
         response["debug"] = result["debug"]
+
+    if request.conversation_id is not None:
+        from sqlalchemy.exc import SQLAlchemyError
+
+        from app.chat.memory import persist_turn
+
+        if auth_user is None:
+            raise HTTPException(
+                status_code=401,
+                detail="Authorization Bearer API key required.",
+            )
+        try:
+            persist_turn(
+                session,
+                conversation_id=request.conversation_id,
+                role="user",
+                content=request.question,
+                user_id=auth_user.id,
+                client_turn_id=request.client_turn_id,
+            )
+            persist_turn(
+                session,
+                conversation_id=request.conversation_id,
+                role="assistant",
+                content=str(response.get("answer") or ""),
+                user_id=auth_user.id,
+                client_turn_id=request.client_turn_id,
+            )
+        except HTTPException:
+            raise
+        except SQLAlchemyError as exc:
+            logger.exception(
+                "conversation persist failed conversation_id=%s",
+                request.conversation_id,
+            )
+            raise HTTPException(
+                status_code=503,
+                detail="Conversation store unavailable.",
+            ) from exc
+
+    if cache_hit and settings.CHAT_CACHE_ENABLED and not request.debug:
+        from app.chat.cache import set_cached_answer
+
+        set_cached_answer(cache_hit, response)
+
     return response
+
+
+@app.post("/chat/stream")
+def chat_stream(request: ChatRequest):
+    """SSE streaming wrapper. Emits answer tokens after full generation.
+
+    Firm grounding still completes before tokens are streamed (safe).
+    Non-stream clients should keep using POST /chat.
+    """
+    from fastapi.responses import StreamingResponse
+    import json as _json
+
+    if not settings.CHAT_STREAMING_ENABLED:
+        raise HTTPException(status_code=400, detail="Streaming disabled.")
+
+    def _gen():
+        # Reuse non-stream path for correctness; stream the finished answer.
+        # This improves time-to-first-byte for clients that paint progressively
+        # without changing grounding behaviour.
+        try:
+            # Local call of chat() would recurse; invoke answer path directly.
+            history_payload = [
+                {"role": item.role, "content": item.content}
+                for item in (request.history or [])
+            ]
+            result = answer_question(
+                request.question,
+                limit=request.limit,
+                history=history_payload,
+                debug=False,
+            )
+        except ValueError as exc:
+            yield f"event: error\ndata: {_json.dumps({'detail': str(exc)})}\n\n"
+            return
+
+        answer = str(result.get("answer") or "")
+        meta = {
+            "route": result.get("route"),
+            "grounded": result.get("grounded"),
+            "usage": result.get("usage"),
+            "latency_ms": result.get("latency_ms"),
+            "sources": result.get("sources") or [],
+            "confidence": result.get("confidence"),
+        }
+        yield f"event: meta\ndata: {_json.dumps(meta, default=str)}\n\n"
+        # Chunk roughly by words for progressive UI paint.
+        words = answer.split(" ")
+        buf: list[str] = []
+        for w in words:
+            buf.append(w)
+            if len(buf) >= 8:
+                chunk = " ".join(buf) + " "
+                buf = []
+                yield f"event: token\ndata: {_json.dumps({'text': chunk})}\n\n"
+        if buf:
+            yield f"event: token\ndata: {_json.dumps({'text': ' '.join(buf)})}\n\n"
+        yield f"event: done\ndata: {_json.dumps({'ok': True})}\n\n"
+
+    return StreamingResponse(_gen(), media_type="text/event-stream")
 
 
 @app.post("/ingest/run")

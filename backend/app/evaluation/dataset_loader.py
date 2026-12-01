@@ -16,6 +16,7 @@ DATASET_FILES: dict[str, str] = {
     "calculation": "calculation_cases.json",
     "multilingual": "multilingual_cases.json",
     "safety": "safety_cases.json",
+    "conversational": "conversational_cases.json",
 }
 
 

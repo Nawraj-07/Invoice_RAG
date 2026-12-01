@@ -40,6 +40,22 @@ def cascade_delete_uploaded_document(session: Session, document_id: int) -> dict
 
     delete_document_files(user_id, document_id)
 
+    try:
+        from app.models.conversion_job import ConversationMessageAttachment, ConversionJob
+
+        session.query(ConversationMessageAttachment).filter(
+            ConversationMessageAttachment.uploaded_document_id == document_id
+        ).delete(synchronize_session=False)
+        # Clear output FK then delete jobs that used this doc as source
+        session.query(ConversionJob).filter(
+            ConversionJob.output_document_id == document_id
+        ).update({ConversionJob.output_document_id: None}, synchronize_session=False)
+        session.query(ConversionJob).filter(
+            ConversionJob.source_document_id == document_id
+        ).delete(synchronize_session=False)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Conversion cleanup failed for %s: %s", document_id, exc)
+
     session.query(ConversationDocument).filter(
         ConversationDocument.uploaded_document_id == document_id
     ).delete(synchronize_session=False)

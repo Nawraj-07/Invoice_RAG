@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, UploadFile
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -24,8 +25,9 @@ from app.document_intelligence.auth import (
     get_db,
     require_user,
 )
+from app.document_intelligence.malware import scan_file
 from app.document_intelligence.retention import cascade_delete_uploaded_document, enforce_expiry_on_access
-from app.document_intelligence.storage import store_upload
+from app.document_intelligence.storage import resolve_stored_path, store_upload
 from app.document_intelligence.validation import validate_batch_limits, validate_upload
 from app.models.client import Client, ClientMember
 from app.models.conversation import Conversation
@@ -225,6 +227,7 @@ def _serialize_doc(doc: UploadedDocument) -> dict:
     return {
         "id": doc.id,
         "scope": doc.scope,
+        "processing_mode": getattr(doc, "processing_mode", None) or "di",
         "client_id": doc.client_id,
         "original_filename": doc.original_filename,
         "mime_type": doc.mime_type,
@@ -238,18 +241,30 @@ def _serialize_doc(doc: UploadedDocument) -> dict:
     }
 
 
+def _normalize_processing_mode(raw: str | None) -> str:
+    mode = (raw or "di").strip().lower()
+    if mode not in {"di", "conversion", "both"}:
+        raise HTTPException(
+            status_code=400,
+            detail="processing_mode must be di, conversion, or both",
+        )
+    return mode
+
+
 @router.post("/documents/upload")
 async def upload_documents(
     files: Annotated[list[UploadFile], File()],
     scope: Annotated[str, Form()] = "chat",
     client_id: Annotated[int | None, Form()] = None,
     conversation_id: Annotated[uuid.UUID | None, Form()] = None,
+    processing_mode: Annotated[str, Form()] = "di",
     user: AuthUser = Depends(require_user),
     session: Session = Depends(get_db),
 ):
     scope = (scope or "chat").lower()
     if scope not in {"chat", "client"}:
         raise HTTPException(status_code=400, detail="scope must be chat or client")
+    mode = _normalize_processing_mode(processing_mode)
     if not files:
         raise HTTPException(status_code=400, detail="No files provided")
 
@@ -288,10 +303,19 @@ async def upload_documents(
         if not result.ok:
             raise HTTPException(status_code=400, detail=f"{filename}: {result.error}")
 
+        if mode in {"conversion", "both"}:
+            lower = filename.lower()
+            if not lower.endswith(".pdf") and result.mime_type != "application/pdf":
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"{filename}: conversion modes require a PDF.",
+                )
+
         doc = UploadedDocument(
             owner_user_id=user.id,
             client_id=client_id if scope == "client" else None,
             scope=scope,
+            processing_mode=mode,
             original_filename=filename,
             stored_path="",  # set after id
             mime_type=result.mime_type,
@@ -312,6 +336,17 @@ async def upload_documents(
         )
         doc.stored_path = str(path)
 
+        # Shared malware pre-scan before branching (malware fail blocks both paths).
+        clean, scan_error = scan_file(path)
+        if not clean:
+            doc.status = "failed"
+            doc.error_message = scan_error or "Malware scan failed"
+            session.commit()
+            raise HTTPException(
+                status_code=400,
+                detail=f"{filename}: {doc.error_message}",
+            )
+
         if scope == "chat" and conversation_id is not None:
             session.add(
                 ConversationDocument(
@@ -320,24 +355,42 @@ async def upload_documents(
                 )
             )
 
-        job = DocumentProcessingJob(
-            uploaded_document_id=doc.id,
-            stage="queue",
-            status="pending",
-            attempts=0,
-        )
-        session.add(job)
-        session.commit()
+        di_job_id = None
+        di_task_id = None
+        conversion_job_id = None
+        conversion_task_id = None
 
-        async_result = process_uploaded_document_task.delay(doc.id)
-        job.celery_task_id = async_result.id
-        session.commit()
+        if mode in {"di", "both"}:
+            job = DocumentProcessingJob(
+                uploaded_document_id=doc.id,
+                stage="queue",
+                status="pending",
+                attempts=0,
+            )
+            session.add(job)
+            session.commit()
+            async_result = process_uploaded_document_task.delay(doc.id)
+            job.celery_task_id = async_result.id
+            di_job_id = job.id
+            di_task_id = async_result.id
+            session.commit()
+        else:
+            # conversion-only: stored after clean scan; never enqueue DI.
+            # Conversion jobs start from chat /conversions — not at upload time —
+            # so attach → type "Convert to Excel" → Send is the one pathway.
+            doc.status = "stored"
+            session.commit()
+
+        # "both": store for convert AND enqueue DI; conversion still starts on chat.
+        # Do not auto-enqueue conversion on upload (avoids racing the chat UX).
 
         created.append(
             {
                 **_serialize_doc(doc),
-                "job_id": job.id,
-                "task_id": async_result.id,
+                "job_id": di_job_id,
+                "task_id": di_task_id,
+                "conversion_job_id": conversion_job_id,
+                "conversion_task_id": conversion_task_id,
             }
         )
 
@@ -448,6 +501,96 @@ def delete_document(
         raise HTTPException(status_code=403, detail="Not authorised to delete.")
     result = cascade_delete_uploaded_document(session, document_id)
     return result
+
+
+@router.get("/documents/{document_id}/download")
+def download_document(
+    document_id: int,
+    user: AuthUser = Depends(require_user),
+    session: Session = Depends(get_db),
+):
+    doc = require_document_access(session, user.id, document_id)
+    if enforce_expiry_on_access(session, doc):
+        raise HTTPException(status_code=410, detail="Document has expired.")
+    try:
+        path = resolve_stored_path(doc.stored_path)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="File missing from storage.")
+    return FileResponse(
+        path=path,
+        media_type=doc.mime_type or "application/octet-stream",
+        filename=doc.original_filename,
+    )
+
+
+@router.post("/documents/{document_id}/promote-to-di")
+def promote_document_to_di(
+    document_id: int,
+    user: AuthUser = Depends(require_user),
+    session: Session = Depends(get_db),
+):
+    """Explicit action: enqueue existing stored file into Document Intelligence."""
+    from app.tasks import process_uploaded_document_task
+
+    doc = require_document_access(session, user.id, document_id)
+    if enforce_expiry_on_access(session, doc):
+        raise HTTPException(status_code=410, detail="Document has expired.")
+    if doc.classification == "conversion_output":
+        # Allow promoting Excel into DI for Q&A — reuse file, no re-upload.
+        pass
+    if doc.status == "ready":
+        return {
+            "document": _serialize_doc(doc),
+            "promoted": False,
+            "reason": "already_ready",
+        }
+    if doc.status in {"validating", "processing"}:
+        return {
+            "document": _serialize_doc(doc),
+            "promoted": False,
+            "reason": "already_processing",
+        }
+    if doc.status == "failed" and not doc.stored_path:
+        raise HTTPException(status_code=400, detail="Document has no stored file.")
+
+    running = (
+        session.query(DocumentProcessingJob)
+        .filter(
+            DocumentProcessingJob.uploaded_document_id == document_id,
+            DocumentProcessingJob.status.in_(["pending", "running"]),
+        )
+        .first()
+    )
+    if running is not None:
+        return {
+            "document": _serialize_doc(doc),
+            "promoted": False,
+            "reason": "job_in_flight",
+            "job_id": running.id,
+        }
+
+    job = DocumentProcessingJob(
+        uploaded_document_id=doc.id,
+        stage="queue",
+        status="pending",
+        attempts=0,
+    )
+    session.add(job)
+    # Keep processing_mode audit trail; promotion is explicit DI enqueue.
+    if doc.processing_mode == "conversion":
+        doc.processing_mode = "both"
+    session.commit()
+    async_result = process_uploaded_document_task.delay(doc.id)
+    job.celery_task_id = async_result.id
+    session.commit()
+    return {
+        "document": _serialize_doc(doc),
+        "promoted": True,
+        "job_id": job.id,
+        "task_id": async_result.id,
+    }
 
 
 @router.post("/documents/report")

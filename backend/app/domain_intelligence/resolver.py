@@ -193,6 +193,47 @@ def _prior_user_text(history: list[dict] | None) -> str | None:
     return None
 
 
+def _inheritance_prior_text(
+    *,
+    history: list[dict] | None,
+    question: str,
+    conversation_label: str | None,
+    conversation_confidence: str | None,
+    antecedent_text: str | None,
+) -> tuple[str | None, str]:
+    """Decide which prior text (if any) may boost domain scores (P3-G).
+
+    Returns ``(prior_text, policy_reason)``. Explicit current-query scoring
+    always runs first; this only gates the weak follow-up boost.
+    """
+    label = (conversation_label or "").strip().lower()
+    conf = (conversation_confidence or "").strip().lower()
+    ant = (antecedent_text or "").strip() or None
+
+    # related_independent / new → never inherit prior domain via boost.
+    if label in {"related_independent", "new"}:
+        return None, f"no_inherit:{label or 'new'}"
+
+    # High-confidence follow-up / topic-return → inherit selected antecedent.
+    if label in {"followup", "topic_return"} and conf == "high":
+        prior = ant or _prior_user_text(history)
+        if prior:
+            return prior, f"inherit:{label}_antecedent"
+        return None, f"no_prior:{label}"
+
+    # Classification absent (legacy callers) → prior heuristic.
+    if not label and history and _followup_boost_eligible(question):
+        prior = _prior_user_text(history)
+        if prior:
+            return prior, "inherit:legacy_followup_boost"
+        return None, "no_prior:legacy"
+
+    # Medium/low followup or unlabeled non-eligible → do not boost.
+    if label:
+        return None, f"no_inherit:{label}_{conf or 'unknown'}"
+    return None, "no_inherit:default"
+
+
 class DomainTopicResolver:
     """Resolve domain + topic from enabled D2 packs."""
 
@@ -204,6 +245,9 @@ class DomainTopicResolver:
         question: str,
         *,
         history: list[dict] | None = None,
+        conversation_label: str | None = None,
+        conversation_confidence: str | None = None,
+        antecedent_text: str | None = None,
     ) -> DomainResolution:
         cleaned = (question or "").strip()
         lang = detect_language(cleaned)
@@ -223,22 +267,27 @@ class DomainTopicResolver:
             )
 
         scores = self._score_all(cleaned, packs)
-        if history and _followup_boost_eligible(cleaned):
-            prior = _prior_user_text(history)
-            if prior and prior.strip().lower() != cleaned.lower():
-                prior_scores = self._score_all(prior, packs)
-                if prior_scores:
-                    top_prior = prior_scores[0]
-                    boost = float(settings.DOMAIN_RESOLVER_FOLLOWUP_BOOST)
-                    for s in scores:
-                        if (
-                            s.pack.id == top_prior.pack.id
-                            and s.topic.id == top_prior.topic.id
-                        ):
-                            s.score += boost
-                            s.matched_keywords.append("(follow_up_context)")
-                            break
-                    scores.sort(key=lambda x: x.score, reverse=True)
+        prior, _inherit_reason = _inheritance_prior_text(
+            history=history,
+            question=cleaned,
+            conversation_label=conversation_label,
+            conversation_confidence=conversation_confidence,
+            antecedent_text=antecedent_text,
+        )
+        if prior and prior.strip().lower() != cleaned.lower():
+            prior_scores = self._score_all(prior, packs)
+            if prior_scores:
+                top_prior = prior_scores[0]
+                boost = float(settings.DOMAIN_RESOLVER_FOLLOWUP_BOOST)
+                for s in scores:
+                    if (
+                        s.pack.id == top_prior.pack.id
+                        and s.topic.id == top_prior.topic.id
+                    ):
+                        s.score += boost
+                        s.matched_keywords.append("(follow_up_context)")
+                        break
+                scores.sort(key=lambda x: x.score, reverse=True)
 
         # Drop disabled topics (already skipped) and zero scores
         scores = [s for s in scores if s.score > 0]
@@ -544,6 +593,15 @@ def resolve_domain_topic(
     *,
     history: list[dict] | None = None,
     registry: DomainRegistry | None = None,
+    conversation_label: str | None = None,
+    conversation_confidence: str | None = None,
+    antecedent_text: str | None = None,
 ) -> DomainResolution:
-    """Module-level helper for tests and future D4 orchestration."""
-    return DomainTopicResolver(registry=registry).resolve(question, history=history)
+    """Module-level helper for tests and D4 orchestration."""
+    return DomainTopicResolver(registry=registry).resolve(
+        question,
+        history=history,
+        conversation_label=conversation_label,
+        conversation_confidence=conversation_confidence,
+        antecedent_text=antecedent_text,
+    )

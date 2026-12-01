@@ -10,11 +10,13 @@ from __future__ import annotations
 import logging
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from contextvars import ContextVar
 
 from qdrant_client.models import FieldCondition, Filter, MatchValue
 from sqlalchemy import select
 
+from app.chat.tokens import UsageAccumulator
 from app.core.config import settings
 from app.db import SessionLocal
 from app.ingest.embed import embed_texts
@@ -138,6 +140,7 @@ def search_chunks(
     path_ban_substrings: list[str] | None = None,
     domain_search_terms: list[str] | None = None,
     topic_id: str | None = None,
+    usage: UsageAccumulator | None = None,
 ) -> list[dict]:
     """Embed ``query`` (or ``embed_query``) and return top-k chunk hits.
 
@@ -171,36 +174,50 @@ def search_chunks(
     retrieval_query = rewrite["rewritten"]
 
     t_embed = time.perf_counter()
-    vectors = embed_texts([retrieval_query])
+    vectors = embed_texts([retrieval_query], usage=usage)
     timings["embed_ms"] = round((time.perf_counter() - t_embed) * 1000, 2)
     if not vectors:
         raise ValueError("Failed to embed query text.")
 
     candidate_limit = _candidate_limit(limit)
-
-    t_dense = time.perf_counter()
     client = get_qdrant_client()
-    results = client.search(
-        collection_name=settings.QDRANT_COLLECTION,
-        query_vector=vectors[0],
-        limit=candidate_limit,
-        with_payload=True,
-    )
-    timings["dense_ms"] = round((time.perf_counter() - t_dense) * 1000, 2)
+
+    def _run_dense():
+        t_d = time.perf_counter()
+        results_local = client.search(
+            collection_name=settings.QDRANT_COLLECTION,
+            query_vector=vectors[0],
+            limit=candidate_limit,
+            with_payload=True,
+        )
+        return results_local, round((time.perf_counter() - t_d) * 1000, 2)
+
+    def _run_fts():
+        t_f = time.perf_counter()
+        hits_local = _postgres_fts_hits(
+            retrieval_query,
+            original_query=cleaned,
+            limit=candidate_limit,
+        )
+        return hits_local, round((time.perf_counter() - t_f) * 1000, 2)
+
+    fts_hits: list[dict] = []
+    if settings.HYBRID_FTS_ENABLED and settings.RETRIEVAL_PARALLEL_DENSE_FTS:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            fut_dense = pool.submit(_run_dense)
+            fut_fts = pool.submit(_run_fts)
+            results, timings["dense_ms"] = fut_dense.result()
+            fts_hits, timings["fts_ms"] = fut_fts.result()
+    else:
+        results, timings["dense_ms"] = _run_dense()
+        if settings.HYBRID_FTS_ENABLED:
+            fts_hits, timings["fts_ms"] = _run_fts()
 
     dense_hits = [_point_to_hit(point, source="dense") for point in results]
     for i, h in enumerate(dense_hits, start=1):
         h["dense_rank"] = i
 
-    fts_hits: list[dict] = []
     if settings.HYBRID_FTS_ENABLED:
-        t_fts = time.perf_counter()
-        fts_hits = _postgres_fts_hits(
-            retrieval_query,
-            original_query=cleaned,
-            limit=candidate_limit,
-        )
-        timings["fts_ms"] = round((time.perf_counter() - t_fts) * 1000, 2)
         for i, h in enumerate(fts_hits, start=1):
             h["fts_rank"] = i
             h.setdefault("source", "fts")
@@ -412,11 +429,12 @@ def _filter_itc_offtopic_banking(query: str, hits: list[dict]) -> list[dict]:
     for hit in hits:
         path = str(hit.get("relative_path") or "").lower()
         # Hard ban: bank GN is the wrong *primary* source for GST statute Q&A
-        # even when it embeds Rule 46 / ITC excerpts.
+        # even when it embeds Rule 46 / ITC excerpts. Empty is allowed so
+        # firm→GK fallback can run without citing the bank guide.
         if "audit of banks" in path or "guidance note_audit of banks" in path:
             continue
         kept.append(hit)
-    return kept if kept else hits
+    return kept
 
 
 def _fts_identifier_tokens(english_query: str, original_query: str) -> list[str]:
