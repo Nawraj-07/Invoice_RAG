@@ -187,6 +187,35 @@ services:
       retries: 5
     restart: unless-stopped
 
+  # Portal Chatbot SSO bridge (Client Portal embeds this on :8090)
+  # Copy gateway/.env.example → gateway/.env (SUPABASE_URL + SUPABASE_ANON_KEY).
+  # Supabase / SESSION_SECRET come only from gateway/.env so empty host env
+  # does not wipe them (Compose environment: overrides env_file).
+  gateway:
+    build:
+      context: ./gateway
+    image: ca_agent-gateway:latest
+    container_name: ca_agent_gateway
+    ports:
+      - "8090:8090"
+    env_file:
+      - path: ./gateway/.env
+        required: false
+    environment:
+      DATA_DIR: /data
+      CA_AGENT_API_URL: http://api:8000
+      CA_AGENT_UI_URL: http://frontend:80
+      GATEWAY_PUBLIC_URL: ${GATEWAY_PUBLIC_URL:-http://localhost:8090}
+      PORTAL_ORIGINS: ${PORTAL_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,https://capractice.ai,https://www.capractice.ai}
+    volumes:
+      - gateway_data:/data
+    depends_on:
+      api:
+        condition: service_healthy
+      frontend:
+        condition: service_started
+    restart: unless-stopped
+
 volumes:
   postgres_storage:
     external: true
@@ -196,3 +225,5 @@ volumes:
     name: rag_bot_qdrant_storage
   uploads_storage:
     name: ca_agent_uploads_storage
+  gateway_data:
+    name: ca_agent_gateway_data

@@ -642,6 +642,20 @@ export default function App() {
         onNavigate={goToRoute}
         onToggleCollapse={() => setCollapsed((value) => !value)}
         onCloseMobile={() => setMobileOpen(false)}
+        conversations={conversations}
+        activeId={activeId}
+        attachments={attachments}
+        attachError={attachError}
+        uploading={uploading}
+        loading={loading}
+        onNewChat={startNewChat}
+        onSelectConversation={(id) => {
+          setActiveId(id);
+          setAttachments([]);
+          setAttachError(null);
+        }}
+        onDeleteConversation={onDelete}
+        onUploadFiles={(files) => void handleAttachFiles(files)}
       />
 
       <div className="main">
@@ -695,23 +709,7 @@ export default function App() {
             />
           </div>
         ) : (
-          <ChatWorkspace
-            conversations={conversations}
-            activeId={activeId}
-            attachments={attachments}
-            attachError={attachError}
-            uploading={uploading}
-            loading={loading}
-            onNewChat={startNewChat}
-            onSelectConversation={(id) => {
-              setActiveId(id);
-              setAttachments([]);
-              setAttachError(null);
-              goToRoute("chat");
-            }}
-            onDeleteConversation={onDelete}
-            onUploadFiles={(files) => void handleAttachFiles(files)}
-          >
+          <ChatWorkspace>
             <FileDropzone
               className={[
                 "stage",

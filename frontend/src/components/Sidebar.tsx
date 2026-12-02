@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 
 import type { AppRoute } from "../routing";
+import type { Conversation } from "../types";
+import type { AttachmentItem } from "../uploadConfig";
+import { ChatRailPanels } from "./ChatRailPanels";
 
 type Props = {
   collapsed: boolean;
@@ -9,6 +12,16 @@ type Props = {
   onNavigate: (route: AppRoute) => void;
   onToggleCollapse: () => void;
   onCloseMobile: () => void;
+  conversations: Conversation[];
+  activeId: string | null;
+  attachments: AttachmentItem[];
+  attachError: string | null;
+  uploading: boolean;
+  loading: boolean;
+  onNewChat: () => void;
+  onSelectConversation: (id: string) => void;
+  onDeleteConversation: (id: string) => void;
+  onUploadFiles: (files: File[]) => void;
 };
 
 function NavIcon({
@@ -41,6 +54,16 @@ export function Sidebar({
   onNavigate,
   onToggleCollapse,
   onCloseMobile,
+  conversations,
+  activeId,
+  attachments,
+  attachError,
+  uploading,
+  loading,
+  onNewChat,
+  onSelectConversation,
+  onDeleteConversation,
+  onUploadFiles,
 }: Props) {
   function go(route: AppRoute) {
     onNavigate(route);
@@ -145,6 +168,26 @@ export function Sidebar({
               {!collapsed ? <span>PDF-Xcel</span> : null}
             </button>
           </nav>
+
+          <ChatRailPanels
+            collapsed={collapsed}
+            conversations={conversations}
+            activeId={activeId}
+            attachments={attachments}
+            attachError={attachError}
+            uploading={uploading}
+            loading={loading}
+            onNewChat={() => {
+              onNewChat();
+              go("chat");
+            }}
+            onSelectConversation={(id) => {
+              onSelectConversation(id);
+              go("chat");
+            }}
+            onDeleteConversation={onDeleteConversation}
+            onUploadFiles={onUploadFiles}
+          />
         </div>
 
         <div className="sidebar-bottom">

@@ -1441,3 +1441,31 @@ button, textarea { font: inherit; }
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
+
+/* History/KB lives in the sidebar under PDF-Xcel — chat pane is full width */
+.chat-workspace-body--single {
+  display: flex;
+  grid-template-columns: none;
+}
+.chat-workspace-body--single .chat-pane {
+  width: 100%;
+  min-width: 0;
+}
+.sidebar-chat-rail {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+.sidebar-chat-rail .chat-rail-section:first-child {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.sidebar--collapsed .sidebar-chat-rail {
+  display: none;
+}
