@@ -1,0 +1,12 @@
+{
+  "run_id": "20261201T061558Z",
+  "live": false,
+  "summary": {
+    "skipped": true,
+    "reason": "pass --live-retrieval"
+  },
+  "pipelines": [],
+  "notes": [
+    "Ablation requires live Qdrant/Postgres. Defaults unchanged."
+  ]
+}

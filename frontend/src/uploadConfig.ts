@@ -48,6 +48,11 @@ export type LocalFilePhase =
   | "failed"
   | "rejected";
 
+/** Statuses that allow chat send (DI ready or conversion-only stored). */
+export function isSendReadyPhase(phase: LocalFilePhase): boolean {
+  return phase === "ready";
+}
+
 export type AttachmentItem = {
   localId: string;
   file?: File;
@@ -102,6 +107,7 @@ export function shrinkPreviewToDataUrl(
 /** Snapshot ready composer attachments into message history (no re-upload). */
 export async function snapshotReadyAttachments(
   items: AttachmentItem[],
+  options?: { includeFailedPdfsForConversion?: boolean },
 ): Promise<
   Array<{
     documentId: number;
@@ -111,9 +117,23 @@ export async function snapshotReadyAttachments(
     previewDataUrl?: string;
   }>
 > {
-  const ready = items.filter(
-    (a) => a.phase === "ready" && typeof a.documentId === "number",
+  const includeFailedPdfsForConversion = Boolean(
+    options?.includeFailedPdfsForConversion,
   );
+  const ready = items.filter((a) => {
+    if (typeof a.documentId !== "number") return false;
+    // DI ready / conversion stored
+    if (a.phase === "ready" || a.status === "stored") return true;
+    // PDF still usable for local conversion even if DI embed failed
+    if (
+      includeFailedPdfsForConversion &&
+      a.phase === "failed" &&
+      a.extension === ".pdf"
+    ) {
+      return true;
+    }
+    return false;
+  });
   const out: Array<{
     documentId: number;
     name: string;
@@ -199,7 +219,8 @@ export function validateLocalFiles(files: File[]): {
 
 export function mapBackendStatusToPhase(status: string): LocalFilePhase {
   const s = (status || "").toLowerCase();
-  if (s === "ready") return "ready";
+  // conversion-only after clean scan — usable for convert requests without DI embed
+  if (s === "ready" || s === "stored") return "ready";
   if (s === "failed" || s === "expired") return "failed";
   if (s === "uploaded") return "uploaded";
   if (s === "validating" || s === "processing") return "processing";

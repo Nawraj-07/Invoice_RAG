@@ -23,6 +23,7 @@ type Props = {
   sticky?: boolean;
   readyCount?: number;
   attachDisabled?: boolean;
+  conversionIntent?: boolean;
 };
 
 export function MessageComposer({
@@ -38,6 +39,7 @@ export function MessageComposer({
   sticky = false,
   readyCount = 0,
   attachDisabled = false,
+  conversionIntent = false,
 }: Props) {
   const ref = useRef<HTMLTextAreaElement>(null);
 
@@ -73,6 +75,7 @@ export function MessageComposer({
             onRemoveFromChat={onRemoveFromChat}
             onDeleteUploaded={onDeleteUploaded}
             variant="inline"
+            conversionIntent={conversionIntent}
           />
         ) : null}
 
@@ -92,7 +95,7 @@ export function MessageComposer({
               onChange(event.target.value)
             }
             onKeyDown={onKeyDown}
-            placeholder="Ask anything about accounting, finance, audit..."
+            placeholder="Ask about tax, audit, or draft a client email..."
             rows={1}
             disabled={loading}
             aria-label="Message"
@@ -137,10 +140,14 @@ export function MessageComposer({
         </div>
       </div>
       <p className="composer-hint">
-        {readyCount > 0
-          ? `${readyCount} ready attachment${readyCount === 1 ? "" : "s"} · `
+        {conversionIntent
+          ? "PDF→Excel runs locally (no OpenAI embeddings) · Attach PDF · Send to convert"
+          : readyCount > 0
+            ? `${readyCount} ready attachment${readyCount === 1 ? "" : "s"} · `
+            : ""}
+        {!conversionIntent
+          ? "Paperclip to attach · Enter to send · Shift+Enter for a new line"
           : ""}
-        Paperclip to attach · Enter to send · Shift+Enter for a new line
       </p>
     </form>
   );

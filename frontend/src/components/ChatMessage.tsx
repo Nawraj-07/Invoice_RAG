@@ -59,6 +59,9 @@ export function ChatMessage({ message, onRetry, anchorRef }: Props) {
                 __html: formatAnswerHtml(message.content),
               }}
             />
+            {attachments.length ? (
+              <MessageAttachments items={attachments} />
+            ) : null}
             {message.meta ? <SourceReferences meta={message.meta} /> : null}
             <div className="bubble-actions">
               <button type="button" className="ghost-btn" onClick={() => void copy()}>

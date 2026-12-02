@@ -1,9 +1,12 @@
 import { API_URL } from "./apiConfig";
 import { authHeaders, getApiKey } from "./auth";
 
+export type ProcessingMode = "di" | "conversion" | "both";
+
 export type UploadedDocument = {
   id: number;
   scope: string;
+  processing_mode?: ProcessingMode | string;
   client_id?: number | null;
   original_filename: string;
   mime_type: string;
@@ -16,6 +19,8 @@ export type UploadedDocument = {
   created_at?: string | null;
   job_id?: number;
   task_id?: string;
+  conversion_job_id?: number | null;
+  conversion_task_id?: string | null;
 };
 
 export type DocumentDetails = {
@@ -88,11 +93,13 @@ export function uploadDocumentsWithProgress(options: {
   scope: "chat" | "client";
   conversationId?: string | null;
   clientId?: number | null;
+  processingMode?: ProcessingMode;
   onProgress?: (percent: number) => void;
 }): Promise<UploadedDocument[]> {
   const form = new FormData();
   for (const file of options.files) form.append("files", file);
   form.append("scope", options.scope);
+  form.append("processing_mode", options.processingMode || "di");
   if (options.scope === "chat" && options.conversationId) {
     form.append("conversation_id", options.conversationId);
   }
@@ -148,6 +155,7 @@ export async function uploadDocuments(options: {
   scope: "chat" | "client";
   conversationId?: string | null;
   clientId?: number | null;
+  processingMode?: ProcessingMode;
   onProgress?: (percent: number) => void;
 }): Promise<UploadedDocument[]> {
   return uploadDocumentsWithProgress({
@@ -155,8 +163,20 @@ export async function uploadDocuments(options: {
     scope: options.scope,
     conversationId: options.conversationId,
     clientId: options.clientId,
+    processingMode: options.processingMode,
     onProgress: options.onProgress,
   });
+}
+
+export async function promoteDocumentToDi(
+  documentId: number,
+): Promise<{ promoted: boolean; reason?: string }> {
+  const response = await fetch(`${API_URL}/documents/${documentId}/promote-to-di`, {
+    method: "POST",
+    headers: authHeaders(),
+  });
+  if (!response.ok) throw new Error(await parseError(response));
+  return response.json();
 }
 
 export async function deleteDocument(id: number): Promise<void> {

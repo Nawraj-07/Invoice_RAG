@@ -1,28 +1,52 @@
-import type { Conversation } from "../types";
+import type { ReactNode } from "react";
+
+import type { AppRoute } from "../routing";
 
 type Props = {
-  conversations: Conversation[];
-  activeId: string | null;
   collapsed: boolean;
   mobileOpen: boolean;
-  onNewChat: () => void;
-  onSelect: (id: string) => void;
-  onDelete: (id: string) => void;
+  activeRoute: AppRoute;
+  onNavigate: (route: AppRoute) => void;
   onToggleCollapse: () => void;
   onCloseMobile: () => void;
 };
 
+function NavIcon({
+  children,
+  title,
+}: {
+  children: ReactNode;
+  title: string;
+}) {
+  return (
+    <svg
+      className="nav-icon"
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <title>{title}</title>
+      {children}
+    </svg>
+  );
+}
+
+/** Slim app nav for real routes only — portal chrome lives in the client portal. */
 export function Sidebar({
-  conversations,
-  activeId,
   collapsed,
   mobileOpen,
-  onNewChat,
-  onSelect,
-  onDelete,
+  activeRoute,
+  onNavigate,
   onToggleCollapse,
   onCloseMobile,
 }: Props) {
+  function go(route: AppRoute) {
+    onNavigate(route);
+    onCloseMobile();
+  }
+
   return (
     <>
       {mobileOpen ? (
@@ -37,6 +61,7 @@ export function Sidebar({
       <aside
         className={[
           "sidebar",
+          "sidebar--app",
           collapsed ? "sidebar--collapsed" : "",
           mobileOpen ? "sidebar--mobile-open" : "",
         ]
@@ -60,58 +85,72 @@ export function Sidebar({
             </button>
           </div>
 
-          <button type="button" className="new-chat-btn" onClick={onNewChat}>
-            <span className="plus">+</span>
-            {!collapsed ? <span>New chat</span> : null}
-          </button>
+          <nav className="sidebar-nav" aria-label="Primary">
+            <button
+              type="button"
+              className={[
+                "sidebar-nav-item",
+                activeRoute === "chat" ? "sidebar-nav-item--active" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              onClick={() => go("chat")}
+              title="Chatbot"
+            >
+              <NavIcon title="Chatbot">
+                <path
+                  fill="currentColor"
+                  d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-4 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"
+                />
+              </NavIcon>
+              {!collapsed ? <span>Chatbot</span> : null}
+            </button>
+            <button
+              type="button"
+              className={[
+                "sidebar-nav-item",
+                activeRoute === "documents" ? "sidebar-nav-item--active" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              onClick={() => go("documents")}
+              title="Documents"
+            >
+              <NavIcon title="Documents">
+                <path
+                  fill="currentColor"
+                  d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5z"
+                />
+              </NavIcon>
+              {!collapsed ? <span>Documents</span> : null}
+            </button>
+            <button
+              type="button"
+              className={[
+                "sidebar-nav-item",
+                activeRoute === "pdf-xcel" ? "sidebar-nav-item--active" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              onClick={() => go("pdf-xcel")}
+              title="PDF-Xcel"
+              data-testid="nav-pdf-xcel"
+            >
+              <NavIcon title="PDF-Xcel">
+                <path
+                  fill="currentColor"
+                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm1 7V3.5L18.5 9H15zM8 13h8v2H8v-2zm0 4h5v2H8v-2z"
+                />
+              </NavIcon>
+              {!collapsed ? <span>PDF-Xcel</span> : null}
+            </button>
+          </nav>
         </div>
-
-        {!collapsed ? (
-          <div className="sidebar-history">
-            <div className="sidebar-heading">History</div>
-            {conversations.length === 0 ? (
-              <p className="sidebar-empty">No conversations yet</p>
-            ) : (
-              <ul className="history-items">
-                {conversations.map((item) => (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      className={[
-                        "history-item",
-                        item.id === activeId ? "history-item--active" : "",
-                      ]
-                        .filter(Boolean)
-                        .join(" ")}
-                      onClick={() => {
-                        onSelect(item.id);
-                        onCloseMobile();
-                      }}
-                      title={item.title}
-                    >
-                      <span className="history-title">{item.title}</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="history-delete"
-                      title="Delete conversation"
-                      onClick={() => onDelete(item.id)}
-                    >
-                      ×
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        ) : (
-          <div className="sidebar-history sidebar-history--collapsed" />
-        )}
 
         <div className="sidebar-bottom">
           {!collapsed ? (
             <p className="sidebar-footnote">
-              Session history stays in this browser only.
+              Chat, documents, and PDF→Excel — same features, updated chat UI.
             </p>
           ) : null}
         </div>

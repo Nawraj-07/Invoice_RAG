@@ -1,4 +1,5 @@
 import type { MessageAttachment } from "../types";
+import { downloadDocument } from "../conversionApi";
 import {
   formatBytes,
   isImageExtension,
@@ -50,6 +51,15 @@ export function MessageAttachments({ items }: Props) {
               <span className="msg-attach-name">{item.name}</span>
               <span className="msg-attach-meta">{formatBytes(item.size)}</span>
             </span>
+            {item.downloadable ? (
+              <button
+                type="button"
+                className="ghost-btn msg-attach-download"
+                onClick={() => void downloadDocument(item.documentId, item.name)}
+              >
+                Download
+              </button>
+            ) : null}
           </li>
         );
       })}

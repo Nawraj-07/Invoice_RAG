@@ -12,6 +12,8 @@ type Props = {
   onDeleteUploaded?: (localId: string) => void;
   /** Compact chips inside the composer (default). */
   variant?: "inline" | "panel";
+  /** When true, PDFs with a server id are treated as ready for local Excel conversion. */
+  conversionIntent?: boolean;
 };
 
 function typeLabel(name: string): string {
@@ -34,6 +36,7 @@ export function AttachmentPreview({
   onRemoveFromChat,
   onDeleteUploaded,
   variant = "inline",
+  conversionIntent = false,
 }: Props) {
   if (!items.length) return null;
 
@@ -55,16 +58,32 @@ export function AttachmentPreview({
           const uploaded = Boolean(item.documentId);
           const showThumb =
             Boolean(item.previewUrl) && isImageExtension(item.extension);
-          const statusKey =
-            item.phase === "uploading"
+          // PDF→Excel is local: a stored/failed-DI PDF with a document id is usable.
+          const convertiblePdf =
+            conversionIntent &&
+            uploaded &&
+            item.extension === ".pdf" &&
+            item.phase !== "uploading" &&
+            item.phase !== "selected";
+          const statusKey = convertiblePdf
+            ? "ready"
+            : item.phase === "uploading"
               ? "uploading"
-              : item.status || item.phase;
+              : item.status === "stored"
+                ? "ready"
+                : item.status || item.phase;
+          const showError = Boolean(item.error) && !convertiblePdf;
           const chipClass = [
             "attach-chip",
-            item.phase === "failed" || item.phase === "rejected"
+            !convertiblePdf &&
+            (item.phase === "failed" || item.phase === "rejected")
               ? "attach-chip--error"
               : "",
-            item.phase === "ready" ? "attach-chip--ready" : "",
+            convertiblePdf ||
+            item.phase === "ready" ||
+            item.status === "stored"
+              ? "attach-chip--ready"
+              : "",
             item.phase === "uploading" || item.phase === "processing"
               ? "attach-chip--busy"
               : "",
@@ -107,8 +126,13 @@ export function AttachmentPreview({
                     />
                   </span>
                 ) : null}
-                {item.error ? (
+                {showError ? (
                   <span className="attach-chip-error">{item.error}</span>
+                ) : null}
+                {convertiblePdf && item.phase === "failed" ? (
+                  <span className="attach-chip-note">
+                    Ready to convert locally (no embeddings)
+                  </span>
                 ) : null}
               </span>
               {uploaded && onDeleteUploaded ? (

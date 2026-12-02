@@ -1,0 +1,156 @@
+{
+  "run_id": "20261201T062919Z",
+  "live": true,
+  "summary": [
+    {
+      "n": 0,
+      "name": "dense_only",
+      "flags": {
+        "HYBRID_FTS_ENABLED": false,
+        "HYBRID_RRF_ENABLED": false,
+        "RETRIEVAL_LEXICAL_RERANK_ENABLED": false,
+        "QUERY_REWRITE_ENABLED": false
+      },
+      "latency": {
+        "avg": null,
+        "median": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "n": 0
+      }
+    },
+    {
+      "n": 0,
+      "name": "dense_fts_merge",
+      "flags": {
+        "HYBRID_FTS_ENABLED": true,
+        "HYBRID_RRF_ENABLED": false,
+        "RETRIEVAL_LEXICAL_RERANK_ENABLED": true,
+        "QUERY_REWRITE_ENABLED": true
+      },
+      "latency": {
+        "avg": null,
+        "median": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "n": 0
+      }
+    },
+    {
+      "n": 0,
+      "name": "hybrid_rrf",
+      "flags": {
+        "HYBRID_FTS_ENABLED": true,
+        "HYBRID_RRF_ENABLED": true,
+        "RETRIEVAL_LEXICAL_RERANK_ENABLED": true,
+        "QUERY_REWRITE_ENABLED": true
+      },
+      "latency": {
+        "avg": null,
+        "median": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "n": 0
+      }
+    },
+    {
+      "n": 0,
+      "name": "rrf_no_rerank",
+      "flags": {
+        "HYBRID_FTS_ENABLED": true,
+        "HYBRID_RRF_ENABLED": true,
+        "RETRIEVAL_LEXICAL_RERANK_ENABLED": false,
+        "QUERY_REWRITE_ENABLED": true
+      },
+      "latency": {
+        "avg": null,
+        "median": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "n": 0
+      }
+    }
+  ],
+  "pipelines": [
+    {
+      "n": 0,
+      "name": "dense_only",
+      "flags": {
+        "HYBRID_FTS_ENABLED": false,
+        "HYBRID_RRF_ENABLED": false,
+        "RETRIEVAL_LEXICAL_RERANK_ENABLED": false,
+        "QUERY_REWRITE_ENABLED": false
+      },
+      "latency": {
+        "avg": null,
+        "median": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "n": 0
+      }
+    },
+    {
+      "n": 0,
+      "name": "dense_fts_merge",
+      "flags": {
+        "HYBRID_FTS_ENABLED": true,
+        "HYBRID_RRF_ENABLED": false,
+        "RETRIEVAL_LEXICAL_RERANK_ENABLED": true,
+        "QUERY_REWRITE_ENABLED": true
+      },
+      "latency": {
+        "avg": null,
+        "median": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "n": 0
+      }
+    },
+    {
+      "n": 0,
+      "name": "hybrid_rrf",
+      "flags": {
+        "HYBRID_FTS_ENABLED": true,
+        "HYBRID_RRF_ENABLED": true,
+        "RETRIEVAL_LEXICAL_RERANK_ENABLED": true,
+        "QUERY_REWRITE_ENABLED": true
+      },
+      "latency": {
+        "avg": null,
+        "median": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "n": 0
+      }
+    },
+    {
+      "n": 0,
+      "name": "rrf_no_rerank",
+      "flags": {
+        "HYBRID_FTS_ENABLED": true,
+        "HYBRID_RRF_ENABLED": true,
+        "RETRIEVAL_LEXICAL_RERANK_ENABLED": false,
+        "QUERY_REWRITE_ENABLED": true
+      },
+      "latency": {
+        "avg": null,
+        "median": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "n": 0
+      }
+    }
+  ],
+  "notes": [
+    "Default production flags restored after run.",
+    "Do not promote a pipeline without mentor review of Hit@K/MRR/latency."
+  ]
+}

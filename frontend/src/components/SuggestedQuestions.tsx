@@ -1,8 +1,8 @@
 const SUGGESTIONS = [
-  "Explain GST input tax credit.",
-  "How do I calculate depreciation?",
-  "Summarise an audit observation.",
-  "Explain Section 194C in simple language.",
+  "What are the GST return filing deadlines for the current financial year?",
+  "Explain when TDS must be deducted on professional fees under Section 194J.",
+  "Draft a short professional email to a client requesting bank statements for year-end audit.",
+  "What documents are typically required for ITR filing for a salaried individual?",
 ];
 
 type Props = {
@@ -11,7 +11,7 @@ type Props = {
 
 export function SuggestedQuestions({ onPick }: Props) {
   return (
-    <div className="suggestions">
+    <div className="suggestions suggestions--portal">
       {SUGGESTIONS.map((text) => (
         <button
           key={text}

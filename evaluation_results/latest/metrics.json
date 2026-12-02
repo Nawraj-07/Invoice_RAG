@@ -1,46 +1,105 @@
 {
-  "run_id": "20261125T130635Z_a45e29ba",
-  "timestamp": "2026-11-25T13:07:00.451205+00:00",
-  "mode": "full",
+  "run_id": "20261201T061553Z_016fce84",
+  "timestamp": "2026-12-01T06:15:53.943112+00:00",
+  "mode": "smoke",
   "dataset_version": "d5_v1",
   "config": {
     "domain": null,
-    "category": "retrieval",
+    "category": null,
     "live_answers": false,
-    "live_retrieval": true,
+    "live_retrieval": false,
     "domain_intelligence_enabled": true,
     "limit": null
   },
   "totals": {
-    "total": 4,
-    "passed": 0,
+    "total": 34,
+    "passed": 34,
     "failed": 0,
-    "skipped": 4
+    "skipped": 0
   },
   "metrics": {
-    "resolver_domain_accuracy": null,
-    "resolver_topic_accuracy": null,
-    "resolver_confusion_domain": {},
-    "calculation_pass_rate": null,
+    "resolver_domain_accuracy": 1.0,
+    "resolver_topic_accuracy": 1.0,
+    "resolver_confusion_domain": {
+      "accounting": {
+        "accounting": 8
+      },
+      "audit": {
+        "audit": 2
+      },
+      "∅": {
+        "gst": 1
+      },
+      "gst": {
+        "gst": 1
+      },
+      "income_tax": {
+        "income_tax": 2
+      },
+      "company_law": {
+        "company_law": 1
+      }
+    },
+    "calculation_pass_rate": 1.0,
     "retrieval_labelled_n": 0,
     "retrieval_hit@3_avg": null,
     "retrieval_mrr_avg": null,
     "latency_ms": {
-      "avg": null,
-      "median": null,
-      "p95": null,
-      "n": 0
+      "avg": 4.28,
+      "median": 3.88,
+      "p50": 3.79,
+      "p95": 9.35,
+      "p99": 39.82,
+      "n": 34
     },
     "live_answer_token_rows": 0
   },
-  "by_domain": {},
+  "by_domain": {
+    "accounting": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "audit": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "none": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "gst": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "income_tax": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "company_law": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    }
+  },
   "by_category": {
-    "retrieval": {
-      "total": 4,
-      "passed": 0,
+    "calculation": {
+      "total": 14,
+      "passed": 14,
       "failed": 0,
-      "skipped": 4,
-      "pass_rate": null
+      "skipped": 0,
+      "pass_rate": 1.0
+    },
+    "resolver": {
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "pass_rate": 1.0
     }
   },
   "limitations": [
@@ -48,6 +107,7 @@
     "Retrieval labels are weak path-substrates from A20 where present; else unlabelled.",
     "Embedding token costs are not included in usage.estimated_cost_usd.",
     "Legal expected_answer_points are concept tags; expert_review_required where noted.",
-    "Live answer evaluation skipped (use --live-answers)."
+    "Live answer evaluation skipped (use --live-answers).",
+    "Live retrieval evaluation skipped (use --live-retrieval)."
   ]
 }

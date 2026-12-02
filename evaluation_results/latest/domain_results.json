@@ -1,1 +1,32 @@
-{}
+{
+  "accounting": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "audit": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0
+  },
+  "none": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "gst": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0
+  },
+  "income_tax": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0
+  },
+  "company_law": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0
+  }
+}

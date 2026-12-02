@@ -61,6 +61,40 @@ export type ChatResponse = {
   }>;
   /** Optional D4 domain intelligence metadata (backward compatible). */
   domain_context?: DomainContext | null;
+  conversion_job_id?: number;
+  conversion?: ConversionJobMeta;
+};
+
+/** Conversion job snapshot attached to chat meta (subset of API job). */
+export type ConversionJobMeta = {
+  id: number;
+  status: string;
+  current_stage: string;
+  progress_percent: number;
+  source_filename?: string | null;
+  validation_status?: string | null;
+  validation_summary?: {
+    status?: string | null;
+    warnings?: string[];
+    warning_count?: number;
+    transaction_count?: number | null;
+    debit_count?: number | null;
+    credit_count?: number | null;
+    financial_status?: string | null;
+    source_verification_status?: string | null;
+    reconstruction_status?: string | null;
+    normalization_confidence_status?: string | null;
+    manual_review_required?: boolean;
+    narration_review_count?: number | null;
+    narration_reconstruction_count?: number | null;
+  } | null;
+  output?: {
+    document_id: number;
+    filename: string;
+    size_bytes: number;
+    download_path?: string;
+  } | null;
+  error_message?: string | null;
 };
 
 /** Persisted attachment refs shown inside a sent user message (localStorage-safe). */
@@ -71,6 +105,8 @@ export type MessageAttachment = {
   extension: string;
   /** Optional tiny data-URL thumbnail for images (survives refresh). */
   previewDataUrl?: string;
+  /** When true, chip offers authenticated download. */
+  downloadable?: boolean;
 };
 
 export type ChatMessage = {
@@ -104,6 +140,7 @@ export const SOURCE_LABELS: Record<string, string> = {
   calculated: "Calculated Result",
   insufficient_evidence: "Insufficient Evidence",
   uploaded_documents: "Uploaded Documents",
+  pdf_conversion: "PDF to Excel",
 };
 
 export function sourceLabel(value?: string | null): string {
