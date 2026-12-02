@@ -14,8 +14,8 @@ Hybrid CA / accounting assistant for Indian practice. It answers from indexed fi
 
 | Layer | Tech |
 |---|---|
-| Frontend | React + Vite, served by Nginx in Docker (`:8080`) |
-| API | FastAPI (`:8000`) |
+| Frontend / gateway | React + Vite via portal gateway (`:8910`) |
+| API | FastAPI (`:8911` on host; `:8000` inside container) |
 | Worker | Celery (same backend image) |
 | Data | PostgreSQL 16, Qdrant, Redis |
 | Models | OpenAI embeddings + chat (key via `.env`) |
@@ -31,8 +31,9 @@ cd D:\workspace\INVOICE_RAG
 docker compose up -d --build
 ```
 
-Open the UI: **http://127.0.0.1:8080**  
-API (optional): **http://127.0.0.1:8000**
+Open the UI (gateway): **http://127.0.0.1:8910**  
+API: **http://127.0.0.1:8911**  
+Portal Chatbot env: `VITE_CA_AGENT_GATEWAY_URL=http://localhost:8910`
 
 ### Useful commands
 

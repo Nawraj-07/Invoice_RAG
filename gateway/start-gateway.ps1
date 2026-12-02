@@ -1,4 +1,4 @@
-# Host-process gateway (no container). Prefers sibling client-portal .env for Supabase.
+﻿# Host-process gateway (no container). Prefers sibling client-portal .env for Supabase.
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RepoRoot = Split-Path -Parent $Root
@@ -16,6 +16,7 @@ if (Test-Path $LocalEnv) {
     if ($k -eq "SUPABASE_URL") { $env:SUPABASE_URL = $v }
     elseif ($k -eq "SUPABASE_ANON_KEY") { $env:SUPABASE_ANON_KEY = $v }
     elseif ($k -eq "SESSION_SECRET") { $env:SESSION_SECRET = $v }
+    elseif ($k -eq "GATEWAY_PUBLIC_URL") { $env:GATEWAY_PUBLIC_URL = $v }
   }
 }
 
@@ -36,9 +37,13 @@ if (Test-Path $PortalEnv) {
   }
 }
 
-$env:CA_AGENT_API_URL = "http://127.0.0.1:8000"
-$env:CA_AGENT_UI_URL = "http://127.0.0.1:8080"
-$env:GATEWAY_PUBLIC_URL = if ($env:GATEWAY_PUBLIC_URL) { $env:GATEWAY_PUBLIC_URL } else { "http://localhost:8090" }
+# Prefer full Docker stack (gateway on :8910). Host mode expects API on :8911.
+$env:CA_AGENT_API_URL = if ($env:CA_AGENT_API_URL) { $env:CA_AGENT_API_URL } else { "http://127.0.0.1:8911" }
+# Must be a separate UI process — do not point at this gateway (:8910).
+if (-not $env:CA_AGENT_UI_URL) {
+  throw "Set CA_AGENT_UI_URL to a running CA UI, or use: docker compose up -d (gateway on :8910)"
+}
+$env:GATEWAY_PUBLIC_URL = if ($env:GATEWAY_PUBLIC_URL) { $env:GATEWAY_PUBLIC_URL } else { "http://localhost:8910" }
 $env:PORTAL_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173,https://capractice.ai,https://www.capractice.ai"
 $env:DATA_DIR = Join-Path $Root "data"
 $env:SESSION_SECRET = if ($env:SESSION_SECRET) { $env:SESSION_SECRET } else { "dev-" + [guid]::NewGuid().ToString("N") }
@@ -55,5 +60,5 @@ if (-not (Test-Path ".venv")) {
   .\.venv\Scripts\pip install -r requirements.txt
 }
 
-Write-Host "Starting gateway on http://localhost:8090 (host mode)"
-.\.venv\Scripts\uvicorn.exe app.main:app --host 0.0.0.0 --port 8090
+Write-Host "Starting gateway on http://localhost:8910 (host mode)"
+.\.venv\Scripts\uvicorn.exe app.main:app --host 0.0.0.0 --port 8910

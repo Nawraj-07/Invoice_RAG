@@ -2,8 +2,7 @@
 CA-Agent Integration Gateway
 
 Silent SSO for Client Portal employees. Proxies the running CA-Agent stack from
-D:\\workspace\\INVOICE_RAG (UI :8080, API :8000) without modifying that repo or
-portal backends.
+D:\\workspace\\INVOICE_RAG (gateway/UI host :8910, API host :8911).
 """
 
 from __future__ import annotations
@@ -33,11 +32,11 @@ class Settings(BaseSettings):
     supabase_url: str = ""
     supabase_anon_key: str = ""
     supabase_service_role_key: str = ""
-    # INVOICE_RAG / ca_agent containers on the host
-    ca_agent_api_url: str = "http://127.0.0.1:8000"
-    ca_agent_ui_url: str = "http://127.0.0.1:8080"
+    # INVOICE_RAG / ca_agent on the host (Compose publishes API :8911, gateway :8910)
+    ca_agent_api_url: str = "http://127.0.0.1:8911"
+    ca_agent_ui_url: str = "http://127.0.0.1:8910"
     ca_agent_admin_api_key: str = ""
-    gateway_public_url: str = "http://localhost:8090"
+    gateway_public_url: str = "http://localhost:8910"
     portal_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     session_secret: str = "dev-only-change-me"
     data_dir: str = "./data"

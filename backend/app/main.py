@@ -90,9 +90,9 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-        # Docker Nginx frontend (host port 8080 → container :80)
-        "http://localhost:8080",
-        "http://127.0.0.1:8080",
+        # Chatbot UI via gateway (host :8910) or direct compose frontend
+        "http://localhost:8910",
+        "http://127.0.0.1:8910",
     ],
     allow_credentials=True,
     allow_methods=["*"],

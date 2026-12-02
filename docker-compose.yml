@@ -15,8 +15,7 @@ services:
         VITE_API_URL: /api
     image: ca_agent-frontend:latest
     container_name: ca_agent_frontend
-    ports:
-      - "8080:80"
+    # UI is reached via gateway on host :8910 (no separate host publish).
     depends_on:
       api:
         condition: service_healthy
@@ -28,7 +27,7 @@ services:
     image: ca_agent-backend:latest
     container_name: ca_agent_api
     ports:
-      - "8000:8000"
+      - "8911:8000"
     env_file:
       - .env
     environment:
@@ -187,7 +186,7 @@ services:
       retries: 5
     restart: unless-stopped
 
-  # Portal Chatbot SSO bridge (Client Portal embeds this on :8090)
+  # Portal Chatbot SSO bridge (Client Portal embeds this on :8910).
   # Copy gateway/.env.example → gateway/.env (SUPABASE_URL + SUPABASE_ANON_KEY).
   # Supabase / SESSION_SECRET come only from gateway/.env so empty host env
   # does not wipe them (Compose environment: overrides env_file).
@@ -197,7 +196,7 @@ services:
     image: ca_agent-gateway:latest
     container_name: ca_agent_gateway
     ports:
-      - "8090:8090"
+      - "8910:8090"
     env_file:
       - path: ./gateway/.env
         required: false
@@ -205,7 +204,7 @@ services:
       DATA_DIR: /data
       CA_AGENT_API_URL: http://api:8000
       CA_AGENT_UI_URL: http://frontend:80
-      GATEWAY_PUBLIC_URL: ${GATEWAY_PUBLIC_URL:-http://localhost:8090}
+      GATEWAY_PUBLIC_URL: ${GATEWAY_PUBLIC_URL:-http://localhost:8910}
       PORTAL_ORIGINS: ${PORTAL_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,https://capractice.ai,https://www.capractice.ai}
     volumes:
       - gateway_data:/data
