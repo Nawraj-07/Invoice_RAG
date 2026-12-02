@@ -720,24 +720,18 @@ export default function App() {
               onDropFiles={(files) => void handleAttachFiles(files)}
             >
               {!hasMessages ? (
-                <div className="welcome-stage">
-                  <WelcomeScreen
-                    onPickSuggestion={(text) => {
-                      setDraft(text);
-                    }}
-                  />
+                <>
+                  <div className="welcome-stage">
+                    <WelcomeScreen
+                      onPickSuggestion={(text) => {
+                        setDraft(text);
+                      }}
+                    />
+                  </div>
                   {composer}
-                </div>
+                </>
               ) : (
                 <>
-                  <div className="chat-pane-banner chat-pane-banner--compact">
-                    <div>
-                      <h2 className="chat-pane-title">CA practice intelligence</h2>
-                      <p className="chat-pane-sub">
-                        {active?.title ?? "Conversation"}
-                      </p>
-                    </div>
-                  </div>
                   <ConversationView
                     messages={active?.messages ?? []}
                     loading={loading}

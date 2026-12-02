@@ -8,11 +8,6 @@ type Props = {
 export function ChatWorkspace({ children }: Props) {
   return (
     <div className="chat-workspace">
-      <header className="chat-workspace-pagehead">
-        <h1>Chatbot</h1>
-        <p>AI assistant for CA practice — grounded in your uploaded PDFs.</p>
-      </header>
-
       <div className="chat-workspace-body chat-workspace-body--single">
         <section className="chat-pane">{children}</section>
       </div>
