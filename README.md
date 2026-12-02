@@ -26,6 +26,21 @@ Compose project name: `ca_agent`. Postgres DB / Qdrant collection keep historica
 
 ## Start with Docker
 
+**First time only** — create external volumes (required by compose):
+
+```bash
+docker volume create rag_bot_postgres_storage
+docker volume create rag_bot_qdrant_storage
+```
+
+On **Linux/VPS**, also set a real data folder in `.env` (Windows default is `D:/data`):
+
+```bash
+mkdir -p /opt/finaxis/data
+# in .env:
+# HOST_DATA_ROOT=/opt/finaxis/data
+```
+
 ```powershell
 cd D:\workspace\INVOICE_RAG
 docker compose up -d --build
