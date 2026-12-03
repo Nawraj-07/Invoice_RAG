@@ -294,12 +294,16 @@ location.replace("/?embed=1&_={bust}");
             "Pragma": "no-cache",
         },
     )
+    # Production portal embeds this gateway cross-origin over HTTPS
+    # (e.g. capractice.ai → ca-agent.capractice.ai). Secure + SameSite=None
+    # is required for the SSO cookie inside that iframe.
+    cookie_secure = settings.gateway_public_url.lower().startswith("https://")
     resp.set_cookie(
         key=COOKIE_NAME,
         value=_session_cookie_value(uid),
         httponly=True,
-        samesite="lax",
-        secure=False,
+        samesite="none" if cookie_secure else "lax",
+        secure=cookie_secure,
         max_age=settings.session_ttl_sec,
         path="/",
     )

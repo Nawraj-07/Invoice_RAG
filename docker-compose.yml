@@ -16,7 +16,8 @@ services:
     image: ca_agent-frontend:latest
     container_name: ca_agent_frontend
     ports:
-      - "8080:80"
+      # Host 8080 is free on this Linux server; remap via CA_AGENT_UI_HOST_PORT if needed.
+      - "${CA_AGENT_UI_HOST_PORT:-8080}:80"
     depends_on:
       api:
         condition: service_healthy
@@ -28,7 +29,8 @@ services:
     image: ca_agent-backend:latest
     container_name: ca_agent_api
     ports:
-      - "8000:8000"
+      # Host 8000 is used by whatsapp-bot; keep container :8000 for docker network.
+      - "${CA_AGENT_API_HOST_PORT:-8010}:8000"
     env_file:
       - .env
     environment:
@@ -43,7 +45,7 @@ services:
       QDRANT_URL: http://qdrant:6333
     volumes:
       - type: bind
-        source: D:/data
+        source: ${HOST_DATA_ROOT:-./data}
         target: /data
         read_only: true
       - uploads_storage:/uploads
@@ -89,7 +91,7 @@ services:
       QDRANT_URL: http://qdrant:6333
     volumes:
       - type: bind
-        source: D:/data
+        source: ${HOST_DATA_ROOT:-./data}
         target: /data
         read_only: true
       - uploads_storage:/uploads
@@ -132,7 +134,7 @@ services:
       QDRANT_URL: http://qdrant:6333
     volumes:
       - type: bind
-        source: D:/data
+        source: ${HOST_DATA_ROOT:-./data}
         target: /data
         read_only: true
       - uploads_storage:/uploads
@@ -197,12 +199,14 @@ services:
     image: ca_agent-gateway:latest
     container_name: ca_agent_gateway
     ports:
-      - "8090:8090"
+      # Portal Chatbot defaults to :8090 (VITE_CA_AGENT_GATEWAY_URL).
+      - "${CA_AGENT_GATEWAY_HOST_PORT:-8090}:8090"
     env_file:
       - path: ./gateway/.env
         required: false
     environment:
       DATA_DIR: /data
+      # Always use compose service DNS — host port remaps do not affect this.
       CA_AGENT_API_URL: http://api:8000
       CA_AGENT_UI_URL: http://frontend:80
       GATEWAY_PUBLIC_URL: ${GATEWAY_PUBLIC_URL:-http://localhost:8090}

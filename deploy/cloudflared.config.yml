@@ -1,0 +1,25 @@
+tunnel: 0666c4fd-373e-4fa2-9549-5f95a8c82ba2
+credentials-file: /etc/cloudflared/0666c4fd-373e-4fa2-9549-5f95a8c82ba2.json
+
+ingress:
+  - hostname: askca.invoicecreation.store
+    service: http://localhost:8787
+  - hostname: invoice.invoicecreation.store
+    service: http://localhost:5000
+  - hostname: track.invoicecreation.store
+    service: http://localhost:80
+  - hostname: rag.invoicecreation.store
+    service: http://localhost:8002
+  - hostname: webhook.invoicecreation.store
+    service: http://localhost:8000
+  - hostname: recon.invoicecreation.store
+    service: http://localhost:8788
+  - hostname: cattr.invoicecreation.store
+    service: http://127.0.0.1:8085
+  - hostname: invoice-agent.capractice.ai
+    service: http://localhost:8789
+  - hostname: docgen.capractice.ai
+    service: http://localhost:8790
+  - hostname: ca-agent.capractice.ai
+    service: http://localhost:8090
+  - service: http_status:404
