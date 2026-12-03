@@ -10,7 +10,7 @@
   --panel: #ffffff;
   --danger: #9b2c2c;
   --radius: 14px;
-  --sidebar-width: 200px;
+  --sidebar-width: 248px;
   --sidebar-collapsed: 72px;
   --rail-width: 280px;
   --content-max: 720px;
@@ -26,10 +26,10 @@ html, body, #root {
 }
 button, textarea { font: inherit; }
 
-/* App shell: no page-level scroll; sidebar is viewport-fixed. */
+/* App shell: fill parent (iframe or window), not laptop 100dvh — keeps composer visible when embedded. */
 .shell {
-  height: 100dvh;
-  max-height: 100dvh;
+  height: 100%;
+  max-height: 100%;
   overflow: hidden;
   background: var(--bg);
 }
@@ -45,7 +45,7 @@ button, textarea { font: inherit; }
   left: 0;
   z-index: 20;
   width: var(--sidebar-width);
-  height: 100dvh;
+  height: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -100,8 +100,8 @@ button, textarea { font: inherit; }
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  height: 100dvh;
-  max-height: 100dvh;
+  height: 100%;
+  max-height: 100%;
   margin-left: var(--sidebar-width);
   overflow: hidden;
 }
@@ -134,7 +134,11 @@ button, textarea { font: inherit; }
 }
 .stage--welcome {
   justify-content: flex-start;
-  overflow-y: auto;
+  /* Fill pane height so the composer can sit on the bottom edge. */
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
 }
 .stage--chat {
   overflow: hidden;
@@ -142,27 +146,36 @@ button, textarea { font: inherit; }
 .welcome-stage {
   width: min(100%, var(--content-max));
   margin: 0 auto;
-  padding: 1rem 1.25rem 1.25rem;
+  padding: 0.75rem 1.25rem 0;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  flex: 1;
+  justify-content: flex-end;
+  gap: 0.85rem;
+  flex: 1 1 auto;
   min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 .welcome--portal {
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  flex: 1;
+  justify-content: flex-end;
+  gap: 0.85rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: visible;
 }
 .welcome-empty {
-  flex: 1;
+  flex: 0 0 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 1rem;
-  padding: 0.5rem 0 1rem;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding: 0.35rem 0 0.65rem;
+  overflow: visible;
 }
 .welcome-empty-copy {
   margin: 0;
@@ -202,12 +215,14 @@ button, textarea { font: inherit; }
   flex-shrink: 0;
   position: relative;
   bottom: auto;
-  padding-top: 0.5rem;
-  padding-bottom: 1rem;
+  margin-top: auto;
+  padding-top: 0.45rem;
+  padding-bottom: 0.75rem;
   background: var(--panel);
   border-top: 1px solid var(--line);
   width: 100%;
   max-width: none;
+  z-index: 2;
 }
 .composer--sticky .composer-box,
 .composer--sticky .composer-hint {
@@ -453,7 +468,7 @@ button, textarea { font: inherit; }
   right: 0;
   z-index: 30;
   width: min(420px, 100vw);
-  height: 100dvh;
+  height: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -963,20 +978,23 @@ button, textarea { font: inherit; }
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 1rem 1.1rem 1.1rem;
-  gap: 0.85rem;
+  padding: 0.65rem 0.85rem 0.75rem;
+  gap: 0.5rem;
   overflow: hidden;
+}
+.chat-workspace-pagehead {
+  flex-shrink: 0;
 }
 .chat-workspace-pagehead h1 {
   margin: 0;
-  font-size: 1.55rem;
+  font-size: 1.25rem;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 .chat-workspace-pagehead p {
-  margin: 0.25rem 0 0;
+  margin: 0.15rem 0 0;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.84rem;
 }
 .chat-workspace-body {
   flex: 1 1 auto;
@@ -1213,7 +1231,7 @@ button, textarea { font: inherit; }
   right: auto;
   width: min(720px, 100%);
   height: auto;
-  min-height: calc(100dvh - 4rem);
+  min-height: calc(100% - 4rem);
   margin: 0 auto;
   border-left: 0;
   border: 1px solid var(--line);
