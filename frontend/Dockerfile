@@ -12,6 +12,10 @@ COPY . .
 ARG VITE_API_URL=/api
 ENV VITE_API_URL=$VITE_API_URL
 
+# Sidebar Knowledge Base (PDF/TXT) rail — default off (hidden).
+ARG VITE_ENABLE_KB_SIDEBAR=false
+ENV VITE_ENABLE_KB_SIDEBAR=$VITE_ENABLE_KB_SIDEBAR
+
 RUN npm run build
 
 # Stage 2: serve with Nginx only (no Node in final image)

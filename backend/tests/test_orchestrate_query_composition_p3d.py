@@ -199,7 +199,8 @@ def test_answer_path_keeps_original_query_in_orchestrate(deterministic, monkeypa
 
     assert captured["question"] == original
     assert result["debug"]["original_query"] == original
-    assert result["debug"]["normalized_query"] == "Please explain more about it."
+    # Professional route without force-firm does not retrieve — paid translate is deferred.
+    assert result["debug"]["normalized_query"] == original
     assert "follow-up" in result["debug"]["retrieval_query"]
     assert result["debug"]["conversation_label"] == "followup"
 

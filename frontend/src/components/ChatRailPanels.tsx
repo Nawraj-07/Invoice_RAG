@@ -1,5 +1,6 @@
 import type { ChangeEvent } from "react";
 
+import { ENABLE_KB_SIDEBAR } from "../featureFlags";
 import type { Conversation } from "../types";
 import type { AttachmentItem } from "../uploadConfig";
 
@@ -59,7 +60,14 @@ export function ChatRailPanels({
   }
 
   return (
-    <div className="sidebar-chat-rail" aria-label="Chat history and knowledge base">
+    <div
+      className="sidebar-chat-rail"
+      aria-label={
+        ENABLE_KB_SIDEBAR
+          ? "Chat history and knowledge base"
+          : "Chat history"
+      }
+    >
       <section className="chat-rail-section">
         <div className="chat-rail-heading">
           <span>Chat History</span>
@@ -111,51 +119,53 @@ export function ChatRailPanels({
         )}
       </section>
 
-      <section className="chat-rail-section chat-rail-kb">
-        <div className="chat-rail-heading">
-          <span>Knowledge Base (PDF/TXT)</span>
-        </div>
-        <label
-          className={[
-            "kb-upload-btn",
-            uploading ? "kb-upload-btn--busy" : "",
-          ]
-            .filter(Boolean)
-            .join(" ")}
-        >
-          <input
-            type="file"
-            accept=".pdf,.txt,application/pdf,text/plain"
-            multiple
-            disabled={uploading || loading}
-            onChange={onFileInputChange}
-            hidden
-          />
-          Upload PDF/TXT
-        </label>
-        {attachError ? (
-          <p className="chat-rail-error" role="alert">
-            {attachError}
+      {ENABLE_KB_SIDEBAR ? (
+        <section className="chat-rail-section chat-rail-kb">
+          <div className="chat-rail-heading">
+            <span>Knowledge Base (PDF/TXT)</span>
+          </div>
+          <label
+            className={[
+              "kb-upload-btn",
+              uploading ? "kb-upload-btn--busy" : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+          >
+            <input
+              type="file"
+              accept=".pdf,.txt,application/pdf,text/plain"
+              multiple
+              disabled={uploading || loading}
+              onChange={onFileInputChange}
+              hidden
+            />
+            Upload PDF/TXT
+          </label>
+          {attachError ? (
+            <p className="chat-rail-error" role="alert">
+              {attachError}
+            </p>
+          ) : null}
+          <p className="chat-rail-kb-status">
+            {readyCount > 0
+              ? `${readyCount} file${readyCount === 1 ? "" : "s"} ready for this chat.`
+              : attachments.length > 0
+                ? "Processing uploads…"
+                : "No PDFs indexed yet."}
           </p>
-        ) : null}
-        <p className="chat-rail-kb-status">
-          {readyCount > 0
-            ? `${readyCount} file${readyCount === 1 ? "" : "s"} ready for this chat.`
-            : attachments.length > 0
-              ? "Processing uploads…"
-              : "No PDFs indexed yet."}
-        </p>
-        {attachments.length > 0 ? (
-          <ul className="kb-file-list">
-            {attachments.map((a) => (
-              <li key={a.localId} title={a.name}>
-                <span className="kb-file-name">{a.name}</span>
-                <span className="kb-file-phase">{a.phase}</span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </section>
+          {attachments.length > 0 ? (
+            <ul className="kb-file-list">
+              {attachments.map((a) => (
+                <li key={a.localId} title={a.name}>
+                  <span className="kb-file-name">{a.name}</span>
+                  <span className="kb-file-phase">{a.phase}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+      ) : null}
     </div>
   );
 }

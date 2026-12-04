@@ -459,6 +459,7 @@ def answer_professional(
         extras += checklist_prompt_addon(cleaned, enabled=True)
     extras += _domain_extras(domain_prompt_addon)
 
+    # Keep mandatory facts once in system extras (not duplicated in user payload).
     user_payload = cleaned
     scrub_itc = False
     if re.search(
@@ -468,19 +469,13 @@ def answer_professional(
         re.I,
     ):
         facts = first_auditor_mandatory_facts()
-        extras += "\n" + facts
-        user_payload = (
-            cleaned
-            + "\n\nUse these workflow themes (verify current Act text):\n"
-            + facts
+        extras += (
+            "\nUse these workflow themes (verify current Act text):\n" + facts
         )
     elif re.search(r"\b(44ab|44ad|44ada|tax\s+audit|presumptive)\b", cleaned, re.I):
         facts = tax_audit_mandatory_facts()
-        extras += "\n" + facts
-        user_payload = (
-            cleaned
-            + "\n\nCover these themes (verify current law for the FY/AY):\n"
-            + facts
+        extras += (
+            "\nCover these themes (verify current law for the FY/AY):\n" + facts
         )
     elif re.search(
         r"\b(itc|input\s+tax\s+credit|section\s*16|gstr[\s-]*2b|rule\s*37|"
@@ -490,11 +485,8 @@ def answer_professional(
     ):
         scrub_itc = True
         facts = itc_mandatory_facts()
-        extras += "\n" + facts
-        user_payload = (
-            cleaned
-            + "\n\nCover these ITC themes (verify current law for the FY):\n"
-            + facts
+        extras += (
+            "\nCover these ITC themes (verify current law for the FY):\n" + facts
         )
 
     answer = _chat_completion(

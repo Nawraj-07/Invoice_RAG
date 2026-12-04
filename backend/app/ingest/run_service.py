@@ -64,6 +64,7 @@ def run_ingest_batch(
         "parsed": [],
         "chunked": [],
         "embedded": [],
+        "embed_skipped": [],
         "errors": [],
     }
 
@@ -160,8 +161,12 @@ def run_ingest_batch(
 
             document = session.get(Document, document_id)
             if document and document.ingest_status in {"chunked", "embedded"}:
-                embed_result = embed_document(document_id, session)
-                summary["embedded"].append(embed_result)
+                # Already-embedded + complete Qdrant → skip OpenAI (force=False).
+                embed_result = embed_document(document_id, session, force=False)
+                if embed_result.get("skipped"):
+                    summary["embed_skipped"].append(embed_result)
+                else:
+                    summary["embedded"].append(embed_result)
 
             progress.completed += 1
             session.commit()

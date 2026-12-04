@@ -120,22 +120,19 @@ def answer_question(
     route = classify_query(cleaned, history=hist, usage=usage)
     query_lang = detect_language(cleaned)
 
-    # normalized_query: language-normalized form for understanding / retrieval base.
+    # Defer paid translate / LLM rewrite until retrieval is actually needed.
+    # Local follow-up composition still runs early for domain inheritance / debug.
     normalized_query = cleaned
-    if settings.QUERY_TRANSLATE_ENABLED and query_lang in {"hi", "hinglish"}:
-        normalized_query = translate_query_to_english(cleaned, usage=usage) or cleaned
-
-    # retrieval_query: classification-gated context + normalized current question.
-    # related_independent / new → no historical context attached.
     if settings.FOLLOWUP_REWRITE_ENABLED:
+        # usage=None so FOLLOWUP_REWRITE_LLM (if ever on) does not run pre-retrieval.
         retrieval_query, turn_classification = compose_retrieval_query(
             cleaned,
             hist,
-            normalized_query=normalized_query,
-            usage=usage,
+            normalized_query=cleaned,
+            usage=None,
         )
     else:
-        retrieval_query, turn_classification = normalized_query, None
+        retrieval_query, turn_classification = cleaned, None
     embed_query = rewrite_embed_query_for_topic(cleaned, retrieval_query)
 
     # D4: domain/topic resolution (never overrides route).
@@ -363,6 +360,22 @@ def answer_question(
             )
 
     if route in {ROUTE_FIRM, ROUTE_HYBRID} or force_firm_retrieve:
+        # Paid translate / rewrite only when dense/FTS retrieval will run.
+        if settings.QUERY_TRANSLATE_ENABLED and query_lang in {"hi", "hinglish"}:
+            normalized_query = (
+                translate_query_to_english(cleaned, usage=usage) or cleaned
+            )
+        if settings.FOLLOWUP_REWRITE_ENABLED:
+            retrieval_query, turn_classification = compose_retrieval_query(
+                cleaned,
+                hist,
+                normalized_query=normalized_query,
+                usage=usage,
+            )
+        else:
+            retrieval_query = normalized_query
+        embed_query = rewrite_embed_query_for_topic(cleaned, retrieval_query)
+
         raw_hits = search_chunks(
             cleaned,
             limit=limit,
@@ -484,15 +497,16 @@ def answer_question(
                 and result.get("answer_source") == "firm_documents"
             ):
                 # Always attach labeled GK for ITC/banking; disclose firm status.
+                # Pass first firm attempt (including abstention) so mix path can
+                # reuse it when topic-filtered evidence is unchanged.
                 result = _firm_status_then_gk(
                     cleaned,
                     hits=hits,
                     history=hist,
                     usage=usage,
                     warnings=warnings,
-                    prior_firm_result=result
-                    if result.get("answer_source") == "firm_documents"
-                    else None,
+                    prior_firm_result=result,
+                    prior_hits=hits,
                     domain_prompt_addon=domain_addon,
                 )
     elif route == ROUTE_WEB:
@@ -641,15 +655,15 @@ def preview_retrieval(question: str, *, limit: int = 3) -> dict:
     route = classify_query(cleaned, use_llm=False)
     query_lang = detect_language(cleaned)
     embed_query = cleaned
-    if settings.QUERY_TRANSLATE_ENABLED and query_lang in {"hi", "hinglish"}:
-        embed_query = translate_query_to_english(cleaned)
-    # Align with live answer_question rewrite path (D6).
-    embed_query = rewrite_embed_query_for_topic(cleaned, embed_query)
     domain_ctx = build_domain_context(
         cleaned, enabled=settings.DOMAIN_INTELLIGENCE_ENABLED
     )
     hits: list[dict] = []
     if route in {ROUTE_FIRM, ROUTE_HYBRID}:
+        if settings.QUERY_TRANSLATE_ENABLED and query_lang in {"hi", "hinglish"}:
+            embed_query = translate_query_to_english(cleaned) or cleaned
+        # Align with live answer_question rewrite path (D6).
+        embed_query = rewrite_embed_query_for_topic(cleaned, embed_query)
         hits = filter_hits_by_score(
             search_chunks(
                 cleaned,
@@ -797,6 +811,18 @@ def _topic_filter_hits(question: str, hits: list[dict]) -> list[dict]:
     return hits
 
 
+def _hit_identity_set(hits: list[dict]) -> frozenset[tuple]:
+    return frozenset(
+        (
+            hit.get("document_id"),
+            hit.get("chunk_id"),
+            hit.get("page_number"),
+            hit.get("chunk_index"),
+        )
+        for hit in hits
+    )
+
+
 def _firm_status_then_gk(
     question: str,
     *,
@@ -805,6 +831,7 @@ def _firm_status_then_gk(
     usage: UsageAccumulator,
     warnings: list[str],
     prior_firm_result: dict | None = None,
+    prior_hits: list[dict] | None = None,
     domain_prompt_addon: str | None = None,
 ) -> dict:
     """Round 4: never return bare firm abstention for ITC/banking statutory asks.
@@ -813,10 +840,13 @@ def _firm_status_then_gk(
       1) Firm-document status (cites if supported, else explicit absence)
       2) Separately labelled General Knowledge explanation
     """
+    pre_filter_hits = list(prior_hits if prior_hits is not None else hits)
     hits = _topic_filter_hits(question, hits)
+    evidence_changed = _hit_identity_set(hits) != _hit_identity_set(pre_filter_hits)
     retrieved_paths = [str(h.get("relative_path") or "") for h in hits]
     firm_sources: list = []
     firm_block = ""
+    reuse_prior = bool(settings.FIRM_STATUS_SINGLE_LLM_ENABLED)
 
     # Reject prior firm result if its sources are off-topic for ITC.
     if prior_firm_result and prior_firm_result.get("answer_source") == "firm_documents":
@@ -836,6 +866,32 @@ def _firm_status_then_gk(
         else:
             prior_firm_result = None
             warnings = list(warnings) + ["dropped_offtopic_firm_sources_for_itc"]
+
+    # Reuse prior insufficient firm attempt when evidence is unchanged — avoids
+    # a second identical answer_firm_documents call before labeled GK.
+    if (
+        not firm_block
+        and reuse_prior
+        and prior_firm_result
+        and prior_firm_result.get("answer_source") == "insufficient_evidence"
+        and not evidence_changed
+    ):
+        passage_block = _banking_passage_evidence(question, hits)
+        if passage_block:
+            firm_block = passage_block
+            firm_sources = _sources_from_hits(hits, banking_only=True)
+            warnings = list(warnings) + list(
+                prior_firm_result.get("warnings") or []
+            ) + ["banking_passages_surfaced_without_model_cites", "reused_prior_firm_attempt"]
+        else:
+            firm_block = (
+                "**Firm documents:** No claim-supporting firm-document "
+                "passage was found in the indexed corpus for this question. "
+                "I will not invent document names or page numbers."
+            )
+            warnings = list(warnings) + list(
+                prior_firm_result.get("warnings") or []
+            ) + ["firm_evidence_absent_after_retrieval", "reused_prior_firm_attempt"]
 
     if firm_block:
         pass

@@ -13,6 +13,8 @@ services:
       context: ./frontend
       args:
         VITE_API_URL: /api
+        # Sidebar KB upload rail; set true only when that UI is ready again.
+        VITE_ENABLE_KB_SIDEBAR: ${VITE_ENABLE_KB_SIDEBAR:-false}
     image: ca_agent-frontend:latest
     container_name: ca_agent_frontend
     ports:

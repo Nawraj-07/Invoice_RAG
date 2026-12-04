@@ -867,7 +867,12 @@ def rewrite_followup_for_retrieval(
 
     # Deterministic: keep the current question; attach selected context only.
     base = f"{prior} — follow-up: {cleaned}"
-    if not settings.FOLLOWUP_REWRITE_LLM_ENABLED or not settings.OPENAI_API_KEY:
+    # usage is None → metadata-only compose (no paid rewrite before retrieval).
+    if (
+        usage is None
+        or not settings.FOLLOWUP_REWRITE_LLM_ENABLED
+        or not settings.OPENAI_API_KEY
+    ):
         return base
 
     try:

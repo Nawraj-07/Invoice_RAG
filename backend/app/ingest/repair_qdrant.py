@@ -245,9 +245,16 @@ def repair_document(
         report.success = False
         return report
 
-    embed = embed_fn or embed_document
     try:
-        embed(document_id, session)
+        # Always re-embed on explicit repair (do not skip complete docs).
+        if embed_fn is None:
+            embed_document(document_id, session, force=True)
+        else:
+            # Test doubles may only accept (document_id, session).
+            try:
+                embed_fn(document_id, session, force=True)
+            except TypeError:
+                embed_fn(document_id, session)
         report.executed = True
     except Exception as exc:  # noqa: BLE001 - surface and stop this doc
         session.rollback()

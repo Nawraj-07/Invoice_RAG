@@ -184,12 +184,14 @@ class UsageAccumulator:
         est = None
         billable = self.prompt_tokens + self.completion_tokens
         if billable or self.embed_tokens:
-            # Embedding priced roughly at input rate (estimate only).
+            embed_price = getattr(
+                settings, "PRICE_EMBED_PER_1M", settings.PRICE_INPUT_PER_1M
+            )
             est = round(
                 (self.prompt_tokens / 1_000_000) * settings.PRICE_INPUT_PER_1M
                 + (self.completion_tokens / 1_000_000)
                 * settings.PRICE_OUTPUT_PER_1M
-                + (self.embed_tokens / 1_000_000) * settings.PRICE_INPUT_PER_1M,
+                + (self.embed_tokens / 1_000_000) * embed_price,
                 6,
             )
         return {

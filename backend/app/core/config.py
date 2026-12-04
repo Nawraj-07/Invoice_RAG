@@ -140,9 +140,15 @@ class Settings(BaseSettings):
     CLARIFICATION_MIN_CONFIDENCE: float = 0.25
     CONVERSATION_PERSIST_ENABLED: bool = True
     HISTORY_SUMMARY_ENABLED: bool = True
-    FIRM_STATUS_SINGLE_LLM_ENABLED: bool = False  # quality-gated; default off
+    # Reuse first firm attempt on mix path when evidence unchanged (saves 1 LLM).
+    FIRM_STATUS_SINGLE_LLM_ENABLED: bool = True
+    # Exact query-embedding LRU (model+dims+text); retrieval still always runs.
+    QUERY_EMBED_CACHE_ENABLED: bool = True
+    QUERY_EMBED_CACHE_MAX_ENTRIES: int = 512
     CHAT_STREAMING_ENABLED: bool = True
     OPENAI_RETRY_BACKOFF_SECONDS: float = 0.6
+    # Optional separate embed pricing for estimates (OpenAI text-embedding-3-small).
+    PRICE_EMBED_PER_1M: float = 0.02
 
     # PDF → Excel conversion (local; zero OpenAI on conversion-only path)
     PDF_CONVERSION_ENABLED: bool = True

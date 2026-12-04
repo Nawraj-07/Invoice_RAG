@@ -11,6 +11,7 @@ from app.ingest.qdrant_store import (
     delete_points_for_document,
     ensure_collection,
     get_qdrant_client,
+    list_points_for_document,
     upsert_chunk_points,
 )
 from app.ingest.doc_type import classify_doc_type
@@ -18,8 +19,43 @@ from app.models.document import Document
 from app.models.document_chunk import DocumentChunk
 
 
-def embed_document(document_id: int, session: Session) -> dict:
+def _qdrant_complete_for_document(
+    client,
+    document_id: int,
+    *,
+    expected_chunk_count: int,
+) -> bool:
+    """True when Qdrant already has one point per chunk under current embed config."""
+    if expected_chunk_count < 1:
+        return False
+    try:
+        points = list_points_for_document(client, document_id)
+    except Exception:
+        return False
+    if len(points) != expected_chunk_count:
+        return False
+    for point in points:
+        payload = point.get("payload") or {}
+        model = payload.get("embedding_model")
+        dims = payload.get("embedding_dims")
+        # Legacy points without model metadata: treat as compatible if count matches.
+        if model is not None and str(model) != settings.EMBEDDING_MODEL:
+            return False
+        if dims is not None and int(dims) != int(settings.EMBEDDING_DIMS):
+            return False
+    return True
+
+
+def embed_document(
+    document_id: int,
+    session: Session,
+    *,
+    force: bool = False,
+) -> dict:
     """Embed chunks for ``document_id`` and upsert into Qdrant.
+
+    When ``force`` is False and the document is already ``embedded`` with a
+    complete Qdrant point set matching current model/dims, skips OpenAI.
 
     Embeds first, then deletes existing Qdrant points for this document
     and upserts replacements so re-chunked IDs do not leave orphans and
@@ -57,6 +93,23 @@ def embed_document(document_id: int, session: Session) -> dict:
     client = get_qdrant_client()
     ensure_collection(client)
 
+    if (
+        not force
+        and document.ingest_status == "embedded"
+        and _qdrant_complete_for_document(
+            client, document_id, expected_chunk_count=len(chunks)
+        )
+    ):
+        return {
+            "document_id": document_id,
+            "chunk_count": len(chunks),
+            "collection": settings.QDRANT_COLLECTION,
+            "embedding_model": settings.EMBEDDING_MODEL,
+            "ingest_status": document.ingest_status,
+            "skipped": True,
+            "reason": "already_embedded_complete",
+        }
+
     # Embed before deleting old points so an OpenAI failure does not
     # leave this document with zero vectors (Assignment 10 window).
     vectors = embed_texts([chunk.text for chunk in chunks])
@@ -84,6 +137,8 @@ def embed_document(document_id: int, session: Session) -> dict:
                 "doc_type": doc_type,
                 "text": chunk.text,
                 "char_count": chunk.char_count,
+                "embedding_model": settings.EMBEDDING_MODEL,
+                "embedding_dims": settings.EMBEDDING_DIMS,
             },
         )
         for chunk, vector in zip(chunks, vectors, strict=True)
@@ -105,4 +160,5 @@ def embed_document(document_id: int, session: Session) -> dict:
         "collection": settings.QDRANT_COLLECTION,
         "embedding_model": settings.EMBEDDING_MODEL,
         "ingest_status": document.ingest_status,
+        "skipped": False,
     }
